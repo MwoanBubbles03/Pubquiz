@@ -1,5 +1,5 @@
 // Pubquiz – zorgt dat de app te installeren is en snel opent (altijd eerst de nieuwste versie)
-const C = 'pubquiz-v2';
+const C = 'pubquiz-v3';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

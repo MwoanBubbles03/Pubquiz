@@ -113,6 +113,9 @@
   .game-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
   .counter{font-size:14px;color:var(--muted)}
   .counter b{color:var(--text)}
+  .section-label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;color:var(--muted);
+    text-transform:uppercase;letter-spacing:1.2px;margin:26px 2px 10px}
+  .section-label button{background:none;border:none;color:var(--aqua-soft);font:inherit;font-size:12px;cursor:pointer;text-transform:none;letter-spacing:0}
   .cats{display:flex;flex-wrap:wrap;gap:8px}
   .cat{font:inherit;font-size:14px;font-weight:600;padding:9px 14px 9px 10px;border-radius:99px;cursor:pointer;display:flex;align-items:center;gap:8px;
     background:rgba(255,255,255,.04);color:var(--muted);border:1px solid rgba(255,255,255,.08);transition:.2s}
@@ -400,13 +403,44 @@
   .conn.ok{background:var(--groen);box-shadow:0 0 0 3px rgba(143,191,111,.22)}
   .uitd{width:100%;font-size:18px;line-height:1.4;background:rgba(232,163,61,.2);border:1.5px solid var(--aqua);border-radius:14px;padding:12px 16px;overflow-wrap:anywhere}
   .uitd.wacht{background:none;border-style:dashed}
+  /* bierviltje met plaatje bij elke vraag */
+  .gtop{grid-template-columns:auto 1fr auto;gap:30px}
+  .beeld{position:relative;width:190px;height:190px;flex:none;animation:vilt .6s cubic-bezier(.2,1.5,.4,1) both}
+  @keyframes vilt{from{transform:rotate(-50deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+  .vilt{position:absolute;inset:0;border-radius:50%;background:var(--schuim);transform:rotate(var(--d));display:grid;place-items:center;border:9px solid var(--k);box-shadow:inset 0 0 0 5px var(--schuim),inset 0 0 0 8px var(--k),0 14px 30px rgba(0,0,0,.5)}
+  .vilt span{font-size:86px;line-height:1}
+  .beeld i{position:absolute;font-style:normal;font-size:44px;line-height:1;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));animation:wieg 3.4s ease-in-out infinite alternate}
+  .beeld .k1{right:-10px;top:2px}.beeld .k2{left:-10px;bottom:4px;animation-delay:-1.7s}
+  @keyframes wieg{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-4px)}}
+  .plaat{position:absolute;inset:0;border-radius:50%;box-shadow:0 14px 30px rgba(0,0,0,.5);animation:spin 3s linear infinite;
+    background:radial-gradient(circle,#fdf3dc 0 4%,#b8432f 4.5% 31%,transparent 31.5%),conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.2) 12%,transparent 17% 57%,rgba(255,255,255,.2) 62%,transparent 67%),repeating-radial-gradient(circle,#15100d 0 3px,#2b221c 3px 4px)}
+  .vinyl.stil .plaat{animation-play-state:paused}
+  .noot{position:absolute;font-size:44px;line-height:1;animation:wieg 1.2s ease-in-out infinite alternate}.noot.n1{right:-8px;top:0}.noot.n2{left:-10px;bottom:4px}
+  .rnd .beeld{margin:0 auto 20px}
+  .ve{font-size:27px;line-height:1;width:34px;flex:none;text-align:center}
+  .nr{margin-top:18px;font-size:20px;font-weight:700;text-align:center;color:var(--aqua-soft)}
+  .koppels{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:24px}
+  .koppels label{width:100%;text-align:center}
+  .koppels span{background:rgba(32,17,8,.7);border:1.5px solid rgba(246,207,133,.35);border-radius:14px;padding:9px 15px;font-weight:700;font-size:17px}
+  .tm .mee{color:var(--aqua-soft)}
+  .radwrap{display:flex;align-items:center;justify-content:center;gap:52px;flex-wrap:wrap}
+  .rad{position:relative;width:min(80vw,420px);aspect-ratio:1}
+  .rad svg{width:100%;height:100%;display:block;transition:transform 4.1s cubic-bezier(.12,.7,.1,1);filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+  .pijl{position:absolute;left:50%;top:-14px;margin-left:-17px;border:17px solid transparent;border-top:30px solid var(--schuim);border-bottom:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+  .radtxt{text-align:center;min-width:270px;max-width:380px}
+  .radtxt h3{font-size:36px;margin:14px 0 8px;overflow-wrap:anywhere}.radtxt p{color:var(--muted);font-size:17px}.radtxt .straf{margin:14px 0 0}
+  .p-vr{display:flex;align-items:center;gap:18px;margin-bottom:18px}.p-vr .p-q{margin:0;flex:1;min-width:0}
+  .p-vr .beeld{width:88px;height:88px;margin-left:5px}.p-vr .vilt{border-width:4px;box-shadow:inset 0 0 0 2px var(--schuim),inset 0 0 0 4px var(--k),0 6px 14px rgba(0,0,0,.45)}
+  .p-vr .vilt span{font-size:39px}.p-vr .beeld i,.p-vr .noot{font-size:22px}
+  @media (max-width:759px){.gtop{grid-template-columns:auto 1fr;gap:16px}.wrap.host .gtop .gq{grid-column:1/-1;grid-row:2}.gtop .beeld{width:104px;height:104px;margin-left:6px}.gtop .vilt{border-width:5px;box-shadow:inset 0 0 0 3px var(--schuim),inset 0 0 0 5px var(--k)}.gtop .vilt span{font-size:46px}.gtop .beeld i,.gtop .noot{font-size:26px}.gtop .ring{justify-self:end}}
+  .opt.goed{--c:#8fbf6f}
 </style>
 </head>
 <body>
 <div class="bg"></div>
 <div class="wrap host">
   <section class="screen active" id="s-start">
-    <div class="logo"><div class="qmark">?</div><h1>Pub<em>quiz</em></h1><p>Weet je het niet? Dan drink je.</p></div>
+    <div class="logo"><div class="qmark">?</div><h1>Pub<em>quiz</em></h1><p id="st-sub"></p></div>
     <div class="stats" id="stats"></div>
     <div class="menu">
       <button class="menu-btn primary" id="btn-play"><span class="ic">▶</span><span><strong id="play-label">Quiz starten</strong><small id="play-sub"></small></span></button>
@@ -429,8 +463,11 @@
     <div class="topbar"><button class="back" data-go="start">← Terug</button><h2>Dranken</h2><span style="width:52px"></span></div>
     <p class="setp" style="margin:0 0 14px">Hieruit kiezen de spelers wat ze drinken. Hoe sterker de drank, hoe kleiner de straf.</p>
     <div class="panel" id="dr-list"></div>
+    <div class="section-label"><span>Shotjes op het rad</span></div>
+    <div class="panel" id="sh-list"></div>
     <form class="panel" id="dr-form" novalidate>
       <div class="seth">Drank toevoegen</div>
+      <div class="seg" id="dr-w" style="margin-bottom:14px"><button type="button" data-w="kaart">Drankje<small>spelers kiezen het</small></button><button type="button" data-w="rad">Shotje<small>komt op het rad</small></button></div>
       <div class="row"><div class="field" style="flex:2"><label for="dr-n">Naam</label><input id="dr-n" maxlength="24" autocomplete="off" aria-describedby="e-dr"></div>
       <div class="field"><label for="dr-p">Alcohol %</label><input id="dr-p" inputmode="decimal" maxlength="4" autocomplete="off" placeholder="0" aria-describedby="e-dr"></div></div>
       <div class="err" id="e-dr" aria-live="polite" style="margin:-6px 0 12px"></div>
@@ -477,6 +514,7 @@
   <div class="field"><label for="q-q">Vraag <span class="req">*</span></label><textarea id="q-q" rows="3" maxlength="300" aria-describedby="e-q"></textarea><div class="err" id="e-q" aria-live="polite">Vul de vraag in.</div></div>
   <div class="field"><label for="q-a">Goede antwoord <span class="req">*</span></label><input id="q-a" maxlength="120" autocomplete="off" aria-describedby="e-a"><div class="err" id="e-a" aria-live="polite">Vul het goede antwoord in.</div></div>
   <div class="field"><label for="q-w1">Foute antwoorden (leeg laten = open vraag)</label><input id="q-w1" maxlength="120" autocomplete="off"><input id="q-w2" maxlength="120" autocomplete="off" aria-label="Fout antwoord 2"><input id="q-w3" maxlength="120" autocomplete="off" aria-label="Fout antwoord 3"></div>
+  <div class="field"><label for="q-b">Plaatje: 1 tot 3 emoji's, met een spatie ertussen</label><input id="q-b" maxlength="40" autocomplete="off" placeholder="🍺 🎉 ⭐"></div>
   <div class="row"><button type="button" class="btn btn-ghost" id="q-cancel">Annuleren</button><button class="btn btn-main">Opslaan</button></div>
   <button type="button" class="splink" id="q-del"></button>
 </form></div>
@@ -1748,6 +1786,7 @@ return {QRCode:M["index"],Level:M["QRErrorCorrectLevel"]};})();
 </script>
 <script>
 /* ===== Vragen: [vraag, antwoord, [foute opties], extra] – extra: o = open vraag bij 'mix', alt = ook goed, uit = reserve ===== */
+ 
 const BASE_CATS = [
 ["Aardrijkskunde","🌍",[
 ["Wat is de hoofdstad van Australië?","Canberra",["Sydney","Melbourne","Perth"]],
@@ -1755,24 +1794,24 @@ const BASE_CATS = [
 ["Wat is het kleinste land ter wereld?","Vaticaanstad",["Monaco","San Marino","Liechtenstein"],{o:1,alt:["Vaticaan"]}],
 ["Wat is het hoogste punt van het Europese deel van Nederland?","De Vaalserberg",["De Cauberg","De Posbank","De Holterberg"]],
 ["In welke oceaan ligt Madagaskar?","De Indische Oceaan",["De Atlantische Oceaan","De Stille Oceaan","De Zuidelijke Oceaan"]],
-["Van welke provincie is Assen de hoofdstad?","Drenthe",["Overijssel","Groningen","Flevoland"],{uit:1}],
+["Van welke provincie is Assen de hoofdstad?","Drenthe",["Overijssel","Groningen","Flevoland"]],
 ["Welke zeestraat ligt tussen Spanje en Marokko?","De Straat van Gibraltar",["De Bosporus","De Straat van Messina","De Straat van Dover"]],
 ["In welk land ligt Machu Picchu?","Peru",["Chili","Bolivia","Mexico"],{o:1}],
-["Wat is het grootste Nederlandse Waddeneiland?","Texel",["Terschelling","Ameland","Vlieland"],{uit:1}],
+["Wat is het grootste Nederlandse Waddeneiland?","Texel",["Terschelling","Ameland","Vlieland"]],
 ["Welke stad aan de Bosporus ligt in twee werelddelen?","Istanbul",["Athene","Ankara","Odessa"],{o:1}]]],
 ["Geschiedenis","🏰",[
 ["In welk jaar viel de Berlijnse Muur?","1989",["1987","1990","1991"],{o:1}],
 ["In welk jaar was de Slag bij Nieuwpoort?","1600",["1572","1588","1648"]],
 ["Wie zette als eerste mens voet op de maan?","Neil Armstrong",["Buzz Aldrin","Joeri Gagarin","Michael Collins"]],
 ["Welke ramp trof Zeeland in de nacht van 31 januari op 1 februari 1953?","De Watersnoodramp",["De Sint-Elisabethsvloed","De Allerheiligenvloed","De Sint-Felixvloed"],{o:1,alt:["Watersnood","Overstroming","Stormvloed"]}],
-["Welk beroemd passagiersschip zonk in april 1912?","De Titanic",["De Lusitania","De Britannic","De Olympic"],{uit:1}],
+["Welk beroemd passagiersschip zonk in april 1912?","De Titanic",["De Lusitania","De Britannic","De Olympic"]],
 ["Welke leider van de Opstand werd in 1584 in Delft vermoord?","Willem van Oranje",["Prins Maurits","Johan van Oldenbarnevelt","De graaf van Egmont"],{alt:["Willem de Zwijger"]}],
-["Hoe heette de Nederlandse munteenheid vóór de euro?","De gulden",["De frank","De mark","De kroon"],{uit:1}],
+["Hoe heette de Nederlandse munteenheid vóór de euro?","De gulden",["De frank","De mark","De kroon"]],
 ["Welke Franse keizer werd in 1815 verslagen bij Waterloo?","Napoleon Bonaparte",["Lodewijk XVI","Karel de Grote","Lodewijk XVIII"],{alt:["Napoleon","Napoleon I"]}],
 ["Waar staat de afkorting VOC voor?","Verenigde Oostindische Compagnie",["Vereniging Overzeese Compagnie","Verenigde Oosterse Compagnie","Vaderlandse Oostindische Compagnie"]],
 ["Welke vulkaan bedolf in het jaar 79 de stad Pompeï?","De Vesuvius",["De Etna","De Stromboli","De Vulcano"],{o:1}]]],
 ["Muziek","🎵",[
-["Van welke band was Freddie Mercury de zanger?","Queen",["Genesis","The Rolling Stones","Pink Floyd"],{uit:1}],
+["Van welke band was Freddie Mercury de zanger?","Queen",["Genesis","The Rolling Stones","Pink Floyd"]],
 ["Welk land won in 1956 het allereerste Songfestival?","Zwitserland",["Nederland","Frankrijk","Italië"]],
 ["Met welk nummer won Duncan Laurence in 2019 het Songfestival?","Arcade",["Soldi","Calm After the Storm","Outlaw in 'Em"],{o:1}],
 ["Hoeveel snaren heeft een gewone viool?","4",["5","6","8"]],
@@ -1784,7 +1823,7 @@ const BASE_CATS = [
 ["Van welke artiest is het album ‘Thriller’?","Michael Jackson",["Prince","Stevie Wonder","Lionel Richie"]]]],
 ["Film, tv en boeken","🎬",[
 ["Wie regisseerde de film ‘Titanic’ uit 1997?","James Cameron",["Steven Spielberg","Ridley Scott","Christopher Nolan"]],
-["Wie schreef de Harry Potter-boeken?","J.K. Rowling",["J.R.R. Tolkien","Suzanne Collins","Roald Dahl"],{uit:1,alt:["Rowling"]}],
+["Wie schreef de Harry Potter-boeken?","J.K. Rowling",["J.R.R. Tolkien","Suzanne Collins","Roald Dahl"],{alt:["Rowling"]}],
 ["Hoe heet het koffiehuis in de serie ‘Friends’?","Central Perk",["Café Nervosa","Monk's Café","The Peach Pit"],{o:1,alt:["Central Park"]}],
 ["Wie schreef de roman ‘De aanslag’?","Harry Mulisch",["Willem Frederik Hermans","Gerard Reve","Jan Wolkers"]],
 ["Welke acteur speelt Jack Sparrow in ‘Pirates of the Caribbean’?","Johnny Depp",["Orlando Bloom","Brad Pitt","Geoffrey Rush"]],
@@ -1800,8 +1839,8 @@ const BASE_CATS = [
 ["Wat is het grootste dier op aarde?","De blauwe vinvis",["De potvis","De Afrikaanse olifant","De walvishaai"],{alt:["Blauwe walvis"]}],
 ["Wat is het grootste orgaan van de mens?","De huid",["De lever","De longen","De hersenen"]],
 ["Hoeveel botten heeft een volwassen mens normaal gesproken?","206",["106","186","306"]],
-["Welk gas halen planten uit de lucht voor fotosynthese?","Koolstofdioxide (CO2)",["Zuurstof (O2)","Stikstof (N2)","Waterstof (H2)"],{uit:1,alt:["Koolstofdioxide","Kooldioxide","Koolzuurgas","CO2"]}],
-["Wat is het snelste landdier?","Het jachtluipaard (cheeta)",["De leeuw","De gaffelbok","De struisvogel"],{uit:1,alt:["Jachtluipaard","Cheeta","Cheetah"]}],
+["Welk gas halen planten uit de lucht voor fotosynthese?","Koolstofdioxide (CO2)",["Zuurstof (O2)","Stikstof (N2)","Waterstof (H2)"],{alt:["Koolstofdioxide","Kooldioxide","Koolzuurgas","CO2"]}],
+["Wat is het snelste landdier?","Het jachtluipaard (cheeta)",["De leeuw","De gaffelbok","De struisvogel"],{alt:["Jachtluipaard","Cheeta","Cheetah"]}],
 ["Wat is het enige zoogdier dat echt kan vliegen?","De vleermuis",["De vliegende eekhoorn","De suikereekhoorn","De vliegende kat"]],
 ["Wie ontdekte in 1928 penicilline?","Alexander Fleming",["Louis Pasteur","Marie Curie","Robert Koch"],{o:1}]]],
 ["Sport, eten en drinken","⚽",[
@@ -1811,13 +1850,275 @@ const BASE_CATS = [
 ["Hoe ziet de trui van de leider in het bergklassement van de Tour de France eruit?","Wit met rode bollen",["Helemaal groen","Helemaal wit","Helemaal geel"],{alt:["Bolletjestrui","Rode bollen","Bollen","Bolletjes"]}],
 ["Hoeveel kilometer is een marathon, op de meter nauwkeurig?","42,195 km",["40,000 km","41,195 km","42,500 km"]],
 ["Hoeveel velden heeft een schaakbord?","64",["49","81","100"],{o:1}],
-["Wat is het hoofdingrediënt van guacamole?","Avocado",["Tomaat","Limoen","Kikkererwten"],{uit:1}],
-["Uit welk land komt feta?","Griekenland",["Italië","Turkije","Bulgarije"],{uit:1}],
+["Wat is het hoofdingrediënt van guacamole?","Avocado",["Tomaat","Limoen","Kikkererwten"]],
+["Uit welk land komt feta?","Griekenland",["Italië","Turkije","Bulgarije"]],
 ["Welke specerij geldt als de duurste ter wereld?","Saffraan",["Vanille","Kardemom","Kaneel"],{o:1}],
 ["Welke sterkedrank zit er in een mojito?","Rum",["Wodka","Tequila","Gin"]]]]
 ];
-const APP_VER = '1.2';
-const DOEL = 50;
+/* ===== 50 extra vragen (eigen nummering, zodat eerdere keuzes bewaard blijven) ===== */
+const EXTRA = [
+["Aardrijkskunde",[
+["Wat is de hoofdstad van Canada?","Ottawa",["Toronto","Montreal","Vancouver"],"🍁 🏒 🌲"],
+["Door welke hoofdstad stroomt de Seine?","Parijs",["Londen","Rome","Brussel"],"🌉 🛶 🌊",1],
+["Van welke provincie is Middelburg de hoofdstad?","Zeeland",["Zuid-Holland","Noord-Brabant","Utrecht"],"🏘️ 🧭 🚲"],
+["Wat is qua oppervlakte het grootste land ter wereld?","Rusland",["Canada","China","Verenigde Staten"],"🌍 📏 🗺️",1],
+["In welk land staat het Atomium?","België",["Frankrijk","Duitsland","Luxemburg"],"⚛️ 🏗️ 📸",1],
+["Welke rivier stroomt door Londen?","De Theems",["De Seine","De Donau","De Severn"],"💂 ☂️ 🌉",1],
+["Hoeveel provincies heeft Nederland?","12",["10","11","13"],"🌷 🗺️ 🧀",1],
+["In welk land ligt de Kilimanjaro?","Tanzania",["Kenia","Ethiopië","Oeganda"],"🏔️ 🦒 🥾"],
+["Wat is de hoofdstad van Turkije?","Ankara",["Istanbul","Izmir","Antalya"],"🕌 🧿 🥙"]]],
+["Geschiedenis",[
+["In welk jaar eindigde de Tweede Wereldoorlog in Europa?","1945",["1943","1944","1946"],"🕊️ 🎖️ 📯",1],
+["Wie schreef het dagboek ‘Het Achterhuis’?","Anne Frank",["Etty Hillesum","Hannie Schaft","Corrie ten Boom"],"📔 🖋️ 🏠",1],
+["In welk jaar begon de Eerste Wereldoorlog?","1914",["1912","1916","1918"],"🪖 📯 🗞️"],
+["Welke Nederlandse koningin deed in 2013 afstand van de troon?","Beatrix",["Juliana","Wilhelmina","Emma"],"👑 🏰 🧡",1],
+["Voor welke heersers werden de piramides van Gizeh gebouwd?","Farao's",["Sultans","Keizers","Tsaren"],"🐪 🏜️ ☀️"],
+["Welke ontdekkingsreiziger bereikte in 1492 Amerika?","Christoffel Columbus",["Vasco da Gama","Abel Tasman","Ferdinand Magellaan"],"⛵ 🧭 🌎",1],
+["In welk jaar konden we voor het eerst met eurobiljetten betalen?","2002",["1999","2000","2004"],"💶 👛 🏦"],
+["Met welk houten dier werd Troje volgens de sage veroverd?","Een paard",["Een stier","Een olifant","Een leeuw"],"🏛️ 🛡️ 🪵",1]]],
+["Muziek",[
+["Hoeveel toetsen heeft een standaard piano?","88",["76","92","100"],"🎹 🎼 🎵"],
+["Welke zanger is bekend van ‘Zij gelooft in mij’?","André Hazes",["Koos Alberts","Frans Bauer","Lee Towers"],"🎤 🎩 🍺",1],
+["Hoe heet de zanger van U2?","Bono",["Sting","The Edge","Mick Jagger"],"🎤 🕶️ 🎸",1],
+["Uit welk land komt ABBA?","Zweden",["Noorwegen","Denemarken","Finland"],"💃 🕺 ✨",1],
+["Welke zangeres scoorde een hit met ‘Rolling in the Deep’?","Adele",["Duffy","Amy Winehouse","Dua Lipa"],"🎙️ 💔 🌊"],
+["Welk instrument bespeelde Jimi Hendrix vooral?","Gitaar",["Drums","Trompet","Piano"],"🔥 🌈 ✌️"],
+["Welke Nederlandse dj heet in het echt Tijs Verwest?","Tiësto",["Armin van Buuren","Hardwell","Afrojack"],"🎧 🎛️ 🔊"],
+["Met welk nummer haalde Shocking Blue de eerste plaats in Amerika?","Venus",["Send Me a Postcard","Never Marry a Railroad Man","Mighty Joe"],"🎶 🥇 🗽"]]],
+["Film, tv en boeken",[
+["Welke kleur heeft de pil die Neo slikt in ‘The Matrix’?","Rood",["Blauw","Groen","Geel"],"💊 🕶️ 💻",1],
+["Hoe heet de chique wijk waar de familie Flodder gaat wonen?","Zonnedael",["Meerdijk","Bloemendaal","Villa Parc"],"🏡 🚬 🛋️"],
+["Wie regisseerde ‘Jurassic Park’?","Steven Spielberg",["James Cameron","George Lucas","Peter Jackson"],"🦖 🎬 🌴"],
+["Welke schrijver bedacht Sherlock Holmes?","Arthur Conan Doyle",["Agatha Christie","Edgar Allan Poe","Charles Dickens"],"🔍 🎻 🌫️"],
+["Welke soap speelt zich af in Meerdijk?","Goede Tijden, Slechte Tijden",["Onderweg naar Morgen","Goudkust","Westenwind"],"📺 💋 😱",1],
+["Hoe heet de cowboy in ‘Toy Story’?","Woody",["Buzz","Rex","Andy"],"🤠 🧸 🐎",1],
+["Wie schreef ‘De Da Vinci Code’?","Dan Brown",["Stephen King","John Grisham","Ken Follett"],"🖼️ 🗝️ ⛪"],
+["Welke acteur speelt Forrest Gump?","Tom Hanks",["Tom Cruise","Robin Williams","Kevin Costner"],"🏃 🍫 🪶",1]]],
+["Wetenschap en natuur",[
+["Hoeveel poten heeft een spin?","8",["6","10","12"],"🕷️ 🕸️ 😱"],
+["Wat is de grootste planeet van ons zonnestelsel?","Jupiter",["Saturnus","Neptunus","Uranus"],"🔭 🌌 🚀",1],
+["Welk scheikundig element heeft het symbool Fe?","IJzer",["Fluor","Fosfor","Lood"],"⚗️ 🧲 🔩"],
+["Hoe heet een vrouwelijk varken?","Een zeug",["Een beer","Een big","Een ooi"],"🐷 🐽 🌾",1],
+["Wie bedacht de relativiteitstheorie?","Albert Einstein",["Isaac Newton","Stephen Hawking","Niels Bohr"],"🕰️ 🧠 💡",1],
+["Hoeveel chromosomen heeft een menselijke lichaamscel normaal gesproken?","46",["23","44","48"],"🧬 🔬 👶"],
+["Uit welk gas bestaat de lucht om ons heen vooral?","Stikstof",["Zuurstof","Koolstofdioxide","Waterstof"],"💨 🎈 ☁️"],
+["Welk dier bouwt dammen in rivieren?","De bever",["De otter","De das","De muskusrat"],"🪵 🌲 🏞️",1]]],
+["Sport, eten en drinken",[
+["In welke stad staat stadion De Kuip?","Rotterdam",["Eindhoven","Amsterdam","Arnhem"],"🏟️ ⚽ 📣",1],
+["In welk jaar werd Max Verstappen voor het eerst wereldkampioen Formule 1?","2021",["2019","2020","2022"],"🏎️ 🏁 🏆"],
+["Van welke plant wordt tequila gemaakt?","Agave",["Suikerriet","Mais","Aloë vera"],"🍋 🧂 🥃"],
+["Welk ingrediënt geeft bier zijn bittere smaak?","Hop",["Gist","Mout","Gerst"],"🍺 👅 🍻",1],
+["Uit welk land komt pils oorspronkelijk?","Tsjechië",["Duitsland","België","Oostenrijk"],"🍺 🏰 🍻"],
+["Welke pitten horen er in een klassieke groene pesto?","Pijnboompitten",["Zonnebloempitten","Pompoenpitten","Granaatappelpitten"],"🌿 🧄 🍝"],
+["Hoeveel holes heeft een volledige golfbaan?","18",["9","16","21"],"⛳ 🏌️ 🌳",1],
+["Welk land won in 2010 het WK voetbal?","Spanje",["Nederland","Duitsland","Brazilië"],"🏆 🎺 ⚽",1],
+["Om de hoeveel jaar zijn de Olympische Zomerspelen?","4 jaar",["2 jaar","3 jaar","5 jaar"],"🔥 🥇 🏊"]]]
+];
+/* plaatje bij elke vraag van de eerste 60: groot, klein, klein */
+const BEELD = ["🦘 🏄 ☀️","🛶 🌊 🏞️","🤏 🗺️ 🚩","⛰️ 🥾 🚲","🐒 🌴 🌊","🏛️ 🧭 🌾","⛴️ 🌊 🐬","🦙 🏔️ 🧣","🏖️ 🐑 ⛴️","🕌 🐱 ⛴️",
+"🧱 🔨 🎉","⚔️ 🐎 🏖️","🌕 🚀 👣","🏚️ 🌬️ 🐄","🚢 🧊 🎻","🗡️ 🏰 🧡","💰 👛 🏦","🎩 ⚔️ 🐎","⛵ 🌶️ 📦","🌋 🏺 🏛️",
+"🎤 👑 🎹","🏆 🎤 📺","🎹 🎤 🏆","🎻 🎼 🎵","👗 🥩 🎤","🎸 🪕 🥁","🕺 ✨ 🏆","🎼 🎹 💌","📻 🚗 🌙","🧟 🕺 🌕",
+"🎬 🚢 🧊","🧙 🦉 🚂","☕ 🛋️ 🌆","📖 🔫 🏠","🏴‍☠️ 🦜 💰","👧 👦 🐶","🧪 🚐 🌵","🤠 🐍 🗿","👁️ 📖 📺","🎞️ 🌹 🕵️",
+"⚗️ 💍 🏅","☀️ 🪐 🔭","🐙 ❤️ 🌊","🌍 📏 🏆","🧍 📏 🩺","🦴 💀 🩻","🌿 ☀️ 💧","💨 🏁 🌾","✈️ 🌙 🌳","💊 🔬 🦠",
+"🏐 🙌 🏖️","🎾 🌱 🏆","⚽ 🧡 🏆","🚴 ⛰️ 🥖","🏃 👟 🥇","♟️ 👑 🤔","🥣 🌮 🌶️","🥗 🫒 🧀","🧂 ⚖️ 💶","🍹 🌿 🧊"];
+/* ===== 100% NL-nummers: titel, artiest, jaar ===== */
+const NUMMERS = [["Goud", "Suzan & Freek", 2021],
+["Het Regent Zonnestralen", "Acda en De Munnik", 1998],
+["Door De Wind", "Miss Montreal", 2020],
+["Papa", "Stef Bos", 1990],
+["Roller Coaster", "Danny Vera", 2019],
+["Iedereen Is Van De Wereld", "The Scene", 1990],
+["Engelbewaarder", "Marco Schuitmaker", 2022],
+["Mag Ik Dan Bij Jou", "Claudia de Breij", 2010],
+["De Waarheid", "Marco Borsato", 1996],
+["Vluchtstrook", "Kris Kross Amsterdam, Antoon & Sigourney K", 2021],
+["Oceaan", "Racoon", 2012],
+["Stiekem", "Maan & Goldband", 2022],
+["Leef", "André Hazes Jr.", 2015],
+["Brabant", "Guus Meeuwis", 2002],
+["100%", "Flemming & Mart Hoogkamer", 2025],
+["I Would Stay", "Krezip", 2000],
+["Dromen Zijn Bedrog", "Marco Borsato", 1994],
+["Ik Zing", "Zoë Livay & Snelle", 2025],
+["Over De Muur", "Klein Orkest", 1983],
+["Soldier On", "DI-RECT", 2020],
+["Lichtje Branden", "Suzan & Freek", 2021],
+["Hoe Het Danst", "Marco Borsato, Armin van Buuren & Davina Michelle", 2019],
+["Hou Me Vast", "Volumia!", 1998],
+["Year Of Summer", "Wildstylez & Niels Geusebroek", 2012],
+["In De Schuur", "Snelle & Ronnie Flex", 2020],
+["Kleine Jongen", "André Hazes", 1990],
+["Weg Van Jou", "Suzan & Freek", 2020],
+["Que Si, Que No", "Jody Bernal", 2000],
+["Kronenburg Park", "Frank Boeijen Groep", 1985],
+["Niet Of Nooit Geweest", "Acda en De Munnik", 1998],
+["Noodgeval", "Goldband", 2021],
+["Multicolor", "Son Mieux", 2022],
+["Mannenharten", "Bløf & Nielson", 2013],
+["Het Is Een Nacht... (Levensecht)", "Guus Meeuwis & Vagant", 1995],
+["Nu Wij Niet Meer Praten", "Jaap Reesema & Pommelien Thijs", 2020],
+["Never Alone", "2 Brothers On The 4th Floor", 1993],
+["Baila De Gasolina", "Effe Serieus", 2025],
+["When The Lady Smiles", "Golden Earring", 1984],
+["Vlieg Met Me Mee", "Paul de Leeuw", 1992],
+["Jij Bent Zo", "Jeroen van der Boom", 2007],
+["Blikkendag", "Sven Versteeg & Likke Pêhp", 2024],
+["Sinds 1 Dag Of 2 (32 Jaar)", "Doe Maar", 1981],
+["Ladada (Mon Dernier Mot)", "Claude", 2022],
+["Summer Jam 2003", "Underdog Project & Sunclub", 2003],
+["In M'n Bloed", "Snelle", 2021],
+["Uitslover", "Samuel Welten & Bankzitters", 2026],
+["Sexy Als Ik Dans", "Nielson", 2014],
+["Loser", "Roxy Dekker", 2025],
+["Little Green Bag", "George Baker Selection", 1969],
+["Ik Leef M'n Eigen Leven", "André Hazes", 1994],
+["Wat Wil Je Van Mij", "Metejoor & Hannah Mae", 2022],
+["Nobody's Wife", "Anouk", 1997],
+["Automatisch", "Flemming", 2022],
+["Zo Stil", "Bløf", 2012],
+["I Will Survive (La La La)", "Hermes House Band", 1994],
+["Rosanne", "Nick & Simon", 2007],
+["Alles Wordt Beter", "Emma Heesters", 2025],
+["Laat Me", "Ramses Shaffy", 1978],
+["Blijven Slapen", "Snelle & Maan", 2021],
+["Aan De Kust", "Bløf", 1998],
+["Twilight Zone", "Golden Earring", 1982],
+["Paracetamollen", "Flemming", 2022],
+["Dat Heb Jij Gedaan", "Meau", 2021],
+["De Kapitein Deel II", "Acda en De Munnik", 2000],
+["Hard To Say Goodbye", "Rondé", 2021],
+["Heaven", "Do", 2002],
+["Alleen Met Jou", "Yves Berendse & Emma Heesters", 2024],
+["Zoet, Zout, Zuur", "Robert van Hemert", 2023],
+["Love You More", "Racoon", 2005],
+["Liefde In De Lucht", "Kraantje Pappie & Joshua Nolet", 2018],
+["Kijk Omhoog", "Nick & Simon", 2007],
+["Ik Wil Dat Je Liegt", "Hannah Mae & Maksim", 2024],
+["Waves", "Mr. Probz", 2013],
+["De Bom", "Doe Maar", 1982],
+["Ik Wou Dat Ik Jou Was", "Veldhuis & Kemper", 2003],
+["Kan Je Me Zien", "Bente", 2025],
+["Zij Weet Het", "Tino Martin", 2018],
+["Ze Huilt Maar Ze Lacht", "Maan", 2019],
+["This Is What It Feels Like", "Armin van Buuren & Trevor Guthrie", 2013],
+["Voorbestemd", "Luna & Russo", 2025],
+["Vriendschap", "Het Goede Doel", 1982],
+["Sweet Goodbyes", "Krezip", 2008],
+["'k Heb Je Lief", "Paul de Leeuw", 1997],
+["Loop Niet Weg", "Kris Kross Amsterdam, Tino Martin & Emma Heesters", 2020],
+["Belle Hélène", "Doe Maar", 1982],
+["Slaap Lekker (Fantastig Toch)", "Diggy Dex & Eva De Roovere", 2009],
+["In Nije Dei", "De Kast", 1997],
+["Weekend", "Earth & Fire", 1979],
+["Mijn Houten Hart", "De Poema's", 1999],
+["Pa Olvidarte", "Emma Heesters & Rolf Sanchez", 2019],
+["Passie", "Clouseau", 1995],
+["IJskoud", "Nielson", 2018],
+["De Soldaat", "Nick & Simon", 2006],
+["I'm Not So Tough", "Ilse DeLange", 1998],
+["Blauw", "The Scene", 1990],
+["Ik Kan Het Niet Alleen", "De Dijk", 1989],
+["Calm After The Storm", "The Common Linnets", 2014],
+["15 Miljoen Mensen", "Fluitsma & Van Tijn", 1995],
+["Hilversum III", "Herman van Veen", 1984],
+["In Your Arms", "Chef'Special", 2014],
+["Ik Wil Met Je Lachen", "Guus Meeuwis & Vagant", 1998],
+["Alles Kan Een Mens Gelukkig Maken", "René Froger & Het Goede Doel", 1989],
+["Done With It", "Kensington", 2015],
+["Zin In Jou", "Yves Berendse", 2016],
+["Liefdesliedjes", "Jazzpolitie", 1993],
+["No Sleep", "Martin Garrix & Bonn", 2019],
+["Jimmy", "Boudewijn de Groot", 1973],
+["Betekenis", "Jeroen van der Boom", 2008],
+["Holiday In Spain", "Counting Crows & Bløf", 2004],
+["Ice Queen", "Within Temptation", 2000],
+["Mississippi", "Pussycat", 1975],
+["Hoe", "Nielson & Miss Montreal", 2013],
+["Vrede", "Ruth Jacott", 1993],
+["Ik Wil Niet Dat Je Liegt", "Paul de Leeuw", 1993],
+["Mag Het Licht Uit", "De Dijk", 1987],
+["Avond", "Boudewijn de Groot", 1996],
+["The Great Escape", "Ilse DeLange", 2006],
+["Afscheid", "Volumia!", 1998],
+["Love Me Just A Little Bit More (Totally Hooked On You)", "Dolly Dots", 1983],
+["Ruthless Queen", "Kayak", 1978],
+["Zeg Me Dat Het Niet Zo Is", "Frank Boeijen Groep", 1989],
+["Ik Voel Me Zo Verdomd Alleen", "Danny de Munk", 1984],
+["Treur Niet (Ode Aan Het Leven)", "Diggy Dex & JW Roy", 2015],
+["Wonderfull Days", "Charly Lownoise & Mental Theo", 1994],
+["Nobody Else", "René Froger", 1991],
+["Anne", "Clouseau", 1989],
+["Nooduitgang", "Het Goede Doel", 1987],
+["Nergens Goed Voor", "De Dijk", 1989],
+["Net Als In De Film", "Toontje Lager", 1982],
+["Lost", "Anouk", 2005],
+["Mag Ik Naar Je Kijken", "Marcel de Groot", 1995],
+["Zonder Jou", "Erik Mesie", 1986],
+["Nothing Really Matters", "Mr. Probz", 2014],
+["Linda", "Frank Boeijen Groep", 1983],
+["Hemel & Aarde", "Edsilia Rombley", 1998],
+["In And Out Of Love", "Armin van Buuren & Sharon den Adel", 2008],
+["Stiekem Gedanst", "Toontje Lager", 1983],
+["Take Your Time Girl", "Niels Geusebroek", 2013],
+["Een Stap Terug", "Miss Montreal", 2019],
+["So Incredible", "Ilse DeLange", 2008],
+["Why Tell Me, Why", "Anita Meyer", 1981],
+["A Night Like This", "Caro Emerald", 2009],
+["Rain Down On Me", "Kane", 2001],
+["Back In My Life", "Alice Deejay", 1999],
+["Dit Is Mijn Stad", "Bastiaan Ragas", 2007],
+["Ik Neem Je Mee", "Gers Pardoel", 2011],
+["Dreams (Will Come Alive)", "2 Brothers On The 4th Floor", 1994],
+["Wêr Bisto", "Twarres", 2000],
+["Laat De Zon In Je Hart", "René Schuurmans", 2007],
+["Zo Kan Het Dus Ook", "Maan", 2019],
+["Get Ready For This", "2 Unlimited", 1991],
+["Suzanne", "V.O.F. De Kunst", 1983],
+["Laat Me Nu Toch Niet Alleen", "Clouseau", 1995],
+["In Het Donker", "Kadanz", 1983],
+["Somebody Else's Lover", "Total Touch", 1996],
+["Uit De Schaduw", "I.O.S.", 2006],
+["Zing Voor Me", "Lange Frans & Thé Lau", 2010],
+["Baby Get Higher", "VanVelzen", 2006],
+["Zwijgen", "Het Goede Doel", 1986],
+["Sex On The Beach", "T-Spoon", 1997],
+["Stilte In De Storm", "Jan Smit", 2008],
+["Get Spanish", "De Jeugd van Tegenwoordig", 2010],
+["Je Vecht Nooit Alleen", "3JS", 2011],
+["Ademnood", "Linda, Roos & Jessica", 1995],
+["Vrijgezel", "Benny Neyman", 1981],
+["De Eerste Keer", "Maxine & Franklin Brown", 1996],
+["Even Aan Mijn Moeder Vragen", "Bloem", 1980],
+["Hallelujah", "Lisa Lois", 2009],
+["Zondag", "Rob de Nijs", 1980],
+["Eén Kopje Koffie", "V.O.F. De Kunst", 1987],
+["You'll Never Walk Alone", "Lee Towers", 1976],
+["Als Je Wint", "Herman Brood & Henny Vrienten", 1984],
+["Het Werd Zomer", "Rob de Nijs", 1977],
+["Je Loog Tegen Mij", "Drukwerk", 1981],
+["Als De Zon Schijnt", "André van Duin", 1982],
+["Kom Van Dat Dak Af", "Peter Koelewijn & Zijn Rockets", 1959],
+["Paloma Blanca", "George Baker Selection", 1975],
+["You're The Greatest Lover", "Luv'", 1978],
+["Radio", "Dolly Dots", 1979],
+["Welterusten, Mijnheer De President", "Boudewijn de Groot", 1966],
+["Zing, Vecht, Huil, Bid, Lach, Werk En Bewonder", "Ramses Shaffy", 1971],
+["Late At Night", "Maywood", 1980],
+["You And Me", "Spargo", 1980],
+["Better Off Alone", "DJ Jurgen", 1999],
+["Oya Lélé", "K3", 2003],
+["You", "Ten Sharp", 1991],
+["It's The First Time", "Loïs Lane", 1989],
+["Gaia", "Valensia", 1993],
+["Dansplaat", "Brainpower", 2002],
+["Schudden", "Def Rhymz", 2001],
+["Bagagedrager", "Gers Pardoel & Sef", 2011],
+["Op Fietse", "Skik", 1997],
+["Kon Ik Maar Even Bij Je Zijn", "Gordon", 1991],
+["Ik Heb De Hele Nacht Liggen Dromen", "Wolter Kroes", 2000],
+["Het Is Altijd Lente In De Ogen Van De Tandarts-Assistente", "Peter de Koning", 1995],
+["Energie", "Ronnie Flex & Frenna", 2017]];
+const APP_VER = '2.0';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT;
@@ -1830,8 +2131,8 @@ const meervoud = (n, een, meer) => n + ' ' + (n === 1 ? een : meer);
 
 /* ===== Opslag (blijft bewaard in deze browser) ===== */
 const KEY = 'pubquiz.v1';
-const DEF = { form:'mix', tijd:30, snel:true, jokers:3, volgorde:'ronde', drink:true };
-const store = Object.assign({ aan:{}, eigen:[], edits:{}, game:null }, (() => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } })());
+const DEF = { form:'mix', tijd:30, snel:true, jokers:3, volgorde:'ronde', drink:true, aantal:50, muziek:true, rad:true, maatje:true };
+const store = Object.assign({ aan:{}, eigen:[], edits:{}, gespeeld:{}, gehoord:{}, game:null }, (() => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } })());
 store.set = Object.assign({}, DEF, store.set);
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
 
@@ -1846,15 +2147,22 @@ const NIVEAUS = [
   { n:'Gemiddeld', u:'Gewone straf', g:1.6, max:3 },
   { n:'Geoefend', u:'Grotere straf', g:2.4, max:4 }
 ];
+const SHOTS = [['s1','Jägermeister',35],['s2','Tequila',38],['s3','Sambuca',38],['s4','Apfelkorn',18],['s5','Licor 43',31],['s6','Limoncello',28],['s7','Flügel',10],['s8','Watershot',0]].map(([id, n, p]) => ({ id, n, p }));
+if(!Array.isArray(store.shots)) store.shots = SHOTS;
 const SHOT_ML = 35, drankIcon = d => !d.p ? '🥤' : d.p > 20 ? '🥃' : d.p > 10 ? '🍷' : '🍺';
 const drankVan = p => store.dranken.find(d => d.id === p.drank) || null;
+const enLijst = a => a.length < 2 ? a[0] || '' : a.slice(0, -1).join(', ') + ' en ' + a[a.length - 1];
 const pctTxt = d => d.p ? String(d.p).replace('.', ',') + '%' : 'alcoholvrij';
 // alles wat een speler tot nu toe moest drinken: eigen fouten en slokken die een ander uitdeelde
 function gehad(pid, tot, ook){
   const l = [];
-  store.game.log.slice(0, tot).forEach(r => { if(!r) return; if(r[pid] && !r[pid].ok && r[pid].straf) l.push(r[pid].straf); Object.values(r).forEach(x => { if(x.geef && x.geef.naar === pid) l.push(x.geef.straf); }); });
+  const g = store.game, log = tot == null ? g.log : g.log.slice(0, tot);
+  log.forEach((r, i) => { if(!r) return; const y = r[pid]; if(y && !y.ok && !y.schild && y.straf) l.push(y.straf); if(y && y.mee) l.push(y.mee.straf); Object.values(r).forEach(x => { if(x.geef && x.geef.naar === pid) l.push(x.geef.straf); });
+    const d = g.rads && g.rads[i]; if(d && d.wie === pid && d.straf) l.push(d.straf); });
   return ook ? l.concat(ook) : l;
 }
+// de grens groeit mee met de quiz, zodat niemand alles in het begin opdrinkt (in grammen alcohol)
+function grens(nv){ const g = store.game; return nv.max * 10 * Math.min(1, .3 + .7 * (g.i + 1) / Math.max(1, g.qs.length)); }
 // n = uitgedeelde slokken; zonder n is het de straf voor een fout antwoord
 function maakStraf(pid, eerder, n){
   const p = store.game.players[pid], d = drankVan(p), nv = NIVEAUS[p.niv] || NIVEAUS[0];
@@ -1862,14 +2170,30 @@ function maakStraf(pid, eerder, n){
   const water = { t:meervoud(n || 2, 'slok', 'slokken') + ' water', ic:'💧', a:0, rem:1 };
   const op = eerder.reduce((s, x) => s + x.a, 0), perMl = d.p / 100 * .8;
   if(d.p > 20){
-    const shot = SHOT_ML * perMl, sp = n ? n * .8 : nv.g; if(op + shot > nv.max * 10) return water;
-    let spaar = sp; for(const x of eerder.slice().reverse()){ if(x.a) break; spaar += x.sp || 0; }
+    const shot = SHOT_ML * perMl, sp = n ? n * .8 : nv.g; if(op + shot > grens(nv)) return water;
+    let spaar = sp; for(const x of eerder.slice().reverse()){ if(x.rad) continue; if(x.a) break; spaar += x.sp || 0; }
     if(spaar >= shot - .01) return { t:'1 × ' + d.n, ic:'🥃', a:shot, sp };
     return { t:'Nog ' + meervoud(Math.ceil((shot - spaar) / nv.g - .01), 'fout', 'fouten') + ' tot ' + d.n, ic:'⏳', a:0, sp };
   }
   const slok = (d.p > 8 ? 15 : 20) * perMl; if(!n) n = Math.min(4, Math.max(1, Math.round(nv.g / slok)));
-  if(op + n * slok > nv.max * 10) return water;
+  if(op + n * slok > grens(nv)) return water;
   return { t:meervoud(n, 'slok', 'slokken') + ' ' + d.n, ic:drankIcon(d), a:n * slok };
+}
+// shotje van het rad: 'rustig aan' krijgt een half shotje, en ook hier geldt de grens
+function radStraf(pid, s){
+  const p = store.game.players[pid], d = drankVan(p), nv = NIVEAUS[p.niv] || NIVEAUS[0], vol = s.p / 100 * .8 * SHOT_ML;
+  if(!s.p) return { t:s.n, ic:'💧', a:0, rad:1 };
+  if(!nv.g || !d || !d.p) return { t:'Shotje ' + (d && !d.p ? d.n : 'fris'), ic:'🥤', a:0, rad:1 };
+  const over = grens(nv) - gehad(pid).reduce((q, x) => q + x.a, 0);
+  if(p.niv > 1 && vol <= over) return { t:'1 × ' + s.n, ic:'🥃', a:vol, rad:1 };
+  if(vol / 2 <= over) return { t:'Half shotje ' + s.n, ic:'🥃', a:vol / 2, rad:1 };
+  return { t:'Shotje water', ic:'💧', a:0, rad:1, rem:1 };
+}
+// drie goed op rij = een schild (maximaal één tegelijk); de volgende fout kost dan niets
+function schildStand(pid, tot){
+  let reeks = 0, heeft = false; const g = store.game;
+  (tot == null ? g.log : g.log.slice(0, tot)).forEach(r => { const x = r && r[pid]; if(!x) return; if(!x.ok){ reeks = 0; heeft = false; } else if(++reeks === 3){ reeks = 0; heeft = true; } });
+  return { reeks, heeft };
 }
 function glazen(pid){ return gehad(pid).reduce((s, x) => s + x.a, 0) / 10; }
 // joker ingezet en goed: slokken uitdelen aan een tegenstander
@@ -1877,10 +2201,13 @@ function magGeven(pid){ const g = store.game, r = g.phase === 'antwoord' && g.lo
 
 /* ===== Vragenbank ===== */
 const BASE = [];
-BASE_CATS.forEach(([cat, , qs]) => qs.forEach(([q, a, w, x]) => BASE.push(Object.assign({ id:'b' + (BASE.length + 1), cat, q, a, w }, x))));
+BASE_CATS.forEach(([cat, , qs]) => qs.forEach(([q, a, w, x]) => BASE.push(Object.assign({ id:'b' + (BASE.length + 1), cat, q, a, w, b:BEELD[BASE.length] }, x))));
+{ let n = 0; EXTRA.forEach(([cat, qs]) => qs.forEach(([q, a, w, b, o]) => BASE.push({ id:'n' + (++n), cat, q, a, w, b, o }))); }
+const KLEUR = { 'Aardrijkskunde':'#4d8a57', 'Geschiedenis':'#8c2f22', 'Muziek':'#a8571d', 'Film, tv en boeken':'#3f6078', 'Wetenschap en natuur':'#5f7a2c', 'Sport, eten en drinken':'#b07a14', 'Meezingen':'#8a3b63' };
 const catIcon = c => (BASE_CATS.find(x => x[0] === c) || [0, '💬'])[1];
-function vragen(){ return BASE.map(b => store.edits[b.id] ? Object.assign({ gewijzigd:true }, store.edits[b.id], { id:b.id, uit:b.uit }) : b).concat(store.eigen); }
-function isAan(v){ return store.aan[v.id] != null ? store.aan[v.id] : !v.uit; }
+function vragen(){ return BASE.map(b => store.edits[b.id] ? Object.assign({ gewijzigd:true }, store.edits[b.id], { id:b.id }) : b).concat(store.eigen).map((v, i) => [v, i]).sort((x, y) => catNr(x[0].cat) - catNr(y[0].cat) || x[1] - y[1]).map(x => x[0]); }
+function catNr(c){ const i = BASE_CATS.findIndex(x => x[0] === c); return i < 0 ? 99 : i; }
+function isAan(v){ return store.aan[v.id] != null ? store.aan[v.id] : true; }
 function gekozen(){ return vragen().filter(isAan); }
 function catsVan(l){ return [...new Set(l.map(v => v.cat))]; }
 
@@ -1905,7 +2232,7 @@ const STOPW = new Set(['the','de','het','a','an','een','and','en','feat','ft','f
 function toks(s){ return norm(s).split(' ').filter(w => w && !STOPW.has(w)); }
 function wordEq(a, b){ if(a === b) return true; const L = Math.max(a.length, b.length); return L >= 5 && lev(a, b) <= (L >= 8 ? 2 : 1); }
 function goedEen(guess, target){
-  if(/^\d+([.,]\d+)?( km)?$/.test(String(target).trim())) return getal(guess) === getal(target);     // getallen en jaartallen: precies goed
+  if(/^\d+([.,]\d+)?( km| jaar)?$/.test(String(target).trim())) return getal(guess) === getal(target);     // getallen en jaartallen: precies goed
   const g = normT(guess), t = normT(target); if(!g || !t) return false;
   const G = g.replace(/ /g, ''), T = t.replace(/ /g, '');
   if(G === T) return true;
@@ -2092,7 +2419,7 @@ function show(name){
   $('s-' + name).classList.add('active'); window.scrollTo(0, 0);
   ({ start:renderStart, vragen:renderVragen, dranken:renderDranken, settings:renderSettings, lobby:renderLobby, game:renderGame, podium:renderPodium })[name]();
 }
-document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { pauzeer(true); show(b.dataset.go); }));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { pauzeer(true); stopMuz(); show(b.dataset.go); }));
 function ask(h, p, no, yes, fn){
   $('ask-h').textContent = h; $('ask-p').textContent = p; $('ask-no').textContent = no; $('ask-yes').textContent = yes;
   $('m-ask').classList.add('show'); $('ask-no').onclick = () => $('m-ask').classList.remove('show');
@@ -2101,12 +2428,16 @@ function ask(h, p, no, yes, fn){
 document.addEventListener('keydown', e => { if(e.key === 'Escape') document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')); });
 
 const FORMS = { mix:['Mix','meerkeuze en open'], mc:['Meerkeuze','tik op A, B, C of D'], open:['Open','zelf typen'] };
+const aantal = l => store.set.aantal ? Math.min(store.set.aantal, l.length) : l.length;
+const rondes = l => store.set.volgorde === 'ronde' ? Math.min(catsVan(l).length, aantal(l)) : Math.ceil(aantal(l) / 10);
 function renderStart(){
   const l = gekozen(), g = store.game, s = store.set;
-  $('stats').innerHTML = `<span class="chip"><b>${l.length}</b> vragen</span><span class="chip"><b>${catsVan(l).length}</b> categorieën</span>`;
+  const nq = aantal(l), nm = s.muziek ? 3 * rondes(l) : 0;
+  $('st-sub').textContent = s.drink ? 'Weet je het niet? Dan drink je.' : 'Wie weet het meest?';
+  $('stats').innerHTML = `<span class="chip"><b>${nq}</b> vragen</span>${nm ? `<span class="chip"><b>${nm}</b> meezingers</span>` : ''}<span class="chip"><b>${rondes(l)}</b> rondes</span>`;
   $('play-label').textContent = g ? 'Verder met de quiz' : 'Quiz starten';
-  $('play-sub').textContent = g ? (g.phase === 'lobby' ? 'Het wachtscherm staat open, code ' + g.code : 'Je was bij vraag ' + (Math.min(g.i, g.qs.length - 1) + 1) + ' van ' + g.qs.length) : 'Open het wachtscherm en laat de spelers meedoen';
-  $('vr-sub').textContent = `${l.length} van ${DOEL} gekozen`;
+  $('play-sub').textContent = g ? (g.phase === 'lobby' ? 'Het wachtscherm staat open, code ' + g.code : 'Je was bij vraag ' + (g.i + 1) + ' van ' + g.qs.length) : 'Open het wachtscherm en laat de spelers meedoen';
+  $('vr-sub').textContent = `${l.length} staan aan, de quiz speelt er ${nq}`;
   $('set-sub').textContent = `${FORMS[s.form][0]}, ${s.tijd ? s.tijd + ' seconden per vraag' : 'geen tijdslimiet'}`;
   $('dr-sub').textContent = s.drink ? store.dranken.map(d => d.n).join(', ') : 'Drankstraf staat uit';
   $('ver').textContent = 'versie ' + APP_VER;
@@ -2127,15 +2458,15 @@ function renderVragen(){
   $('v-cats').innerHTML = ['', ...cats].map(c => `<button type="button" class="${c === vCat ? 'on' : ''}" aria-pressed="${c === vCat}" data-c="${esc(c)}">${c ? catIcon(c) + ' ' + esc(c) : 'Alles'}</button>`).join('');
   $('v-cats').querySelectorAll('button').forEach(b => b.onclick = () => { vCat = b.dataset.c; renderVragen(); });
   const l = all.filter(v => !vCat || v.cat === vCat);
-  $('v-list').innerHTML = l.map(v => `<div class="vq"><label><input type="checkbox" data-id="${v.id}" ${isAan(v) ? 'checked' : ''}><span class="t"><b>${esc(v.q)}</b><span>${esc(v.a)}</span><small>${v.w.length ? 'Fout: ' + v.w.map(esc).join(', ') : 'Open vraag'}</small></span></label><button type="button" class="ed" data-e="${v.id}">Wijzig</button></div>`).join('');
+  $('v-list').innerHTML = l.map(v => `<div class="vq"><label><input type="checkbox" data-id="${v.id}" ${isAan(v) ? 'checked' : ''}><span class="ve" aria-hidden="true">${esc(beeldVan(v)[0])}</span><span class="t"><b>${esc(v.q)}</b><span>${esc(v.a)}</span><small>${v.w.length ? 'Fout: ' + v.w.map(esc).join(', ') : 'Open vraag'}</small></span></label><button type="button" class="ed" data-e="${v.id}">Wijzig</button></div>`).join('');
   $('v-list').querySelectorAll('input').forEach(i => i.onchange = () => { store.aan[i.dataset.id] = i.checked; save(); telVragen(); });
   $('v-list').querySelectorAll('[data-e]').forEach(b => b.onclick = () => openVraag(all.find(v => v.id === b.dataset.e)));
   $('v-all').onclick = () => { const aan = !l.every(isAan); l.forEach(v => store.aan[v.id] = aan); save(); renderVragen(); };
   telVragen();
 }
 function telVragen(){
-  const all = vragen(), l = all.filter(v => !vCat || v.cat === vCat), n = gekozen().length, d = DOEL - n;
-  $('v-count').innerHTML = `${n} van ${DOEL} gekozen<small>${d > 0 ? 'Nog ' + d + ' erbij voor een volle quiz' : d < 0 ? meervoud(-d, 'vraag', 'vragen') + ' meer dan 50, de quiz speelt ze allemaal' : 'Precies goed'}</small><i><b style="width:${Math.min(100, n / DOEL * 100)}%"></b></i>`;
+  const all = vragen(), l = all.filter(v => !vCat || v.cat === vCat), n = gekozen().length, k = aantal(gekozen());
+  $('v-count').innerHTML = `${n} van ${all.length} vragen aan<small>${store.set.aantal > n ? 'Je hebt een quiz van ' + store.set.aantal + ' ingesteld, dus zet er nog ' + (store.set.aantal - n) + ' aan.' : 'Een quiz speelt er ' + k + ', eerst de vragen die je nog niet hebt gehad.'}</small><i><b style="width:${n / all.length * 100}%"></b></i>`;
   $('v-info').textContent = l.filter(isAan).length + ' van ' + l.length + ' aan';
   $('v-all').textContent = l.every(isAan) ? 'Alles uit' : 'Alles aan';
   $('v-list').querySelectorAll('input').forEach(i => i.closest('.vq').classList.toggle('off', !i.checked));
@@ -2145,7 +2476,7 @@ function openVraag(v){
   bewerk = v || null;
   $('q-title').textContent = v ? 'Vraag wijzigen' : 'Nieuwe vraag';
   $('q-cats').innerHTML = catsVan(vragen()).map(c => `<option value="${esc(c)}">`).join('');
-  $('q-cat').value = v ? v.cat : vCat; $('q-q').value = v ? v.q : ''; $('q-a').value = v ? v.a : '';
+  $('q-cat').value = v ? v.cat : vCat; $('q-q').value = v ? v.q : ''; $('q-a').value = v ? v.a : ''; $('q-b').value = v && v.b || '';
   [0, 1, 2].forEach(i => $('q-w' + (i + 1)).value = v && v.w[i] || '');
   const del = $('q-del'); del.style.display = v && (v.eigen || v.gewijzigd) ? '' : 'none';
   del.textContent = v && v.eigen ? 'Vraag verwijderen' : 'Terug naar de oorspronkelijke vraag';
@@ -2161,6 +2492,7 @@ $('q-form').addEventListener('submit', e => {
   if(fout) return;
   const a = $('q-a').value.trim();
   const n = { cat:$('q-cat').value.trim() || 'Eigen vragen', q:$('q-q').value.trim(), a, w:[1, 2, 3].map(i => $('q-w' + i).value.trim()).filter((x, i, l) => x && norm(x) !== norm(a) && l.indexOf(x) === i) };
+  const bl = $('q-b').value.trim(); if(bl) n.b = bl;
   if(bewerk && a === bewerk.a){ if(bewerk.alt) n.alt = bewerk.alt; }
   if(bewerk && bewerk.o) n.o = 1;
   if(!bewerk){ const id = 'e' + randStr(8); store.eigen.push(Object.assign(n, { id, eigen:true })); store.aan[id] = true; }
@@ -2181,19 +2513,34 @@ function renderDranken(){
     if(!over.some(d => !d.p)){ toast('Laat minstens één drank zonder alcohol staan.'); return; }
     store.dranken = over; save(); renderDranken(); mpBroadcast();
   });
+  $('sh-list').innerHTML = store.shots.map(d => `<div class="dr"><span class="di">${d.p ? '🥃' : '💧'}</span><b>${esc(d.n)}</b><small>${pctTxt(d)}</small><button type="button" class="kick" data-d="${esc(d.id)}" aria-label="${esc(d.n)} verwijderen">×</button></div>`).join('');
+  $('sh-list').querySelectorAll('button').forEach(b => b.onclick = () => {
+    if(store.shots.length < 3){ toast('Het rad heeft minstens twee shotjes nodig.'); return; }
+    store.shots = store.shots.filter(d => d.id !== b.dataset.d); save(); renderDranken();
+  });
+  document.querySelectorAll('#dr-w button').forEach(b => { const o = b.dataset.w === drWaar; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
 }
 ['dr-n', 'dr-p'].forEach(k => $(k).addEventListener('input', () => $('e-dr').classList.remove('show')));
 $('dr-form').addEventListener('submit', e => {
   e.preventDefault();
   const n = $('dr-n').value.trim(), r = $('dr-p').value.trim().replace(',', '.').replace('%', ''), p = r === '' ? NaN : Number(r);
-  const m = !n ? 'Vul een naam in.' : !(p >= 0 && p <= 60) ? 'Vul een percentage in van 0 tot en met 60.' : store.dranken.some(d => norm(d.n) === norm(n)) ? 'Deze drank staat er al.' : '';
+  const lijst = drWaar === 'rad' ? store.shots : store.dranken;
+  const m = !n ? 'Vul een naam in.' : !(p >= 0 && p <= 60) ? 'Vul een percentage in van 0 tot en met 60.' : lijst.some(d => norm(d.n) === norm(n)) ? 'Deze drank staat er al.' : drWaar === 'rad' && lijst.length >= 12 ? 'Er passen maximaal 12 shotjes op het rad.' : '';
   $('e-dr').textContent = m; $('e-dr').classList.toggle('show', !!m); if(m) return;
-  store.dranken.push({ id:'x' + randStr(6), n, p }); save(); e.target.reset(); renderDranken(); mpBroadcast(); toast(n + ' toegevoegd');
+  lijst.push({ id:'x' + randStr(6), n, p }); save(); e.target.reset(); renderDranken(); mpBroadcast(); toast(n + ' toegevoegd');
 });
 
+let drWaar = 'kaart';
+document.querySelectorAll('#dr-w button').forEach(b => b.onclick = () => { drWaar = b.dataset.w; renderDranken(); });
+
 /* ===== Instellingen ===== */
+const AU = (a, b) => [[true, 'Aan', a], [false, 'Uit', b]];
 const SETS = [
-  ['drink', 'Drankstraf', [[true, 'Aan', 'fout is drinken'], [false, 'Uit', 'alleen punten']], 'De straf hangt af van het drankje en het niveau dat de speler kiest. Na 2, 3 of 4 glazen, afhankelijk van het niveau, wordt de straf water.'],
+  ['aantal', 'Aantal vragen', [[25, '25'], [50, '50'], [75, '75'], [100, '100'], [0, 'Alles']], 'De vragen worden eerlijk over de categorieën verdeeld. Meezingers komen er nog bij.'],
+  ['muziek', 'Meezingers uit 100% NL', AU('3 nummers na elke ronde', 'geen muziekfragmenten'), 'Het grote scherm speelt een fragment van 30 seconden. De spelers raden de titel of de artiest. Hiervoor is internet nodig.'],
+  ['drink', 'Drankstraf', [[true, 'Aan', 'fout is drinken'], [false, 'Uit', 'alleen punten']], 'De straf hangt af van het drankje en het niveau dat de speler kiest. De app spreidt de drank over de quiz, tot hooguit 2, 3 of 4 glazen per niveau. Daarom is de straf soms water. Drie goede antwoorden op rij leveren altijd een schild op: met drankstraf kost je volgende fout dan geen drank, zonder drankstraf krijg je er toch 5 punten voor.'],
+  ['rad', 'Shotjesrad', AU('elke 5 vragen', 'geen rad'), 'Wie in de laatste 5 vragen de minste punten haalde, draait en neemt het shotje. De shotjes kies je bij Dranken.', 1],
+  ['maatje', 'Drinkmaatje', AU('elke ronde een ander', 'ieder voor zich'), 'Heeft je maatje het fout, dan drink je 1 slok mee.', 1],
   ['form', 'Soort vragen', Object.entries(FORMS).map(([k, x]) => [k, x[0], x[1]]), 'Vragen zonder foute antwoorden zijn altijd open. Kleine tikfouten rekent de app goed, en jij kunt elk open antwoord zelf nog goed- of afkeuren.'],
   ['tijd', 'Tijd per vraag', [[20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s'], [0, 'Geen']], 'Heeft iedereen geantwoord, dan komt het antwoord meteen.'],
   ['snel', 'Bonus voor snelheid', [[true, 'Aan', 'tot 5 punten extra'], [false, 'Uit', '10 punten per vraag']], 'Werkt alleen met een tijdslimiet.'],
@@ -2201,38 +2548,67 @@ const SETS = [
   ['volgorde', 'Volgorde', [['ronde', 'Per categorie', 'elke categorie is een ronde'], ['mix', 'Door elkaar', 'tussenstand na 10 vragen']], '']
 ];
 function renderSettings(){
-  $('set-box').innerHTML = (store.game ? '<div class="notice ok">Er loopt nu een quiz. Wijzigingen gelden vanaf de volgende.</div>' : '') + SETS.map(([k, h, o, p]) => `<div class="panel"><div class="seth">${h}</div><div class="seg segn">${o.map(([v, l, sub], i) => `<button type="button" data-k="${k}" data-i="${i}" class="${store.set[k] === v ? 'on' : ''}" aria-pressed="${store.set[k] === v}">${l}${sub ? `<small>${sub}</small>` : ''}</button>`).join('')}</div>${p ? `<p class="setp">${p}</p>` : ''}</div>`).join('');
+  $('set-box').innerHTML = (store.game ? '<div class="notice ok">Er loopt nu een quiz. Wijzigingen gelden vanaf de volgende.</div>' : '') + SETS.filter(s => !s[4] || store.set.drink).map(([k, h, o, p]) => `<div class="panel"><div class="seth">${h}</div><div class="seg segn">${o.map(([v, l, sub], i) => `<button type="button" data-k="${k}" data-i="${i}" class="${store.set[k] === v ? 'on' : ''}" aria-pressed="${store.set[k] === v}">${l}${sub ? `<small>${sub}</small>` : ''}</button>`).join('')}</div>${p ? `<p class="setp">${p}</p>` : ''}</div>`).join('');
   $('set-box').querySelectorAll('button').forEach(b => b.onclick = () => { store.set[b.dataset.k] = SETS.find(s => s[0] === b.dataset.k)[2][b.dataset.i][0]; save(); renderSettings(); });
 }
 
 /* ===== Spel (spelleider) ===== */
-function nieuwSpel(){ store.game = { code:makeCode(), players:{}, phase:'lobby', i:0, qs:[], rondes:[], ans:{}, log:[], set:Object.assign({}, store.set) }; save(); }
+function nieuwSpel(){ store.game = { code:makeCode(), players:{}, phase:'lobby', i:0, qs:[], rondes:[], ans:{}, log:[], rads:{}, koppels:[], set:Object.assign({}, store.set) }; save(); }
 function maakVragen(g){
   g.set = Object.assign({}, store.set);
-  const l = gekozen(); let groepen;
+  const l = kiesVragen(gekozen()); let groepen; g.rads = {};
+  const nrs = g.set.muziek ? verseNummers() : [];
   if(g.set.volgorde === 'ronde') groepen = catsVan(l).map(c => [c, catIcon(c), shuffle(l.filter(v => v.cat === c))]);
   else { const s = shuffle(l); groepen = []; for(let i = 0; i < s.length; i += 10) groepen.push(['Ronde ' + (i / 10 + 1), '🎲', s.slice(i, i + 10)]); }
   g.qs = []; g.rondes = [];
   groepen.forEach(([naam, icon, vs], r) => {
-    g.rondes.push({ naam, icon, start:g.qs.length, n:vs.length });
+    g.rondes.push({ naam, icon, n:vs.length, muz:0 });
     vs.forEach(v => {
-      const mc = v.w.length > 0 && (g.set.form === 'mc' || (g.set.form === 'mix' && !v.o)), x = { r, cat:v.cat, q:v.q, a:v.a, alt:v.alt, form:mc ? 'mc' : 'open' };
+      const mc = v.w.length > 0 && (g.set.form === 'mc' || (g.set.form === 'mix' && !v.o)), x = { id:v.id, r, cat:v.cat, b:beeldVan(v), q:v.q, a:v.a, alt:v.alt, form:mc ? 'mc' : 'open' };
       if(mc){ x.opts = shuffle([v.a, ...v.w]); x.goed = x.opts.indexOf(v.a); }
       g.qs.push(x);
     });
+    if(g.set.muziek) for(let k = 0; k < 3 && nrs.length; k++){ g.qs.push(maakMuz(nrs.shift(), r, g.set.form === 'open' || (g.set.form === 'mix' && k === 2) ? 'open' : 'mc')); g.rondes[r].muz++; }
   });
+  g.reserve = nrs.slice(0, 60);
+}
+function kiesVragen(l){
+  const n = aantal(l), potten = shuffle(catsVan(l)).map(c => { const p = shuffle(l.filter(v => v.cat === c)); return p.filter(v => !store.gespeeld[v.id]).concat(p.filter(v => store.gespeeld[v.id])); });
+  const uit = []; while(uit.length < n) potten.forEach(p => { if(uit.length < n && p.length) uit.push(p.shift()); });
+  if(l.every(v => store.gespeeld[v.id])) store.gespeeld = {};
+  return uit;
+}
+const beeldVan = v => { const b = String(v.b || '').trim().split(/\s+/).filter(Boolean).slice(0, 3); return b.length ? b : [catIcon(v.cat), '🍺', '❔']; };
+function beeldHtml(b, cat, i){
+  if(b === 'muz') return `<div class="beeld vinyl" aria-hidden="true"><div class="plaat"></div><div class="noot n1">🎵</div><div class="noot n2">🎤</div></div>`;
+  return `<div class="beeld" style="--k:${KLEUR[cat] || '#8c2f22'};--d:${[-7, 5, -3, 8][i % 4]}deg" aria-hidden="true"><div class="vilt"><span>${esc(b[0])}</span></div>${b[1] ? `<i class="k1">${esc(b[1])}</i>` : ''}${b[2] ? `<i class="k2">${esc(b[2])}</i>` : ''}</div>`;
 }
 const G = () => store.game;
 const vraag = () => G().qs[G().i];
 function verbonden(){ return Object.keys(G().players).filter(p => mpLinks[p]); }
 function tijdOver(){ const g = G(); return !g.set.tijd ? null : g.pauze != null ? g.pauze : Math.max(0, g.eind - Date.now()); }
-function naarRonde(){ const g = G(); g.phase = 'ronde'; g.ans = {}; save(); renderGame(); mpBroadcast(); }
+// koppels per ronde; bij een oneven aantal is er één drietal
+function maakKoppels(){
+  const g = G(), p = shuffle(Object.keys(g.players)); g.koppels = [];
+  if(g.set.drink === false || !g.set.maatje || p.length < 2) return;
+  while(p.length) g.koppels.push(p.splice(0, p.length === 3 ? 3 : 2));
+}
+const matenVan = pid => ((G().koppels || []).find(k => k.includes(pid)) || []).filter(k => k !== pid && G().players[k]);
+function naarRonde(){ const g = G(); g.phase = 'ronde'; g.ans = {}; maakKoppels(); laadRonde(); save(); renderGame(); mpBroadcast(); }
 function startVraag(){
-  const g = G(); g.phase = 'vraag'; g.ans = {}; g.pauze = null; g.begin = Date.now(); g.eind = g.begin + g.set.tijd * 1000;
+  const g = G(), q = vraag();
+  if(q.muz && !q.url){
+    g.phase = 'laden'; g.ans = {}; renderGame(); mpBroadcast();
+    laadMuz(q).then(ok => { if(G() !== g || g.phase !== 'laden' || vraag() !== q) return; if(ok) startVraag(); else slaOver(); });
+    return;
+  }
+  if(q.muz){ store.gehoord[q.muz.t] = 1; speel(q); } else store.gespeeld[q.id] = 1;
+  g.phase = 'vraag'; g.ans = {}; g.pauze = null; g.begin = Date.now(); g.eind = g.begin + g.set.tijd * 1000;
   save(); renderGame(); mpBroadcast();
 }
 function pauzeer(aan){
   const g = G(); if(!g || g.phase !== 'vraag' || !g.set.tijd || (g.pauze != null) === aan) return;
+  if(vraag().muz){ if(aan) stopMuz(); else speel(vraag()); }
   if(aan) g.pauze = tijdOver(); else { g.eind = Date.now() + g.pauze; g.pauze = null; }
   save(); mpBroadcast(); if($('s-game').classList.contains('active')) renderGame();
 }
@@ -2243,27 +2619,123 @@ function onthul(){
     const x = g.ans[pid] || {}, heeft = x.v != null && String(x.v).trim() !== '';
     rij[pid] = { v:heeft ? x.v : null, ms:x.ms != null ? x.ms : g.set.tijd * 1000, joker:!!x.joker && heeft, ok:isGoed(x.v, q) };
     if(rij[pid].joker) g.players[pid].jokers = Math.max(0, g.players[pid].jokers - 1);
-    punten(rij[pid]);
-    if(g.set.drink !== false) rij[pid].straf = maakStraf(pid, gehad(pid, g.i));
   });
-  g.log[g.i] = rij; g.phase = 'antwoord'; g.pauze = null; save(); renderGame(); mpBroadcast();
+  g.log[g.i] = rij; herbereken(); g.phase = 'antwoord'; g.pauze = null; save(); renderGame(); mpBroadcast();
+}
+function herbereken(){
+  const g = G(), rij = g.log[g.i], drink = g.set.drink !== false;
+  Object.keys(rij).forEach(pid => { const x = rij[pid], s = schildStand(pid, g.i); x.schild = !x.ok && s.heeft; x.verdiend = x.ok && !s.heeft && s.reeks === 2; punten(x); delete x.mee; if(drink && !x.straf) x.straf = maakStraf(pid, gehad(pid, g.i)); });
+  if(drink) Object.keys(rij).forEach(pid => { const v = matenVan(pid).filter(m => rij[m] && !rij[m].ok && !rij[m].schild); if(!v.length) return; const x = rij[pid]; x.mee = { van:v, straf:maakStraf(pid, gehad(pid, g.i).concat(!x.ok && !x.schild ? x.straf : []), v.length) }; });
 }
 function punten(x){
   const s = G().set; let p = x.ok ? 10 : 0;
   if(x.ok && s.snel && s.tijd) p += Math.ceil(5 * Math.max(0, 1 - x.ms / (s.tijd * 1000)));
-  x.pts = x.joker ? p * 2 : p;
+  if(x.schild && s.drink === false && x.v != null) p = 5;
+  x.pts = x.joker && x.ok ? p * 2 : p;
 }
 function volgende(){
   const g = G();
+  ontgrendel();
   if(g.phase === 'lobby'){ maakVragen(g); naarRonde(); show('game'); }
   else if(g.phase === 'ronde') startVraag();
   else if(g.phase === 'vraag') onthul();
   else if(g.phase === 'antwoord'){
-    if(g.i + 1 >= g.qs.length){ einde(); return; }
-    g.i++; if(vraag().r !== g.qs[g.i - 1].r) naarRonde(); else startVraag();
-  }
+    stopMuz();
+    if(g.set.drink !== false && g.set.rad && (g.i + 1) % 5 === 0 && Object.keys(g.players).length && !g.rads[g.i]) naarRad(); else verder();
+  }else if(g.phase === 'rad'){ if(g.rads[g.i].klaar) verder(); else draai(); }
 }
-function einde(){ const g = G(); g.phase = 'end'; save(); show('podium'); mpBroadcast(); }
+function verder(){
+  const g = G(); if(g.i + 1 >= g.qs.length){ einde(); return; }
+  g.i++; if(vraag().r !== g.qs[g.i - 1].r) naarRonde(); else startVraag();
+}
+
+/* ===== Shotjesrad ===== */
+function naarRad(){
+  const g = G(), som = {}; Object.keys(g.players).forEach(p => som[p] = 0);
+  g.log.slice(-5).forEach(r => r && Object.keys(som).forEach(p => { if(r[p]) som[p] += r[p].pts; }));
+  const echt = verbonden().length ? verbonden() : Object.keys(som), min = Math.min(...echt.map(p => som[p]));
+  g.rads[g.i] = { wie:shuffle(echt.filter(p => som[p] === min))[0], shots:shuffle(store.shots).slice(0, 12), idx:null, klaar:false };
+  g.phase = 'rad'; save(); renderGame(); mpBroadcast();
+}
+function draai(){
+  const g = G(), d = g.rads[g.i]; if(!d || d.idx != null) return;
+  d.idx = randomInt(d.shots.length); d.hoek = 360 * 6 - (d.idx + .5) * 360 / d.shots.length; save(); mpBroadcast();
+  const w = $('g-rad'); if(w) w.style.transform = `rotate(${d.hoek}deg)`; if($('g-next')) $('g-next').textContent = 'Het rad draait…';
+  setTimeout(() => radKlaar(g, d), 4300);
+}
+function radKlaar(g, d){ if(G() !== g || d.klaar) return; d.klaar = true; if(g.players[d.wie]) d.straf = radStraf(d.wie, d.shots[d.idx]); save(); renderGame(); mpBroadcast(); }
+function radSvg(d){
+  const n = d.shots.length, K = ['#d98a22', '#8c2f22', '#4d7a45', '#f1ddb4'], P = a => [100 + 96 * Math.sin(a), 100 - 96 * Math.cos(a)].map(x => x.toFixed(2)).join(' ');
+  return `<div class="rad"><svg id="g-rad" viewBox="0 0 200 200" role="img" aria-label="Rad met ${d.shots.map(s => esc(s.n)).join(', ')}" style="transform:rotate(${d.idx != null ? d.hoek : 0}deg)"><circle cx="100" cy="100" r="99" fill="#fdf3dc"/>${d.shots.map((s, i) => { const a = i * 2 * Math.PI / n, b = (i + 1) * 2 * Math.PI / n, c = i === n - 1 && n % 4 === 1 ? 1 : i % 4, m = (i + .5) * 360 / n; return `<path d="M100 100L${P(a)}A96 96 0 ${b - a > Math.PI ? 1 : 0} 1 ${P(b)}Z" fill="${K[c]}"/><text transform="rotate(${(m - 90).toFixed(2)} 100 100)" x="${188}" y="103.5" text-anchor="end" font-size="${s.n.length > 13 ? 8 : 10}" font-weight="700" fill="${c === 1 || c === 2 ? '#fff' : '#22130a'}">${esc(s.n.length > 16 ? s.n.slice(0, 15) + '…' : s.n)}</text>`; }).join('')}<circle cx="100" cy="100" r="13" fill="#fdf3dc" stroke="#8c2f22" stroke-width="3"/></svg><b class="pijl"></b></div>`;
+}
+
+/* ===== Meezingers: fragmenten van 30 seconden via de openbare iTunes-zoekdienst, net als bij Familie Hitster ===== */
+const audio = new Audio(); audio.preload = 'auto';
+const STIL = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+let los = false;
+function ontgrendel(){ if(los) return; los = true; try{ audio.src = STIL; const p = audio.play(); if(p) p.catch(() => {}); }catch(e){} }
+function speel(q){ if(!q.url) return; if(audio.src !== q.url) audio.src = q.url; audio.loop = true; const p = audio.play(); if(p) p.catch(e => { if(e.name === 'NotAllowedError') toast('Tik op Speel af om het nummer te horen.'); }); }
+function stopMuz(){ try{ audio.pause(); }catch(e){} }
+function muzKnop(){ const b = $('g-muz'); if(b) b.textContent = audio.paused ? '▶ Speel af' : '⏸ Stop muziek'; document.querySelectorAll('.vinyl').forEach(v => v.classList.toggle('stil', audio.paused)); }
+['playing', 'pause'].forEach(e => audio.addEventListener(e, muzKnop));
+audio.addEventListener('error', () => { const g = G(), q = g && g.qs[g.i]; if(!q || !q.muz || audio.src === STIL || audio.src !== q.url) return; q.url = null; if(g.phase === 'vraag') startVraag(); else toast('Dit fragment is niet meer beschikbaar.'); });
+function verseNummers(){
+  const alle = NUMMERS.map(([t, a, j]) => ({ t, a, j })); let l = alle.filter(n => !store.gehoord[n.t]);
+  if(l.length < 60){ store.gehoord = {}; l = alle; }
+  return shuffle(l);
+}
+const delen = a => a.split(/\s*(?:,|&)\s*/).filter(Boolean);
+function maakMuz(n, r, form){
+  const titel = Math.random() < .5, x = { r, cat:'Meezingen', b:'muz', muz:n, q:titel ? 'Hoe heet dit nummer?' : 'Wie zingt dit nummer?', a:titel ? n.t : n.a, form, url:null };
+  x.alt = titel ? [n.t.replace(/\(.*?\)/g, '').trim()] : delen(n.a);
+  if(form === 'mc'){
+    const eigen = delen(n.a), k = NUMMERS.map(([t, a, j]) => ({ t, a, d:Math.abs(j - n.j) })).filter(m => m.t !== n.t && !delen(m.a).some(p => eigen.includes(p))).sort((p, q) => p.d - q.d).slice(0, 24);
+    const fout = [...new Set(shuffle(k).map(m => titel ? m.t : m.a))].slice(0, 3);
+    x.opts = shuffle([x.a, ...fout]); x.goed = x.opts.indexOf(x.a);
+  }
+  return x;
+}
+const mzW = s => norm(String(s).replace(/\(.*?\)|\[.*?\]/g, ' ').replace(/'/g, '')).split(' ').filter(w => w.length > 1 && !['the', 'de', 'het', 'and', 'en', 'feat', 'ft'].includes(w));
+function overlap(a, b){ const A = mzW(a), B = new Set(mzW(b)); return A.length ? A.filter(w => B.has(w)).length / A.length : 0; }
+function besteFragment(n, res){
+  let best = null, hoog = 0;
+  res.forEach((r, i) => {
+    if(!/^https:/.test(r.previewUrl || '') && !Net.local) return; if(!r.previewUrl) return;
+    const a = Math.max(overlap(n.a, r.artistName || ''), overlap(r.artistName || '', n.a)), t = overlap(n.t, r.trackName || ''); if(t < .5 || a < .34) return;
+    const s = a * 2 + t * 2 - i * .01 - (/karaoke|tribute|cover|made famous|in the style/i.test([r.artistName, r.collectionName, r.trackName].join(' ')) ? 2 : 0);
+    if(s > hoog){ hoog = s; best = r.previewUrl; }
+  });
+  return best;
+}
+function zoekItunes(term){
+  return new Promise(ok => {
+    const cb = 'pqit_' + randStr(10), sc = document.createElement('script'); let klaar = false;
+    const fin = v => { if(klaar) return; klaar = true; clearTimeout(t); window[cb] = () => {}; sc.remove(); ok(v); }, t = setTimeout(() => fin(null), 8000);
+    window[cb] = d => fin(d && Array.isArray(d.results) ? d.results : []); sc.onerror = () => fin(null);
+    sc.src = 'https://itunes.apple.com/search?' + new URLSearchParams({ media:'music', entity:'song', limit:'15', country:'NL', callback:cb, term }); document.head.appendChild(sc);
+  });
+}
+const bezig = new WeakMap();
+function laadMuz(q){
+  if(q.url) return Promise.resolve(true); if(bezig.has(q)) return bezig.get(q);
+  const g = G(), p = (async () => {
+    for(let i = 0; i < 5; i++){
+      let r = await zoekItunes(q.muz.t + ' ' + q.muz.a); if(r === null) return false;            // geen internet
+      const url = besteFragment(q.muz, r); if(url){ q.url = url; if(G() === g) save(); return true; }
+      if(!g.reserve.length) return false;
+      Object.assign(q, maakMuz(g.reserve.shift(), q.r, q.form));                                  // niet gevonden: ander nummer
+    }
+    return false;
+  })();
+  bezig.set(q, p); p.then(() => bezig.delete(q)); return p;
+}
+async function laadRonde(){ const g = G(), r = vraag().r; for(const q of g.qs.filter(x => x.muz && x.r === r)) if(!(await laadMuz(q))) return; }
+function slaOver(){
+  const g = G(), q = vraag(); toast('Geen fragment gevonden, dit nummer slaan we over.');
+  g.qs.splice(g.i, 1); g.rondes[q.r].muz--;
+  if(g.i >= g.qs.length){ g.i--; einde(); } else if(vraag().r !== q.r) naarRonde(); else startVraag();
+}
+function einde(){ const g = G(); stopMuz(); g.phase = 'end'; save(); show('podium'); mpBroadcast(); }
 function stand(tot){
   const g = G(); if(tot == null) tot = g.log.length;
   return Object.entries(g.players).map(([pid, p]) => { let sc = 0, ms = 0, ok = 0; g.log.slice(0, tot).forEach(r => { const x = r && r[pid]; if(x){ sc += x.pts; if(x.ok) ok++; ms += x.ms; } }); return { pid, name:p.name, sc, ok, ms }; })
@@ -2277,24 +2749,34 @@ function renderGame(){
   const q = vraag(), rd = g.rondes[q.r];
   setChars(charMap());
   $('g-round').textContent = rd.icon + ' ' + rd.naam;
+  if(q.muz && g.phase !== 'ronde') $('g-round').textContent = '🎤 Meezingen';
   $('g-count').innerHTML = `Vraag <b>${g.i + 1}</b> van ${g.qs.length}`;
   $('g-code').innerHTML = `Meedoen: code <b>${g.code}</b>`;
   let h = '', act = '';
   if(g.phase === 'ronde'){
     const st = stand();
-    h = `<div class="rnd"><div class="e">${rd.icon}</div><h3>${esc(rd.naam)}</h3><p>Ronde ${q.r + 1} van ${g.rondes.length}, ${meervoud(rd.n, 'vraag', 'vragen')}</p></div>` + (g.i && st.length ? `<label style="text-align:center;margin-bottom:10px">Tussenstand</label>` + boardHtml(st, null, 'breed') : '');
+    h = `<div class="rnd"><div class="e">${rd.icon}</div><h3>${esc(rd.naam)}</h3><p>Ronde ${q.r + 1} van ${g.rondes.length}, ${meervoud(rd.n, 'vraag', 'vragen')}${rd.muz ? ' en ' + meervoud(rd.muz, 'meezinger', 'meezingers') : ''}</p></div>` + (g.koppels.length ? `<div class="koppels"><label>Drinkmaatjes deze ronde</label>${g.koppels.map(k => `<span>🤝 ${enLijst(k.map(p => g.players[p] ? esc(g.players[p].name) : '?'))}</span>`).join('')}</div>` : '') + (g.i && st.length ? `<label style="text-align:center;margin-bottom:10px">Tussenstand</label>` + boardHtml(st, null, 'breed') : '');
     act = `<button class="btn btn-main" id="g-next">Start ronde ${q.r + 1}</button>`;
+  }else if(g.phase === 'laden'){
+    h = `<div class="rnd">${beeldHtml('muz')}<h3>Nummer zoeken…</h3></div>`;
+  }else if(g.phase === 'rad'){
+    const d = g.rads[g.i], w = g.players[d.wie], nm = w ? esc(w.name) : 'Iemand';
+    h = `<div class="radwrap">${radSvg(d)}<div class="radtxt">${w ? avHtml(d.wie, w.name, 'xl') : ''}<h3>${d.klaar ? nm + ' neemt' : nm + ' draait'}</h3>${d.klaar ? `<div class="straf"><i>${d.straf ? d.straf.ic : '🥃'}</i><b>${esc(d.straf ? d.straf.t : d.shots[d.idx].n)}</b>${d.straf && d.straf.t.indexOf(d.shots[d.idx].n) < 0 ? `<small>Het rad koos ${esc(d.shots[d.idx].n)}</small>` : ''}</div>` : '<p>Minste punten in de laatste 5 vragen</p>'}</div></div>`;
+    act = `<button class="btn btn-main" id="g-next">${d.klaar ? 'Proost, verder' : d.idx != null ? 'Het rad draait…' : 'Draai aan het rad'}</button>`;
   }else{
     const open = g.phase === 'antwoord', rij = open ? g.log[g.i] : {}, C = 289;
     const ring = !open && g.set.tijd ? `<div class="ring" id="g-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="46"/></svg><b></b></div>` : '';
-    h = `<div class="gtop"><div class="gq">${esc(q.q)}</div>${ring}</div>`;
+    h = `<div class="gtop">${beeldHtml(q.b, q.cat, g.i)}<div class="gq">${esc(q.q)}</div>${ring}</div>`;
     if(q.form === 'mc') h += `<div class="opts">${q.opts.map((o, i) => { const n = open ? Object.values(rij).filter(x => x.v != null && +x.v === i).length : 0; return optHtml(o, i, open ? (i === q.goed ? 'goed' : 'fout') : '', n ? `<em>${n}×</em>` : ''); }).join('')}</div>`;
     else h += open ? `<div class="openans"><small>Het goede antwoord</small>${esc(q.a)}</div>` : `<div class="openbox">✍️ Open vraag: typ het antwoord op je telefoon</div>`;
+    if(open && q.muz) h += `<div class="nr">🎵 ${esc(q.muz.t)}, ${esc(q.muz.a)} (${q.muz.j}). Zing mee!</div>`;
     const laatste = g.i + 1 >= g.qs.length;
-    act = `<button class="btn btn-main" id="g-next">${!open ? 'Laat antwoord zien' : laatste ? 'Naar het podium' : g.qs[g.i + 1].r !== q.r ? 'Naar de tussenstand' : 'Volgende vraag'}</button>` + (!open && g.set.tijd ? `<button class="btn btn-ghost" id="g-pauze">${g.pauze != null ? '▶ Verder' : '⏸ Pauze'}</button>` : '');
+    act = `<button class="btn btn-main" id="g-next">${!open ? 'Laat antwoord zien' : laatste ? 'Naar het podium' : g.qs[g.i + 1].r !== q.r ? 'Naar de tussenstand' : 'Volgende vraag'}</button>` + (!open && g.set.tijd ? `<button class="btn btn-ghost" id="g-pauze">${g.pauze != null ? '▶ Verder' : '⏸ Pauze'}</button>` : '') + (q.muz && (open || !g.set.tijd) ? '<button class="btn btn-ghost" id="g-muz"></button>' : '');
   }
   $('g-main').innerHTML = h; $('g-act').innerHTML = act;
-  $('g-next').onclick = volgende; if($('g-pauze')) $('g-pauze').onclick = () => pauzeer(G().pauze == null);
+  if($('g-next')) $('g-next').onclick = volgende;
+  if($('g-muz')) $('g-muz').onclick = () => { if(audio.paused) speel(vraag()); else stopMuz(); };
+  muzKnop(); if($('g-pauze')) $('g-pauze').onclick = () => pauzeer(G().pauze == null);
   renderTeams(); tik();
 }
 const gTxt = f => f.straf.ic === '⏳' ? meervoud(f.n, 'slok', 'slokken') + ' erbij gespaard. ' + f.straf.t : f.straf.t;
@@ -2302,13 +2784,13 @@ function renderTeams(){
   const g = G(), el = $('g-teams'); if(!g || !$('s-game').classList.contains('active')) return;
   const ps = Object.entries(g.players), q = vraag();
   if(!ps.length){ el.innerHTML = '<span class="uitleg">Er doen nog geen telefoons mee. Je kunt de vragen ook voorlezen en de antwoorden op papier laten schrijven.</span>'; return; }
-  if(g.phase === 'ronde'){ el.innerHTML = ''; return; }
-  if(g.phase === 'vraag'){ el.innerHTML = ps.map(([pid, p]) => `<span class="tm ${g.ans[pid] && g.ans[pid].klaar ? 'klaar' : ''} ${mpLinks[pid] ? '' : 'weg'}">${avHtml(pid, p.name)}${esc(p.name)}${g.ans[pid] && g.ans[pid].klaar ? ' ✓' : mpLinks[pid] ? '' : ' (weg)'}</span>`).join(''); return; }
+  if(['ronde', 'rad', 'laden'].includes(g.phase)){ el.innerHTML = ''; return; }
+  if(g.phase === 'vraag'){ el.innerHTML = ps.map(([pid, p]) => `<span class="tm ${g.ans[pid] && g.ans[pid].klaar ? 'klaar' : ''} ${mpLinks[pid] ? '' : 'weg'}">${avHtml(pid, p.name)}${esc(p.name)}${schildStand(pid, g.i).heeft ? ' 🛡️' : ''}${g.ans[pid] && g.ans[pid].klaar ? ' ✓' : mpLinks[pid] ? '' : ' (weg)'}</span>`).join(''); return; }
   const rij = g.log[g.i], open = q.form === 'open';
   const nm = k => g.players[k] ? esc(g.players[k].name) : 'iemand', uit = ps.map(([pid]) => magGeven(pid) && mpLinks[pid] ? `<div class="uitd wacht">🃏 <b>${nm(pid)}</b> mag slokken uitdelen…</div>` : rij[pid] && rij[pid].geef ? `<div class="uitd">🃏 <b>${nm(pid)}</b> deelt uit aan <b>${nm(rij[pid].geef.naar)}</b>: ${rij[pid].geef.straf.ic} ${esc(gTxt(rij[pid].geef))}</div>` : '').join('');
   el.innerHTML = uit + ps.map(([pid, p]) => { const x = rij[pid] || { v:null, ok:false, pts:0 }, t = open && x.v != null ? 'button' : 'span';
-    return `<${t} class="tm ${x.ok ? 'ok' : 'bad'}" data-p="${esc(pid)}">${avHtml(pid, p.name)}<span>${esc(p.name)} ${open ? `<span class="g">${x.v == null ? 'geen antwoord' : esc(x.v)}</span>` : ''}</span><span class="s">${x.ok ? '✓ +' + x.pts : x.straf ? x.straf.ic + ' ' + esc(x.straf.t) : '✗'}${x.joker ? ' 🃏' : ''}</span></${t}>`; }).join('') + (open ? '<span class="uitleg">Tik op een speler om het antwoord alsnog goed of fout te rekenen.</span>' : '');
-  el.querySelectorAll('button').forEach(b => b.onclick = () => { const x = rij[b.dataset.p]; x.ok = !x.ok; if(!x.ok) delete x.geef; punten(x); save(); renderTeams(); mpBroadcast(); });
+    return `<${t} class="tm ${x.ok ? 'ok' : 'bad'}" data-p="${esc(pid)}">${avHtml(pid, p.name)}<span>${esc(p.name)} ${open ? `<span class="g">${x.v == null ? 'geen antwoord' : esc(x.v)}</span>` : ''}</span><span class="s">${x.ok ? '✓ +' + x.pts + (x.verdiend ? ' 🛡️' : '') : x.schild ? '🛡️ ' + (x.pts ? '+' + x.pts : 'geen straf') : x.straf ? x.straf.ic + ' ' + esc(x.straf.t) : '✗'}${x.mee ? ` <span class="mee">🤝 ${esc(gTxt({ straf:x.mee.straf, n:x.mee.van.length }))}</span>` : ''}${x.joker ? ' 🃏' : ''}</span></${t}>`; }).join('') + (open ? '<span class="uitleg">Tik op een speler om het antwoord alsnog goed of fout te rekenen.</span>' : '');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { const x = rij[b.dataset.p]; x.ok = !x.ok; if(!x.ok) delete x.geef; herbereken(); save(); renderTeams(); mpBroadcast(); });
 }
 function tik(){
   const g = G(); if(!g || g.phase !== 'vraag' || !g.set.tijd) return;
@@ -2327,7 +2809,7 @@ function renderLobby(){
   const g = G(); if(!g || !$('s-lobby').classList.contains('active')) return;
   setChars(charMap());
   const on = onlinePage(), url = joinUrl(g.code);
-  $('lobby-n').textContent = gekozen().length + ' vragen';
+  $('lobby-n').textContent = aantal(gekozen()) + ' vragen';
   $('lobby-join').style.display = on ? '' : 'none';
   const w = !on ? 'Je hebt de app als los bestand geopend. Telefoons kunnen pas meedoen als de app online staat, bijvoorbeeld op GitHub Pages.' : mpStatus === 'offline' ? 'Geen verbinding met internet. De app probeert het vanzelf opnieuw.' : '';
   $('lobby-warn').style.display = w ? '' : 'none'; $('lobby-warn').textContent = w;
@@ -2352,7 +2834,8 @@ function awardsData(){
   add('🃏', 'Jokerkoning', t => t.L.reduce((s, x) => s + (x.joker ? x.pts / 2 : 0), 0), 1, v => Math.round(v) + ' punten extra met jokers');
   add('🎁', 'Gulle gever', t => t.L.reduce((s, x) => s + (x.geef ? x.geef.n : 0), 0), 1, v => meervoud(v, 'slok', 'slokken') + ' uitgedeeld');
   add('🍀', 'Pechvogel', t => t.L.filter(x => !x.ok && x.v != null).length, 3, v => v + ' keer net niet');
-  if(g.set.volgorde === 'ronde') g.rondes.forEach((r, k) => add(r.icon, 'Beste in ' + r.naam, t => t.L.filter(x => g.qs[x.i].r === k && x.ok).length, 1, v => v + ' van de ' + r.n + ' goed'));
+  if(g.set.volgorde === 'ronde') g.rondes.forEach((r, k) => add(r.icon, 'Beste in ' + r.naam, t => t.L.filter(x => g.qs[x.i].r === k && !g.qs[x.i].muz && x.ok).length, 1, v => v + ' van de ' + r.n + ' goed'));
+  if(g.set.muziek) add('🎤', 'Meezinger', t => t.L.filter(x => g.qs[x.i].muz && x.ok).length, 1, v => meervoud(v, 'nummer', 'nummers') + ' herkend');
   return out;
 }
 function renderPodium(){
@@ -2396,6 +2879,7 @@ function mpOnData(link, msg){
     return;
   }
   if(msg.t === 'doei'){ if(g.phase === 'lobby') verwijder(pid); else { delete mpLinks[pid]; renderTeams(); klaarCheck(); } return; }
+  if(msg.t === 'draai'){ if(g.phase === 'rad' && g.rads[g.i].wie === pid) draai(); return; }
   if(msg.t === 'geef'){
     if(msg.i !== g.i || !magGeven(pid) || msg.naar === pid || !Object.prototype.hasOwnProperty.call(g.players, msg.naar) || ![1, 2, 3].includes(msg.n)) return;
     g.log[g.i][pid].geef = { naar:msg.naar, n:msg.n, straf:maakStraf(msg.naar, gehad(msg.naar), msg.n) };
@@ -2413,10 +2897,11 @@ function sendState(pid){
   const d = { t:'state', ver:APP_VER, phase:g.phase, chars:charMap(), drink:g.set.drink !== false, dranken:store.dranken, drank:p.drank || null, niv:p.niv == null ? null : p.niv, glazen:glazen(pid), lobby:Object.entries(g.players).map(([k, x]) => ({ pid:k, name:x.name })) };
   if(g.phase !== 'lobby'){
     const q = vraag(), st = stand(), rd = g.rondes[q.r], a = g.ans[pid];
-    Object.assign(d, { i:g.i, n:g.qs.length, ronde:rd.naam, icon:rd.icon, r:q.r + 1, rn:g.rondes.length, board:st, jokers:p.jokers });
-    if(g.phase === 'vraag' || g.phase === 'antwoord') Object.assign(d, { q:q.q, form:q.form, opts:q.opts || null });
+    Object.assign(d, { i:g.i, n:g.qs.length, ronde:rd.naam, icon:rd.icon, r:q.r + 1, rn:g.rondes.length, board:st, jokers:p.jokers, ...(z => ({ schild:z.heeft, reeks:z.reeks }))(schildStand(pid)), maten:matenVan(pid).map(k => g.players[k].name) });
+    if(g.phase === 'rad'){ const w = g.rads[g.i]; d.rad = { ik:w.wie === pid, wie:w.wie, naam:g.players[w.wie] ? g.players[w.wie].name : 'Iemand', draait:w.idx != null, klaar:w.klaar, shot:w.klaar ? w.shots[w.idx].n : null, straf:w.klaar ? w.straf : null }; }
+    if(g.phase === 'vraag' || g.phase === 'antwoord') Object.assign(d, { q:q.q, b:q.b, cat:q.cat, muz:!!q.muz, form:q.form, opts:q.opts || null });
     if(g.phase === 'vraag') Object.assign(d, { tijd:g.set.tijd * 1000, over:tijdOver(), pauze:g.pauze != null, mijn:a && a.klaar ? { v:a.v, joker:a.joker } : null });
-    if(g.phase === 'antwoord') Object.assign(d, { a:q.a, res:g.log[g.i][pid] || null, kan:magGeven(pid), kreeg:Object.entries(g.log[g.i]).filter(([, x]) => x.geef && x.geef.naar === pid).map(([k, x]) => ({ van:g.players[k] ? g.players[k].name : 'Iemand', ic:x.geef.straf.ic, t:gTxt(x.geef), rem:x.geef.straf.rem })) });
+    if(g.phase === 'antwoord') Object.assign(d, { a:q.a, nr:q.muz ? q.muz.t + ', ' + q.muz.a + ' (' + q.muz.j + ')' : null, meeVan:(z => z && z.mee ? z.mee.van.map(k => g.players[k] ? g.players[k].name : 'je maatje').join(' en ') : '')(g.log[g.i][pid]), res:g.log[g.i][pid] || null, kan:magGeven(pid), kreeg:Object.entries(g.log[g.i]).filter(([, x]) => x.geef && x.geef.naar === pid).map(([k, x]) => ({ van:g.players[k] ? g.players[k].name : 'Iemand', ic:x.geef.straf.ic, t:gTxt(x.geef), rem:x.geef.straf.rem })) });
     if(g.phase === 'end') Object.assign(d, { podium:podiumData(), awards:awardsData() });
   }
   l.send(d);
@@ -2478,7 +2963,7 @@ function playerApp(){
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && link && !link.isOpen()) link.reconnect(); });
   function topHtml(){
     const r = st && st.board ? st.board.find(x => x.pid === me.pid) : null;
-    return `<div class="p-top" id="p-top"><div class="p-me"><i class="conn ${open ? 'ok' : ''}" title="${open ? 'Verbonden' : 'Geen verbinding'}"></i>${avHtml(me.pid, me.name)}<span>${esc(me.name)}</span></div><div class="p-score">${r ? `<span class="chip"><b>${r.sc}</b> ${r.sc === 1 ? 'punt' : 'punten'}</span>` : ''}${st && st.drink ? `<button class="chip" id="p-dr" aria-label="Mijn drankje wijzigen" style="cursor:pointer;font:inherit;font-size:15px">${mijnD() ? drankIcon(mijnD()) : '🥤'}</button>` : ''}<button class="chip" id="p-weg" style="cursor:pointer;font:inherit;font-size:13px">Stop</button></div></div>`;
+    return `<div class="p-top" id="p-top"><div class="p-me"><i class="conn ${open ? 'ok' : ''}" title="${open ? 'Verbonden' : 'Geen verbinding'}"></i>${avHtml(me.pid, me.name)}<span>${esc(me.name)}</span></div><div class="p-score">${r ? `<span class="chip" style="white-space:nowrap">${st.schild ? '🛡️ ' : ''}<b>${r.sc}</b> ${r.sc === 1 ? 'punt' : 'punten'}</span>` : ''}${st && st.drink ? `<button class="chip" id="p-dr" aria-label="Mijn drankje wijzigen" style="cursor:pointer;font:inherit;font-size:15px">${mijnD() ? drankIcon(mijnD()) : '🥤'}</button>` : ''}<button class="chip" id="p-weg" style="cursor:pointer;font:inherit;font-size:13px">Stop</button></div></div>`;
   }
   function top(){ const t = $('p-top'); if(t){ t.outerHTML = topHtml(); bindTop(); } }
   const mijnD = () => st && st.dranken.find(d => d.id === st.drank) || null;
@@ -2530,9 +3015,10 @@ function playerApp(){
   }
 
   function render(){
-    const key = [st.phase, st.i, !!st.mijn, st.pauze, st.phase === 'lobby' ? st.lobby.map(x => x.name).join() + JSON.stringify(st.chars) + st.drank + st.niv + st.drink : '', st.res ? st.res.ok + ':' + st.res.pts : '', st.res && st.res.straf ? st.res.straf.t : '', st.kan, st.res && st.res.geef ? st.res.geef.naar : '', st.kreeg ? st.kreeg.length : ''].join('|');
+    const key = [st.phase, st.i, !!st.mijn, st.pauze, st.phase === 'lobby' ? st.lobby.map(x => x.name).join() + JSON.stringify(st.chars) + st.drank + st.niv + st.drink : '', st.res ? st.res.ok + ':' + st.res.pts : '', st.res && st.res.straf ? st.res.straf.t : '', st.kan, st.res && st.res.geef ? st.res.geef.naar : '', st.kreeg ? st.kreeg.length : '', st.res && st.res.schild, st.meeVan || '', st.rad ? st.rad.draait + ':' + st.rad.klaar : ''].join('|');
     if(key === view){ top(); return; } view = key;
-    const kop = st.phase === 'vraag' || st.phase === 'antwoord' ? `<div class="p-round">${st.icon} Vraag ${st.i + 1} van ${st.n}</div>` : '';
+    const pv = st.q ? `<div class="p-vr">${beeldHtml(st.b, st.cat, st.i)}<div class="p-q">${esc(st.q)}</div></div>` : '';
+    const kop = st.phase === 'vraag' || st.phase === 'antwoord' ? `<div class="p-round">${st.muz ? '🎤' : st.icon} Vraag ${st.i + 1} van ${st.n}</div>` : '';
     if(st.phase === 'lobby'){
       const heeft = st.chars[me.pid];
       pw.innerHTML = topHtml() + `<div class="waitbox" style="padding:26px 10px 16px"><div class="p-h" style="color:var(--text)">Je doet mee! 🎉</div><p>Wacht tot de quiz begint.</p></div>
@@ -2543,12 +3029,19 @@ function playerApp(){
       if(st.drink && heeft && !st.drank && !drAuto){ drAuto = true; setTimeout(() => { if(st && !st.drank && !$('p-pick') && !$('p-drank')) openDrank(); }, 400); }
       if(!pickAuto && !heeft){ pickAuto = true; setTimeout(() => { if(st && st.phase === 'lobby' && !$('p-pick')) openPicker(true); }, 500); }
     }else if(st.phase === 'ronde'){
-      pw.innerHTML = topHtml() + `<div class="rnd"><div class="e">${st.icon}</div><h3>${esc(st.ronde)}</h3><p>Ronde ${st.r} van ${st.rn} begint zo</p></div>` + (st.i ? '<label>Tussenstand</label>' + boardHtml(st.board, me.pid) : '');
+      pw.innerHTML = topHtml() + `<div class="rnd"><div class="e">${st.icon}</div><h3>${esc(st.ronde)}</h3><p>Ronde ${st.r} van ${st.rn} begint zo</p></div>` + (st.maten.length ? `<div class="banner ok">🤝 Je drinkmaatje: ${esc(enLijst(st.maten))}. Fout van je maatje? Dan drink jij 1 slok mee.</div>` : '') + (st.i ? '<label>Tussenstand</label>' + boardHtml(st.board, me.pid) : '');
+    }else if(st.phase === 'laden'){
+      pw.innerHTML = topHtml() + `<div class="rnd">${beeldHtml('muz')}<h3>Tijd om mee te zingen</h3><p>Het nummer wordt opgezocht…</p></div>`;
+    }else if(st.phase === 'rad'){
+      const w = st.rad;
+      pw.innerHTML = topHtml() + `<div class="rnd">${avHtml(w.wie, w.naam, 'xl')}<h3>${w.klaar ? (w.ik ? 'Proost!' : esc(w.naam) + ' neemt') : w.draait ? 'Het rad draait…' : w.ik ? 'Jij mag draaien' : esc(w.naam) + ' draait'}</h3>${w.klaar ? '' : `<p>${w.draait ? 'Kijk op het grote scherm.' : 'Minste punten in de laatste 5 vragen.'}</p>`}</div>` +
+        (w.klaar && w.straf ? `<div class="straf"><i>${w.straf.ic}</i><b>${esc(w.straf.t)}</b>${w.ik && w.straf.rem ? '<small>Even water, zodat je het tot het eind volhoudt.</small>' : w.straf.t.indexOf(w.shot) < 0 ? `<small>Het rad koos ${esc(w.shot)}</small>` : ''}</div>` : '') + (w.ik && !w.draait ? '<button class="btn btn-main" id="p-draai">Draai aan het rad</button>' : '');
+      if($('p-draai')) $('p-draai').onclick = () => link.send({ t:'draai' });
     }else if(st.phase === 'vraag' && (st.mijn || st.pauze)){
       const v = st.mijn && (st.form === 'mc' ? st.opts[+st.mijn.v] : st.mijn.v);
-      pw.innerHTML = topHtml() + kop + `<div class="p-q">${esc(st.q)}</div>` + (st.pauze ? '<div class="banner ok">⏸ Pauze</div>' : '') + (st.mijn ? `<div class="panel ansline"><small>Jouw antwoord${st.mijn.joker ? ' met joker 🃏' : ''}</small><b>${esc(v)}</b></div><p class="tip">Ingeleverd. Wacht op de andere spelers.</p>` : '');
+      pw.innerHTML = topHtml() + kop + pv + (st.pauze ? '<div class="banner ok">⏸ Pauze</div>' : '') + (st.mijn ? `<div class="panel ansline"><small>Jouw antwoord${st.mijn.joker ? ' met joker 🃏' : ''}</small><b>${esc(v)}</b></div><p class="tip">Ingeleverd. Wacht op de andere spelers.</p>` : '');
     }else if(st.phase === 'vraag'){
-      pw.innerHTML = topHtml() + kop + (st.tijd ? '<div class="p-bar" id="p-bar"><b></b></div>' : '') + `<div class="p-q">${esc(st.q)}</div><form id="p-form" novalidate>` +
+      pw.innerHTML = topHtml() + kop + (st.tijd ? '<div class="p-bar" id="p-bar"><b></b></div>' : '') + pv + `<form id="p-form" novalidate>` +
         (st.form === 'mc' ? `<div class="p-opts">${st.opts.map((o, i) => optHtml(o, i, draft === i ? 'sel' : '', '', 'button')).join('')}</div>` : `<div class="field"><label for="p-inp">Jouw antwoord</label><input id="p-inp" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(draft || '')}"></div>`) +
         (st.jokers > 0 ? `<button type="button" class="btn jokbtn ${joker ? 'on' : ''}" id="p-jok" aria-pressed="${joker}"></button>` : '') +
         `<button class="btn btn-main">Inleveren</button><div class="err" id="e-ans" aria-live="polite" style="text-align:center"></div></form>`;
@@ -2565,9 +3058,11 @@ function playerApp(){
         ${st.kan ? `<div class="panel" id="p-geef" style="margin-bottom:16px"><div class="p-h" style="margin-bottom:12px">🃏 Deel slokken uit</div><label>Aan wie?</label><div class="owners">${st.board.filter(x => x.pid !== me.pid).map(x => `<button type="button" data-g="${esc(x.pid)}">${avHtml(x.pid, x.name, 'sm')}${esc(x.name)}</button>`).join('')}</div>
           <label style="margin-top:16px">Hoeveel slokken?</label><div class="seg segn">${[1, 2, 3].map(n => `<button type="button" data-gn="${n}">${n}</button>`).join('')}</div><div class="err" id="e-geef" aria-live="polite" style="text-align:center;margin-top:10px"></div><button type="button" class="btn btn-main" id="p-geefok" style="margin-top:14px">Uitdelen</button></div>`
         : r && r.geef ? `<div class="banner ok">Uitgedeeld aan ${esc((st.board.find(x => x.pid === r.geef.naar) || { name:'je tegenstander' }).name)}: ${meervoud(r.geef.n, 'slok', 'slokken')}</div>` : ''}
-        ${r && !r.ok && r.straf ? `<div class="straf"><i>${r.straf.ic}</i><b>${esc(r.straf.t)}</b>${r.straf.rem ? '<small>Je zit aan je grens, dus vanaf nu water.</small>' : st.glazen >= .1 ? `<small>Je hebt door de quiz ongeveer ${st.glazen.toFixed(1).replace('.', ',')} glas op.</small>` : ''}</div>` : ''}
-        ${(st.kreeg || []).map(k => `<div class="straf"><i>${k.ic}</i><small>${esc(k.van)} deelt aan jou uit</small><b>${esc(k.t)}</b>${k.rem ? '<small>Je zit aan je grens, dus het is water.</small>' : ''}</div>`).join('')}
-        <div class="panel ansline"><small>${esc(st.q)}</small><b>${esc(st.a)}</b>${v != null && !r.ok ? `<small style="margin-top:8px">Jouw antwoord: ${esc(v)}</small>` : ''}</div><div style="margin-top:16px">${boardHtml(st.board, me.pid)}</div>`;
+        ${r && r.schild ? `<div class="banner ok">🛡️ Je schild redt je: ${r.pts ? 'toch ' + r.pts + ' punten' : 'geen straf'}.</div>` : r && r.verdiend ? `<div class="banner ok">🛡️ Drie op rij! ${st.drink ? 'Je volgende fout kost geen drank.' : 'Je volgende fout levert toch 5 punten op.'}</div>` : ''}
+        ${r && !r.ok && !r.schild && r.straf ? `<div class="straf"><i>${r.straf.ic}</i><b>${esc(r.straf.t)}</b>${r.straf.rem ? '<small>Even water, zodat je het tot het eind volhoudt.</small>' : st.glazen >= .1 ? `<small>Je hebt door de quiz ongeveer ${st.glazen.toFixed(1).replace('.', ',')} glas op.</small>` : ''}</div>` : ''}
+        ${r && r.mee ? `<div class="straf"><i>🤝</i><small>${esc(st.meeVan)} ${r.mee.van.length > 1 ? 'hadden' : 'had'} het fout, dus jij drinkt mee</small><b>${esc(gTxt({ straf:r.mee.straf, n:r.mee.van.length }))}</b>${r.mee.straf.rem ? '<small>Even water, zodat je het tot het eind volhoudt.</small>' : ''}</div>` : ''}
+        ${(st.kreeg || []).map(k => `<div class="straf"><i>${k.ic}</i><small>${esc(k.van)} deelt aan jou uit</small><b>${esc(k.t)}</b>${k.rem ? '<small>Even water, zodat je het tot het eind volhoudt.</small>' : ''}</div>`).join('')}
+        <div class="panel ansline"><small>${esc(st.q)}</small><b>${esc(st.a)}</b>${st.nr ? `<small style="margin-top:8px">🎵 ${esc(st.nr)}</small>` : ''}${v != null && !r.ok ? `<small style="margin-top:8px">Jouw antwoord: ${esc(v)}</small>` : ''}</div><div style="margin-top:16px">${boardHtml(st.board, me.pid)}</div>`;
       if(st.kan){
         const merk = () => { pw.querySelectorAll('[data-g]').forEach(b => { const o = b.dataset.g === gNaar; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); }); pw.querySelectorAll('[data-gn]').forEach(b => { const o = +b.dataset.gn === gN; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); }); }; merk();
         pw.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { gNaar = b.dataset.g; $('e-geef').classList.remove('show'); merk(); });
@@ -2590,7 +3085,12 @@ if(new URLSearchParams(location.search).has('speler')) playerApp();
 else {
   // na herladen: lopende vraag op pauze, zodat de telefoons eerst weer kunnen verbinden
   if(G() && G().phase === 'vraag' && G().set.tijd && G().pauze == null) G().pauze = Math.max(5000, G().eind - Date.now());
-  if(G()) mpStart();
+  if(G()){
+    const g = G(); g.rads = g.rads || {}; g.koppels = g.koppels || []; g.reserve = g.reserve || [];
+    g.qs.forEach(q => { if(!q.b) q.b = beeldVan(q); }); if(g.phase === 'laden') g.phase = 'ronde';
+    const d = g.phase === 'rad' && g.rads[g.i]; if(d && d.idx != null && !d.klaar) radKlaar(g, d);
+    mpStart();
+  }
   show('start'); setInterval(tik, 200);
 }
 if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
