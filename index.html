@@ -48,6 +48,7 @@
   .screen.active{display:flex}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .logo{text-align:center;margin:28px 0 8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
   .logo h1{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1}
   .logo h1 em{font-style:normal;background:linear-gradient(90deg,var(--aqua-soft),var(--purple-soft));-webkit-background-clip:text;background-clip:text;color:transparent}
   .logo p{color:var(--muted);margin-top:10px;font-size:15px}
@@ -113,9 +114,6 @@
   .game-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
   .counter{font-size:14px;color:var(--muted)}
   .counter b{color:var(--text)}
-  .section-label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;color:var(--muted);
-    text-transform:uppercase;letter-spacing:1.2px;margin:26px 2px 10px}
-  .section-label button{background:none;border:none;color:var(--aqua-soft);font:inherit;font-size:12px;cursor:pointer;text-transform:none;letter-spacing:0}
   .cats{display:flex;flex-wrap:wrap;gap:8px}
   .cat{font:inherit;font-size:14px;font-weight:600;padding:9px 14px 9px 10px;border-radius:99px;cursor:pointer;display:flex;align-items:center;gap:8px;
     background:rgba(255,255,255,.04);color:var(--muted);border:1px solid rgba(255,255,255,.08);transition:.2s}
@@ -126,12 +124,32 @@
   .seg button small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
   .seg button.on{background:linear-gradient(120deg,rgba(232,163,61,.28),rgba(178,92,52,.28));color:var(--text)}
   .player{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .spinner{width:46px;height:46px;border-radius:50%;border:5px solid rgba(20,18,31,.12);border-top-color:#1a0e07;animation:spin .8s linear infinite}
   .splink{display:block;margin:10px auto 0;background:none;border:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
   .splink b{color:var(--aqua-soft);font-weight:600}
   .splink:hover{color:var(--text)}
+  .steps{list-style:none;counter-reset:st;display:grid;gap:14px;margin:4px 0 18px}
+  .steps li{min-width:0;counter-increment:st;position:relative;padding-left:40px;font-size:14.5px;line-height:1.5;color:#ecdcc2}
+  .steps li::before{content:counter(st);position:absolute;left:0;top:-1px;width:27px;height:27px;border-radius:50%;
+    background:rgba(232,163,61,.16);color:var(--aqua-soft);font-weight:800;font-size:13px;display:grid;place-items:center}
+  .steps a{color:var(--aqua-soft)}
+  .steps b{color:#fff}
+  .copy{display:flex;gap:8px;margin-top:8px;min-width:0;max-width:100%}
+  .copy .btn{flex:none}
+  .copy code{flex:1;min-width:0;font-size:13px;background:rgba(18,9,4,.5);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 11px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--aqua-soft)}
   .notice{font-size:14px;line-height:1.5;border-radius:14px;padding:12px 14px;margin-bottom:16px}
   .notice.warn{background:rgba(229,138,155,.12);border:1px solid rgba(229,138,155,.3);color:#f7c3b4}
   .notice.ok{background:rgba(232,163,61,.12);border:1px solid rgba(232,163,61,.35);color:var(--aqua-soft)}
+  .devs{display:grid;gap:8px;margin:10px 0 14px}
+  .dev{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--text);cursor:pointer;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px 14px}
+  .dev.on{border-color:var(--aqua);background:rgba(232,163,61,.12)}
+  .dev small{display:block;color:var(--muted);font-size:12px}
+  .dev .di{font-size:20px;width:26px;text-align:center}
+  .dev .del{background:none;border:none;color:var(--muted);cursor:pointer;padding:4px 8px;font:inherit;font-size:20px}
+  .dev .del:hover{color:var(--danger)}
+  #sp-accounts .btn{width:100%}
   .mp-note{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.4}
   .joinqr{background:#fff;border-radius:18px;padding:14px;width:min(70vw,260px);margin:4px auto 14px}
   .joinqr svg{display:block;width:100%;height:auto}
@@ -154,6 +172,8 @@
   .owners button{font:inherit;font-size:14px;font-weight:600;padding:9px 13px;border-radius:99px;cursor:pointer;
     background:rgba(18,9,4,.45);color:var(--muted);border:1.5px solid rgba(255,255,255,.1)}
   .owners button.on{background:rgba(178,92,52,.25);color:#fff;border-color:var(--purple-soft)}
+  .saved{font-size:13px;color:var(--muted);text-align:center;margin-top:12px;min-height:18px}
+  .saved.ok{color:var(--aqua-soft)}
   .mini{position:relative;display:flex;align-items:center;gap:14px;background:#170c06;border-radius:14px;padding:11px 48px 11px 14px;
     border:1px solid rgba(246,207,133,.18);box-shadow:inset 0 0 0 1px rgba(226,150,98,.06)}
   .mini .y{font-size:24px;font-weight:900;letter-spacing:-.5px;min-width:58px;
@@ -247,6 +267,7 @@
   .bc{position:relative;aspect-ratio:1;border-radius:10px;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;line-height:1;cursor:default;padding:0;font-family:inherit;color:#241509}
   .bc small{font-size:8.5px;font-weight:800;margin-top:3px;opacity:.75}
   .bc.x::after{content:'✖';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#c8323c;text-shadow:0 0 3px #fff,0 2px 4px rgba(0,0,0,.4)}
+  .bc.pick::after{color:#c8323c;opacity:.75}
   .bc.new::after{animation:xin .5s cubic-bezier(.2,1.6,.4,1)}
   @keyframes xin{from{transform:scale(2.5);opacity:0}}
   .bc.win{box-shadow:0 0 0 3px #f5d76e,0 0 16px #f5d76e}
@@ -424,9 +445,9 @@
   .koppels span{background:rgba(32,17,8,.7);border:1.5px solid rgba(246,207,133,.35);border-radius:14px;padding:9px 15px;font-weight:700;font-size:17px}
   .tm .mee{color:var(--aqua-soft)}
   .radwrap{display:flex;align-items:center;justify-content:center;gap:52px;flex-wrap:wrap}
-  .rad{position:relative;width:min(80vw,420px);aspect-ratio:1}
-  .rad svg{width:100%;height:100%;display:block;transition:transform 4.1s cubic-bezier(.12,.7,.1,1);filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
-  .pijl{position:absolute;left:50%;top:-14px;margin-left:-17px;border:17px solid transparent;border-top:30px solid var(--schuim);border-bottom:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+  .rad{position:relative;width:min(84vw,56vh,520px);aspect-ratio:1}
+  .rad svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+  .pijl{transform-origin:50% 0;position:absolute;left:50%;top:-14px;margin-left:-17px;border:17px solid transparent;border-top:30px solid var(--schuim);border-bottom:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
   .radtxt{text-align:center;min-width:270px;max-width:380px}
   .radtxt h3{font-size:36px;margin:14px 0 8px;overflow-wrap:anywhere}.radtxt p{color:var(--muted);font-size:17px}.radtxt .straf{margin:14px 0 0}
   .p-vr{display:flex;align-items:center;gap:18px;margin-bottom:18px}.p-vr .p-q{margin:0;flex:1;min-width:0}
@@ -446,6 +467,7 @@
       <button class="menu-btn primary" id="btn-play"><span class="ic">▶</span><span><strong id="play-label">Quiz starten</strong><small id="play-sub"></small></span></button>
       <button class="menu-btn" data-go="vragen"><span class="ic a">✅</span><span><strong>Vragen kiezen</strong><small id="vr-sub"></small></span></button>
       <button class="menu-btn" data-go="dranken"><span class="ic p">🍺</span><span><strong>Dranken</strong><small id="dr-sub"></small></span></button>
+      <button class="menu-btn" data-go="spotify" id="btn-sp"><span class="ic a">🎧</span><span><strong>Spotify</strong><small id="sp-sub"></small></span></button>
       <button class="menu-btn" data-go="settings"><span class="ic p">⚙️</span><span><strong>Instellingen</strong><small id="set-sub"></small></span></button>
     </div>
     <div class="verlabel" id="ver"></div>
@@ -463,11 +485,8 @@
     <div class="topbar"><button class="back" data-go="start">← Terug</button><h2>Dranken</h2><span style="width:52px"></span></div>
     <p class="setp" style="margin:0 0 14px">Hieruit kiezen de spelers wat ze drinken. Hoe sterker de drank, hoe kleiner de straf.</p>
     <div class="panel" id="dr-list"></div>
-    <div class="section-label"><span>Shotjes op het rad</span></div>
-    <div class="panel" id="sh-list"></div>
     <form class="panel" id="dr-form" novalidate>
       <div class="seth">Drank toevoegen</div>
-      <div class="seg" id="dr-w" style="margin-bottom:14px"><button type="button" data-w="kaart">Drankje<small>spelers kiezen het</small></button><button type="button" data-w="rad">Shotje<small>komt op het rad</small></button></div>
       <div class="row"><div class="field" style="flex:2"><label for="dr-n">Naam</label><input id="dr-n" maxlength="24" autocomplete="off" aria-describedby="e-dr"></div>
       <div class="field"><label for="dr-p">Alcohol %</label><input id="dr-p" inputmode="decimal" maxlength="4" autocomplete="off" placeholder="0" aria-describedby="e-dr"></div></div>
       <div class="err" id="e-dr" aria-live="polite" style="margin:-6px 0 12px"></div>
@@ -479,6 +498,63 @@
     <div class="topbar"><button class="back" data-go="start">← Terug</button><h2>Instellingen</h2><span style="width:52px"></span></div>
     <div id="set-box"></div>
   </section>
+
+  <section class="screen" id="s-spotify">
+    <div class="topbar">
+      <button class="back" data-go="start">← Terug</button>
+      <h2>Spotify koppelen</h2>
+      <span style="width:52px"></span>
+    </div>
+
+    <div id="sp-connected" class="panel" style="display:none">
+      <label style="margin-bottom:8px">Gekoppelde Spotify-accounts</label>
+      <div class="devs" id="sp-accounts"></div>
+      <label style="margin-top:14px">Waar moet de muziek afspelen?</label>
+      <p style="color:var(--muted);font-size:13.5px;line-height:1.45;margin-bottom:4px">Open de Spotify-app op je telefoon, laptop of speaker. Zie je hem niet? Speel daar kort iets af en tik op Vernieuwen. Kies een apparaat dat de spelers niet kunnen zien, want Spotify toont de titel.</p>
+      <div class="devs" id="sp-devs"></div>
+      <button class="btn btn-ghost btn-small" id="sp-refresh" style="width:100%">↻ Vernieuwen</button>
+    </div>
+
+    <div id="sp-pair" class="panel" style="display:none;text-align:center">
+      <h3 style="font-size:19px;margin-bottom:6px" id="sp-pairtitle">Koppel Spotify met je telefoon</h3>
+      <p style="color:var(--muted);font-size:14px;line-height:1.45;margin-bottom:14px">Scan de QR-code met de camera van je telefoon. Je logt in bij Spotify en tikt op <b>Akkoord</b>. Daarna is de website gekoppeld.</p>
+      <div class="notice ok" style="text-align:left;font-size:14px"><b>Eerst één keer doen:</b> ga naar <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener" style="color:inherit">developer.spotify.com/dashboard</a>, open jullie app, kies <b>Settings</b> en dan <b>Edit</b>. Voeg bij <b>Redirect URIs</b> dit adres toe en klik op <b>Save</b>:<div class="copy"><code class="sp-adres"></code><button type="button" class="btn btn-ghost btn-small sp-kopie">Kopieer</button></div></div>
+      <div class="joinqr" id="sp-qr"></div>
+      <div class="saved" id="sp-pairstatus">Wachten op je telefoon…</div>
+      <div class="notice" style="text-align:left;background:rgba(178,92,52,.12);border:1px solid rgba(226,150,98,.25);color:#ecdcc2;margin-top:14px;font-size:13.5px">
+        <b>Koppelt iemand anders zijn eigen Spotify Premium?</b> Voeg die persoon dan eerst toe op
+        <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener" style="color:var(--aqua-soft)">developer.spotify.com/dashboard</a>:
+        open jullie app → tabblad <b>User Management</b> → vul naam en het e-mailadres van hun Spotify-account in → <b>Add user</b>. Dat kan voor maximaal 5 personen.</div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-ghost btn-small" id="sp-here">Inloggen op dit apparaat</button>
+        <button class="btn btn-ghost btn-small" id="sp-pairclose" style="display:none">Klaar</button>
+      </div>
+      <button class="splink" id="sp-changeid">Client ID wijzigen</button>
+    </div>
+
+    <div id="sp-setup" class="panel">
+      <div class="notice warn" id="sp-filewarn" style="display:none">
+        Je hebt de app nu als bestand geopend. Spotify-koppelen werkt alleen als de app online staat (een https-adres).
+        Zet het bestand eerst online, bijvoorbeeld met GitHub Pages, en open het daar.
+      </div>
+      <p style="color:#ecdcc2;font-size:14px;line-height:1.5;margin-bottom:14px">Eenmalig: maak een gratis Spotify-app aan met het Premium-account van de eigenaar.</p>
+      <ol class="steps">
+        <li>Ga naar <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> en log in met <b>jouw Spotify Premium-account</b>.</li>
+        <li>Klik op <b>Create app</b>. Vul een naam in, bijvoorbeeld "Pubquiz", en een korte beschrijving.</li>
+        <li>Plak bij <b>Redirect URIs</b> precies dit adres en klik op Add:
+          <div class="copy"><code id="sp-redirect"></code><button type="button" class="btn btn-ghost btn-small sp-kopie" id="sp-copy">Kopieer</button></div></li>
+        <li>Vink <b>Web API</b> aan, ga akkoord met de voorwaarden en klik op <b>Save</b>.</li>
+        <li>Kopieer de <b>Client ID</b> van je nieuwe app en plak hem hieronder.</li>
+      </ol>
+      <div class="field">
+        <label for="sp-client">Client ID <span class="req">*</span></label>
+        <input id="sp-client" autocomplete="off" spellcheck="false" placeholder="32 tekens, bijv. 4f2c9e…">
+        <div class="err" id="e-client">Dit lijkt geen geldige Client ID (32 letters en cijfers).</div>
+      </div>
+      <button class="btn btn-main" id="sp-login">Opslaan en verder</button>
+    </div>
+  </section>
+
 
   <section class="screen" id="s-lobby">
     <div class="topbar"><button class="back" data-go="start">← Menu</button><h2>Doe mee!</h2><span class="chip" id="lobby-n" style="white-space:nowrap"></span></div>
@@ -519,6 +595,17 @@
   <button type="button" class="splink" id="q-del"></button>
 </form></div>
 
+<div class="modal" id="m-dev">
+  <div class="panel">
+    <h3>Kies een apparaat</h3>
+    <p>Open de Spotify-app op het apparaat waar de muziek uit moet komen. Zie je het niet? Speel daar kort iets af en tik op Vernieuwen.</p>
+    <div class="devs" id="m-devs"></div>
+    <div class="row">
+      <button class="btn btn-ghost" id="mdev-close">Sluiten</button>
+      <button class="btn btn-main" id="mdev-refresh">↻ Vernieuwen</button>
+    </div>
+  </div>
+</div>
 <div class="modal" id="m-ask"><div class="panel"><h3 id="ask-h"></h3><p id="ask-p"></p><div class="row"><button class="btn btn-ghost" id="ask-no"></button><button class="btn btn-main" id="ask-yes"></button></div></div></div>
 
 <div id="p-app"><div class="pw" id="pw"></div></div>
@@ -2118,7 +2205,7 @@ const NUMMERS = [["Goud", "Suzan & Freek", 2021],
 ["Ik Heb De Hele Nacht Liggen Dromen", "Wolter Kroes", 2000],
 ["Het Is Altijd Lente In De Ogen Van De Tandarts-Assistente", "Peter de Koning", 1995],
 ["Energie", "Ronnie Flex & Frenna", 2017]];
-const APP_VER = '2.0';
+const APP_VER = '2.2';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT;
@@ -2126,14 +2213,15 @@ function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add(
 const norm = s => String(s).toLowerCase().replace(/ø/g,'o').replace(/æ/g,'ae').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 function randomInt(n){ return Math.floor(Math.random() * n); }
 function shuffle(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function randStr(n){ let s = ''; while(s.length < n) s += Math.random().toString(36).slice(2); return s.slice(0, n); }
+function randStr(n){ return Array.from(crypto.getRandomValues(new Uint8Array(n)), x => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join(''); }
 const meervoud = (n, een, meer) => n + ' ' + (n === 1 ? een : meer);
 
 /* ===== Opslag (blijft bewaard in deze browser) ===== */
 const KEY = 'pubquiz.v1';
-const DEF = { form:'mix', tijd:30, snel:true, jokers:3, volgorde:'ronde', drink:true, aantal:50, muziek:true, rad:true, maatje:true };
+const DEF = { form:'mix', tijd:30, snel:true, jokers:3, volgorde:'ronde', drink:true, aantal:50, muziek:'spotify', rad:true, maatje:true };
 const store = Object.assign({ aan:{}, eigen:[], edits:{}, gespeeld:{}, gehoord:{}, game:null }, (() => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } })());
-store.set = Object.assign({}, DEF, store.set);
+store.set = Object.assign({}, DEF, store.set); if(store.set.muziek === true) store.set.muziek = 'spotify';
+if(!store.sp) store.sp = {};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
 
 /* ===== Dranken en straf =====
@@ -2147,8 +2235,6 @@ const NIVEAUS = [
   { n:'Gemiddeld', u:'Gewone straf', g:1.6, max:3 },
   { n:'Geoefend', u:'Grotere straf', g:2.4, max:4 }
 ];
-const SHOTS = [['s1','Jägermeister',35],['s2','Tequila',38],['s3','Sambuca',38],['s4','Apfelkorn',18],['s5','Licor 43',31],['s6','Limoncello',28],['s7','Flügel',10],['s8','Watershot',0]].map(([id, n, p]) => ({ id, n, p }));
-if(!Array.isArray(store.shots)) store.shots = SHOTS;
 const SHOT_ML = 35, drankIcon = d => !d.p ? '🥤' : d.p > 20 ? '🥃' : d.p > 10 ? '🍷' : '🍺';
 const drankVan = p => store.dranken.find(d => d.id === p.drank) || null;
 const enLijst = a => a.length < 2 ? a[0] || '' : a.slice(0, -1).join(', ') + ' en ' + a[a.length - 1];
@@ -2162,31 +2248,31 @@ function gehad(pid, tot, ook){
   return ook ? l.concat(ook) : l;
 }
 // de grens groeit mee met de quiz, zodat niemand alles in het begin opdrinkt (in grammen alcohol)
-function grens(nv){ const g = store.game; return nv.max * 10 * Math.min(1, .3 + .7 * (g.i + 1) / Math.max(1, g.qs.length)); }
+// staat het rad aan, dan is de helft van de ruimte voor shotjes van het rad; samen blijft het maximum gelijk
+function grens(nv, rad){ const g = store.game, deel = (g.i + 1) / Math.max(1, g.qs.length), helft = g.set.rad && !rad ? .5 : 1; return nv.max * 10 * helft * Math.min(1, rad ? .6 + .4 * deel : .3 + .7 * deel); }
 // n = uitgedeelde slokken; zonder n is het de straf voor een fout antwoord
 function maakStraf(pid, eerder, n){
   const p = store.game.players[pid], d = drankVan(p), nv = NIVEAUS[p.niv] || NIVEAUS[0];
   if(!d || !d.p || !nv.g) return { t:meervoud(n || 2, 'slok', 'slokken') + (d && !d.p ? ' ' + d.n : ' zonder alcohol'), ic:'🥤', a:0 };
   const water = { t:meervoud(n || 2, 'slok', 'slokken') + ' water', ic:'💧', a:0, rem:1 };
-  const op = eerder.reduce((s, x) => s + x.a, 0), perMl = d.p / 100 * .8;
+  const op = eerder.reduce((s, x) => s + (x.rad && store.game.set.rad ? 0 : x.a), 0), alles = eerder.reduce((s, x) => s + x.a, 0), perMl = d.p / 100 * .8;
   if(d.p > 20){
-    const shot = SHOT_ML * perMl, sp = n ? n * .8 : nv.g; if(op + shot > grens(nv)) return water;
+    const shot = SHOT_ML * perMl, sp = n ? n * .8 : nv.g; if(op + shot > grens(nv) || alles + shot > nv.max * 10) return water;
     let spaar = sp; for(const x of eerder.slice().reverse()){ if(x.rad) continue; if(x.a) break; spaar += x.sp || 0; }
     if(spaar >= shot - .01) return { t:'1 × ' + d.n, ic:'🥃', a:shot, sp };
     return { t:'Nog ' + meervoud(Math.ceil((shot - spaar) / nv.g - .01), 'fout', 'fouten') + ' tot ' + d.n, ic:'⏳', a:0, sp };
   }
   const slok = (d.p > 8 ? 15 : 20) * perMl; if(!n) n = Math.min(4, Math.max(1, Math.round(nv.g / slok)));
-  if(op + n * slok > grens(nv)) return water;
+  if(op + n * slok > grens(nv) || alles + n * slok > nv.max * 10) return water;
   return { t:meervoud(n, 'slok', 'slokken') + ' ' + d.n, ic:drankIcon(d), a:n * slok };
 }
 // shotje van het rad: 'rustig aan' krijgt een half shotje, en ook hier geldt de grens
-function radStraf(pid, s){
-  const p = store.game.players[pid], d = drankVan(p), nv = NIVEAUS[p.niv] || NIVEAUS[0], vol = s.p / 100 * .8 * SHOT_ML;
-  if(!s.p) return { t:s.n, ic:'💧', a:0, rad:1 };
+function radStraf(pid){
+  const p = store.game.players[pid], d = drankVan(p), nv = NIVEAUS[p.niv] || NIVEAUS[0], pct = d && d.p > 20 ? d.p : 35, vol = pct / 100 * .8 * SHOT_ML;
   if(!nv.g || !d || !d.p) return { t:'Shotje ' + (d && !d.p ? d.n : 'fris'), ic:'🥤', a:0, rad:1 };
-  const over = grens(nv) - gehad(pid).reduce((q, x) => q + x.a, 0);
-  if(p.niv > 1 && vol <= over) return { t:'1 × ' + s.n, ic:'🥃', a:vol, rad:1 };
-  if(vol / 2 <= over) return { t:'Half shotje ' + s.n, ic:'🥃', a:vol / 2, rad:1 };
+  const over = grens(nv, true) - gehad(pid).reduce((q, x) => q + x.a, 0);
+  if(p.niv > 1 && vol <= over) return { t:'1 shotje', ic:'🥃', a:vol, rad:1 };
+  if(vol / 2 <= over) return { t:'Half shotje', ic:'🥃', a:vol / 2, rad:1 };
   return { t:'Shotje water', ic:'💧', a:0, rad:1, rem:1 };
 }
 // drie goed op rij = een schild (maximaal één tegelijk); de volgende fout kost dan niets
@@ -2416,13 +2502,14 @@ function podiumHtml(pd, me){
 /* ===== Schermen ===== */
 function show(name){
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  if(name !== 'spotify'){ spPairStop(); spPairOpen = false; }
   $('s-' + name).classList.add('active'); window.scrollTo(0, 0);
-  ({ start:renderStart, vragen:renderVragen, dranken:renderDranken, settings:renderSettings, lobby:renderLobby, game:renderGame, podium:renderPodium })[name]();
+  ({ start:renderStart, vragen:renderVragen, dranken:renderDranken, settings:renderSettings, spotify:renderSpotify, lobby:renderLobby, game:renderGame, podium:renderPodium })[name]();
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { pauzeer(true); stopMuz(); show(b.dataset.go); }));
-function ask(h, p, no, yes, fn){
+function ask(h, p, no, yes, fn, neeFn){
   $('ask-h').textContent = h; $('ask-p').textContent = p; $('ask-no').textContent = no; $('ask-yes').textContent = yes;
-  $('m-ask').classList.add('show'); $('ask-no').onclick = () => $('m-ask').classList.remove('show');
+  $('m-ask').classList.add('show'); $('ask-no').onclick = () => { $('m-ask').classList.remove('show'); if(neeFn) neeFn(); };
   $('ask-yes').onclick = () => { $('m-ask').classList.remove('show'); fn(); };
 }
 document.addEventListener('keydown', e => { if(e.key === 'Escape') document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')); });
@@ -2440,10 +2527,16 @@ function renderStart(){
   $('vr-sub').textContent = `${l.length} staan aan, de quiz speelt er ${nq}`;
   $('set-sub').textContent = `${FORMS[s.form][0]}, ${s.tijd ? s.tijd + ' seconden per vraag' : 'geen tijdslimiet'}`;
   $('dr-sub').textContent = s.drink ? store.dranken.map(d => d.n).join(', ') : 'Drankstraf staat uit';
+  $('btn-sp').style.display = s.muziek === 'spotify' ? '' : 'none';
+  $('sp-sub').textContent = spConnected() ? 'Gekoppeld met ' + (store.sp.user || 'Spotify') + (store.sp.deviceName ? ', speelt op ' + store.sp.deviceName : '') : 'Nog niet gekoppeld';
   $('ver').textContent = 'versie ' + APP_VER;
 }
 $('btn-play').onclick = () => {
   const g = store.game;
+  if((g ? g.phase === 'lobby' : true) && store.set.muziek === 'spotify' && !spConnected()){
+    ask('Spotify koppelen?', 'Voor de hele nummers heb je Spotify Premium nodig. Zonder koppeling kun je spelen met fragmenten van 30 seconden.', 'Speel fragmenten', 'Koppelen', () => show('spotify'), () => { store.set.muziek = 'app'; save(); $('btn-play').click(); });
+    return;
+  }
   if(!g){
     if(!gekozen().length){ toast('Kies eerst een paar vragen.'); show('vragen'); return; }
     nieuwSpel();
@@ -2505,6 +2598,322 @@ $('q-del').onclick = () => {
   save(); $('m-q').classList.remove('show'); renderVragen();
 };
 
+/* ===== Spotify Premium (Spotify Connect), overgenomen uit Familie Hitster ===== */
+// staat Hitster op hetzelfde adres (github.io), dan is de Client ID al bekend
+function hitsterId(){ try{ const h = JSON.parse(localStorage.getItem('familieHitster.v1')) || {}; return h.spClientId || (h.sp && h.sp.clientId) || ''; }catch(e){ return ''; } }
+const SP_SCOPES = 'user-read-playback-state user-modify-playback-state';
+const SPT_KEY = KEY + '.sptracks2';
+let spCache = {};
+try{ spCache = JSON.parse(localStorage.getItem(SPT_KEY)) || {}; }catch(e){}
+function saveSpCache(){ try{ localStorage.setItem(SPT_KEY, JSON.stringify(spCache)); }catch(e){} }
+const spConnected = () => !!(store.sp.refresh || (store.sp.token && Date.now() < store.sp.exp));
+function redirectUri(){ return location.origin + location.pathname.replace(/index\.html?$/i, ''); }
+function b64url(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+
+function spClientId(){ return store.spClientId || store.sp.clientId || hitsterId(); }
+async function pkceStart(clientId, extra){
+  const verifier = randStr(64), state = randStr(16);
+  const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
+  return { verifier, state, url:'https://accounts.spotify.com/authorize?' + new URLSearchParams(Object.assign({
+    response_type:'code', client_id:clientId, scope:SP_SCOPES, redirect_uri:redirectUri(),
+    code_challenge_method:'S256', code_challenge:challenge, state }, extra || {})) };
+}
+async function spLogin(){                                   // inloggen op dit apparaat zelf
+  const id = spClientId(); if(!id){ show('spotify'); return; }
+  const p = await pkceStart(id, { show_dialog:'true' });
+  store.spPkce = { verifier:p.verifier, state:p.state }; save();
+  location.href = p.url;
+}
+async function tokenFetch(clientId, params){
+  const r = await fetch('https://accounts.spotify.com/api/token', {
+    method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams(Object.assign({ client_id:clientId }, params)) });
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error_description || d.error || ('HTTP ' + r.status));
+  return d;
+}
+async function spTokenRequest(params){
+  const d = await tokenFetch(store.sp.clientId || spClientId(), params);
+  store.sp.token = d.access_token; store.sp.exp = Date.now() + (d.expires_in || 3600) * 1000;
+  if(d.refresh_token) store.sp.refresh = d.refresh_token;
+  syncAccount(); save();
+}
+/* meerdere gekoppelde accounts; het actieve account staat in store.sp */
+function syncAccount(){
+  if(!store.sp || !store.sp.user) return;
+  const list = store.spAccounts || (store.spAccounts = []);
+  const a = list.find(x => x.user === store.sp.user);
+  const data = { user:store.sp.user, clientId:store.sp.clientId, refresh:store.sp.refresh, token:store.sp.token, exp:store.sp.exp };
+  if(a) Object.assign(a, data); else list.push(data);
+}
+function addAccount(acc){
+  store.spAccounts = (store.spAccounts || []).filter(x => x.user !== acc.user);
+  store.sp = { clientId:acc.clientId, refresh:acc.refresh, token:acc.token, exp:acc.exp, user:acc.user };
+  syncAccount();
+  store.set.muziek = 'spotify'; save();
+}
+function useAccount(user){
+  const a = (store.spAccounts || []).find(x => x.user === user); if(!a) return;
+  if(store.sp && store.sp.user) syncAccount();
+  store.sp = { clientId:a.clientId, refresh:a.refresh, token:a.token, exp:a.exp, user:a.user };
+  save(); toast('Muziek via de Spotify van ' + a.user); renderSpotify();
+}
+async function handleSpotifyCallback(){
+  const q = new URLSearchParams(location.search);
+  if(!q.has('code') && !q.has('error')) return false;
+  history.replaceState(null, '', location.pathname);
+  show('spotify');
+  const pk = store.spPkce;
+  if(q.get('error')){ toast('Koppelen geannuleerd'); return true; }
+  if(!pk || pk.state !== q.get('state')){ toast('Koppelen mislukt, probeer het opnieuw'); return true; }
+  try{
+    const d = await tokenFetch(spClientId(), { grant_type:'authorization_code', code:q.get('code'), redirect_uri:redirectUri(), code_verifier:pk.verifier });
+    store.spPkce = null;
+    let user = 'Spotify';
+    try{
+      const r = await fetch('https://api.spotify.com/v1/me', { headers:{ Authorization:'Bearer ' + d.access_token } });
+      if(r.status === 403){ toast('Dit Spotify-account staat nog niet bij User Management in het dashboard'); renderSpotify(); return true; }
+      const me = await r.json(); user = me.display_name || me.id || user;
+    }catch(e){}
+    addAccount({ user, clientId:spClientId(), refresh:d.refresh_token, token:d.access_token, exp:Date.now() + (d.expires_in || 3600) * 1000 });
+    toast('Spotify van ' + user + ' is gekoppeld! 🎉');
+  }catch(e){ toast('Koppelen mislukt: ' + e.message); }
+  renderSpotify();
+  return true;
+}
+
+/* ---- koppelen via QR-code: de telefoon logt in, de website krijgt de toegang ---- */
+let spPairNet = null, spPairCode = null, spPairOpen = false;
+function spPairStart(){
+  if(spPairNet) return;
+  spPairCode = 'SP' + randStr(6).toUpperCase();
+  spPairNet = Net.host(spPairCode, {
+    onStatus:s => { const el = $('sp-pairstatus'); if(el) el.textContent = s === 'open' ? 'Wachten op je telefoon…' : s === 'offline' ? 'Geen internetverbinding' : 'Verbinden…'; },
+    onData:(link, msg) => {
+      if(!msg) return;
+      if(msg.t === 'sppair-hello'){ const el = $('sp-pairstatus'); if(el) el.textContent = '📱 Telefoon verbonden – log in bij Spotify…'; return; }
+      if(msg.t !== 'sptoken' || !msg.refresh) return;
+      addAccount({ user:String(msg.user || 'Spotify').slice(0, 40), clientId:msg.clientId || spClientId(), refresh:msg.refresh, token:msg.token, exp:Date.now() + (msg.expiresIn || 3600) * 1000 });
+      link.send({ t:'spok', user:store.sp.user });
+      toast('Spotify van ' + store.sp.user + ' is gekoppeld! 🎉');
+      spPairStop(); spPairOpen = false; renderSpotify();
+    }
+  });
+}
+function spPairStop(){ if(spPairNet){ const n = spPairNet; spPairNet = null; setTimeout(() => n.close(), 1500); } }
+function spPairUrl(){ return redirectUri() + '?spkoppel=' + spPairCode + '&cid=' + spClientId() + (Net.local ? '&lokaal' : ''); }
+
+/* telefoon-kant */
+const PAIR_KEY = 'pubquiz.spkoppel';
+function phonePairScreen(html){ document.body.classList.add('player'); $('pw').innerHTML = `<div class="logo" style="margin-top:20px"><div class="qmark">?</div><h1>Spotify <em>koppelen</em></h1><p>aan de pubquiz</p></div><div class="panel" style="margin-top:22px;text-align:center">${html}</div>`; }
+async function phonePairStart(){
+  const q = new URLSearchParams(location.search);
+  const pair = q.get('spkoppel'), cid = q.get('cid');
+  if(!/^SP[A-Z0-9]{6}$/.test(pair || '') || !/^[a-f0-9]{32}$/i.test(cid || '')){ phonePairScreen('<p>Deze koppel-link klopt niet. Scan de QR-code opnieuw.</p>'); return; }
+  if(q.has('lokaal')) sessionStorage.setItem('pq-lokaal', '1');
+  phonePairScreen(`<p style="font-size:15px;line-height:1.5;margin-bottom:18px">Je logt zo in bij Spotify en geeft toestemming om muziek af te spelen voor de pubquiz. Hiervoor is <b>Spotify Premium</b> nodig.</p>
+    <button class="btn btn-main" id="pp-go">Verder naar Spotify</button>`);
+  $('pp-go').onclick = async () => {
+    const p = await pkceStart(cid, { show_dialog:'true' });
+    try{ localStorage.setItem(PAIR_KEY, JSON.stringify({ pair, cid, verifier:p.verifier, state:p.state, t:Date.now() })); }catch(e){}
+    location.href = p.url;
+  };
+}
+async function phonePairFinish(){
+  const q = new URLSearchParams(location.search);
+  let pend = null; try{ pend = JSON.parse(localStorage.getItem(PAIR_KEY)); }catch(e){}
+  if(!pend || pend.state !== q.get('state')) return false;            // geen koppeling vanaf deze telefoon
+  history.replaceState(null, '', location.pathname);
+  localStorage.removeItem(PAIR_KEY);
+  if(q.get('error')){ phonePairScreen('<p>Koppelen geannuleerd. Scan de QR-code opnieuw als je het nog eens wilt proberen.</p>'); return true; }
+  phonePairScreen('<div class="spinner" style="margin:6px auto 14px;border-color:rgba(255,255,255,.15);border-top-color:var(--aqua)"></div><p id="pp-msg">Koppelen…</p>');
+  const msg = t => { const el = $('pp-msg'); if(el) el.innerHTML = t; };
+  let d, user = 'Spotify';
+  try{ d = await tokenFetch(pend.cid, { grant_type:'authorization_code', code:q.get('code'), redirect_uri:redirectUri(), code_verifier:pend.verifier }); }
+  catch(e){ phonePairScreen('<p>Inloggen bij Spotify is mislukt (' + esc(e.message) + '). Scan de QR-code opnieuw.</p>'); return true; }
+  try{
+    const r = await fetch('https://api.spotify.com/v1/me', { headers:{ Authorization:'Bearer ' + d.access_token } });
+    if(r.status === 403){ phonePairScreen('<p>Dit Spotify-account mag de app nog niet gebruiken.</p><p style="color:var(--muted);font-size:14px;margin-top:10px">Vraag de eigenaar om jou toe te voegen in het Spotify-dashboard onder <b>User Management</b> (naam + e-mailadres van je Spotify-account) en scan daarna opnieuw.</p>'); return true; }
+    const me = await r.json(); user = me.display_name || me.id || user;
+  }catch(e){}
+  msg('Ingelogd als <b>' + esc(user) + '</b>. Verbinden met de website…');
+  let done = false;
+  const link = Net.join(pend.pair, {
+    onStatus:s => {
+      if(s === 'open'){ link.send({ t:'sppair-hello' }); link.send({ t:'sptoken', user, clientId:pend.cid, refresh:d.refresh_token, token:d.access_token, expiresIn:d.expires_in }); }
+      if(s === 'notfound' && !done) msg('De website is niet gevonden. Staat het koppelscherm met de QR-code nog open? Scan dan opnieuw.');
+    },
+    onData:m => {
+      if(m && m.t === 'spok' && !done){
+        done = true; link.close();
+        phonePairScreen(`<div style="font-size:46px;margin-bottom:8px">✅</div><p style="font-size:16px;line-height:1.5">Gekoppeld! De website speelt nu muziek af via de Spotify van <b>${esc(user)}</b>.</p><p style="color:var(--muted);font-size:14px;margin-top:10px">Je kunt dit scherm sluiten.</p>`);
+      }
+    }
+  });
+  setTimeout(() => { if(!done) msg('Het lukt niet om de website te bereiken. Staat het koppelscherm nog open? Scan dan de QR-code opnieuw.'); }, 20000);
+  return true;
+}
+
+let refreshing = null;
+async function spToken(){
+  const sp = store.sp;
+  if(sp.token && Date.now() < sp.exp - 60000) return sp.token;
+  if(!sp.refresh) return null;
+  if(!refreshing) refreshing = spTokenRequest({ grant_type:'refresh_token', refresh_token:sp.refresh })
+    .catch(e => { sp.token = null; if(/invalid_grant|revoked/i.test(e.message)) sp.refresh = null; save(); })
+    .finally(() => { refreshing = null; });
+  await refreshing;
+  return store.sp.token;
+}
+async function spApi(path, opts = {}, retried){
+  const tok = await spToken();
+  if(!tok){ const e = new Error('Niet ingelogd bij Spotify'); e.code = 'auth'; throw e; }
+  const r = await fetch('https://api.spotify.com/v1' + path, Object.assign({}, opts, {
+    headers: Object.assign({ Authorization:'Bearer ' + tok }, opts.body ? { 'Content-Type':'application/json' } : {}) }));
+  if(r.status === 401 && !retried){ store.sp.exp = 0; return spApi(path, opts, true); }
+  if(r.status === 204 || r.status === 202) return null;
+  const d = await r.json().catch(()=>null);
+  if(!r.ok){
+    const e = new Error((d && d.error && (d.error.message || d.error.reason)) || ('HTTP ' + r.status));
+    e.status = r.status; e.reason = d && d.error && d.error.reason; throw e;
+  }
+  return d;
+}
+async function spDevices(){
+  const d = await spApi('/me/player/devices');
+  return ((d && d.devices) || []).filter(x => !x.is_restricted);
+}
+function noDeviceError(e){ return e.status === 404 || e.reason === 'NO_ACTIVE_DEVICE'; }
+async function spPlay(uri){
+  const body = JSON.stringify({ uris:[uri] });
+  const tryDev = dev => spApi('/me/player/play' + (dev ? '?device_id=' + encodeURIComponent(dev) : ''), { method:'PUT', body });
+  try{ await tryDev(store.sp.device); }
+  catch(e){
+    if(!noDeviceError(e)) throw e;
+    const devs = await spDevices();
+    const pick = devs.find(d => d.is_active) || (devs.length === 1 ? devs[0] : null);
+    if(!pick){ const err = new Error('Geen apparaat'); err.code = 'nodevice'; throw err; }
+    store.sp.device = pick.id; store.sp.deviceName = pick.name; save();
+    await tryDev(pick.id);
+  }
+}
+const spPause = () => spApi('/me/player/pause' + (store.sp.device ? '?device_id=' + encodeURIComponent(store.sp.device) : ''), { method:'PUT' });
+const spResume = () => spApi('/me/player/play' + (store.sp.device ? '?device_id=' + encodeURIComponent(store.sp.device) : ''), { method:'PUT' });
+
+async function renderDevs(target){
+  const box = $(target);
+  box.innerHTML = '<div class="empty">Apparaten zoeken…</div>';
+  try{
+    const devs = await spDevices();
+    if(!devs.length){ box.innerHTML = '<div class="empty">Geen apparaten gevonden. Open Spotify op je telefoon, laptop of speaker.</div>'; return; }
+    const icon = t => ({ Smartphone:'📱', Computer:'💻', Speaker:'🔊', TV:'📺', CastAudio:'🔊', Tablet:'📱' }[t] || '🎵');
+    box.innerHTML = devs.map(d => `<button class="dev ${d.id===store.sp.device?'on':''}" data-id="${esc(d.id)}" data-name="${esc(d.name)}">
+      <span class="di">${icon(d.type)}</span><span>${esc(d.name)}<small>${esc(d.type)}${d.is_active?' · actief':''}</small></span></button>`).join('');
+    box.querySelectorAll('.dev').forEach(b => b.addEventListener('click', async () => {
+      store.sp.device = b.dataset.id; store.sp.deviceName = b.dataset.name; save();
+      box.querySelectorAll('.dev').forEach(x => x.classList.toggle('on', x === b));
+      try{ await spApi('/me/player', { method:'PUT', body:JSON.stringify({ device_ids:[b.dataset.id], play:false }) }); }catch(e){}
+      toast('Muziek speelt nu af op ' + b.dataset.name);
+      if(target === 'm-devs'){
+        $('m-dev').classList.remove('show');
+        naDevKeuze();
+      }
+    }));
+  }catch(e){
+    box.innerHTML = `<div class="empty">${e.code==='auth' ? 'Niet gekoppeld met Spotify.' : 'Kon apparaten niet ophalen: ' + esc(e.message)}</div>`;
+  }
+}
+function openDevModal(){ $('m-dev').classList.add('show'); renderDevs('m-devs'); }
+$('mdev-close').addEventListener('click', () => $('m-dev').classList.remove('show'));
+$('mdev-refresh').addEventListener('click', () => renderDevs('m-devs'));
+
+/* instellingenscherm */
+function renderSpotify(){
+  const ok = spConnected(), hasId = !!spClientId();
+  const showPair = hasId && (!ok || spPairOpen) && isHttpPage() || hasId && Net.local && (!ok || spPairOpen);
+  $('sp-connected').style.display = ok ? 'block' : 'none';
+  $('sp-setup').style.display = hasId ? 'none' : 'block';
+  $('sp-pair').style.display = showPair ? 'block' : 'none';
+  document.querySelectorAll('.sp-adres').forEach(x => x.textContent = redirectUri());
+  $('sp-redirect').textContent = isHttpPage() ? redirectUri() : '(zet de app eerst online)';
+  $('sp-filewarn').style.display = isHttpPage() ? 'none' : 'block';
+  if(spClientId() && !$('sp-client').value) $('sp-client').value = spClientId();
+  if(showPair){
+    spPairStart();
+    $('sp-qr').innerHTML = qrSvg(spPairUrl());
+    $('sp-pairtitle').textContent = ok ? 'Nog een Spotify-account koppelen' : 'Koppel Spotify met je telefoon';
+    $('sp-pairclose').style.display = ok ? '' : 'none';
+  }else spPairStop();
+  if(ok){
+    const list = store.spAccounts && store.spAccounts.length ? store.spAccounts : [{ user:store.sp.user || 'Spotify' }];
+    $('sp-accounts').innerHTML = list.map(a => {
+      const on = a.user === store.sp.user;
+      return `<div class="dev ${on ? 'on' : ''}" data-u="${esc(a.user)}"><span class="di">🎧</span><span style="flex:1">${esc(a.user)}<small>${on ? 'speelt nu de muziek' : 'tik om te gebruiken'}</small></span>
+        <button class="del" data-rm="${esc(a.user)}" title="Ontkoppelen" style="font-size:20px">×</button></div>`;
+    }).join('') + (spPairOpen ? '' : `<button class="btn btn-ghost btn-small" id="sp-addacc">＋ Nog iemand koppelen (QR-code)</button>`);
+    $('sp-accounts').querySelectorAll('.dev').forEach(el => el.addEventListener('click', e => {
+      if(e.target.dataset.rm) return;
+      if(el.dataset.u !== store.sp.user) useAccount(el.dataset.u);
+    }));
+    $('sp-accounts').querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => {
+      const u = b.dataset.rm;
+      store.spAccounts = (store.spAccounts || []).filter(x => x.user !== u);
+      if(store.sp.user === u){
+        const nx = store.spAccounts[0];
+        store.sp = nx ? { clientId:nx.clientId, refresh:nx.refresh, token:nx.token, exp:nx.exp, user:nx.user } : { clientId:store.sp.clientId };
+      }
+      save(); toast('Spotify van ' + u + ' ontkoppeld'); renderSpotify();
+    }));
+    const add = $('sp-addacc'); if(add) add.onclick = () => { spPairOpen = true; renderSpotify(); };
+    renderDevs('sp-devs');
+  }
+}
+$('sp-login').addEventListener('click', () => {
+  const id = $('sp-client').value.trim();
+  if(!/^[a-f0-9]{32}$/i.test(id)){ $('sp-client').classList.add('invalid'); $('e-client').classList.add('show'); return; }
+  store.spClientId = id; save(); renderSpotify();
+});
+$('sp-here').addEventListener('click', spLogin);
+$('sp-pairclose').addEventListener('click', () => { spPairOpen = false; renderSpotify(); });
+$('sp-changeid').addEventListener('click', () => { store.spClientId = ''; if(store.sp) store.sp.clientId = store.sp.clientId; $('sp-client').value = ''; spPairStop(); $('sp-setup').style.display = 'block'; $('sp-pair').style.display = 'none'; });
+$('sp-client').addEventListener('input', () => { $('sp-client').classList.remove('invalid'); $('e-client').classList.remove('show'); });
+document.querySelectorAll('.sp-kopie').forEach(k => k.addEventListener('click', () => {
+  const t = redirectUri();
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Gekopieerd'), () => toast('Selecteer en kopieer het adres handmatig'));
+}));
+$('sp-refresh').addEventListener('click', () => renderDevs('sp-devs'));
+
+
+/* ===== Spotify afspelen in de quiz ===== */
+let sp = { speelt:false, uri:null }, spNr = 0, spEind = null;
+const spKey = n => norm(n.t) + '|' + norm(n.a);
+async function spZoek(n){
+  if(spCache[spKey(n)]) return spCache[spKey(n)];
+  const c = x => String(x).replace(/["']/g, '');
+  for(const q of [`track:${c(n.t)} artist:${c(n.a)}`, `${c(n.t)} ${c(n.a)}`, c(n.t)]){
+    const d = await spApi('/search?' + new URLSearchParams({ q, type:'track', limit:'10' })), l = (d && d.tracks && d.tracks.items) || [];
+    const uri = besteFragment(n, l.filter(Boolean).map(t => ({ trackName:t.name, artistName:t.artists.map(a => a.name).join(', '), collectionName:t.album && t.album.name, previewUrl:t.uri + '|' + (t.duration_ms || 0) })), true);
+    if(uri){ spCache[spKey(n)] = uri; saveSpCache(); return uri; }
+  }
+  return null;
+}
+async function spSpeel(q){
+  const nr = ++spNr, zelfde = sp.uri === q.url, [uri, duur] = q.url.split('|');
+  sp = { speelt:true, uri:q.url }; clearTimeout(spEind); muzKnop();
+  try{
+    if(zelfde) await spResume(); else await spPlay(uri);
+    if(nr !== spNr){ if(!sp.speelt) spPause().catch(() => {}); return; }        // ondertussen gestopt
+    if(!zelfde && +duur) spEind = setTimeout(() => { sp = { speelt:false, uri:null }; muzKnop(); }, +duur);
+  }catch(e){ if(nr === spNr) spFout(e); }
+}
+function spStil(){ if(!sp.speelt) return; spNr++; sp.speelt = false; clearTimeout(spEind); spPause().catch(() => {}); muzKnop(); }
+function spFout(e){
+  sp = { speelt:false, uri:null }; pauzeer(true); muzKnop();
+  if(e.code === 'nodevice'){ openDevModal(); return; }
+  toast(e.code === 'auth' ? 'Spotify is niet meer gekoppeld. Koppel opnieuw via het menu.' : e.status === 403 ? 'Spotify weigert af te spelen. Is dit een Premium-account?' : 'Spotify reageert niet. Probeer het zo nog eens.');
+}
+function naDevKeuze(){ const g = G(); if(!g || !$('s-game').classList.contains('active') || !vraag().muz) return; if(g.phase === 'vraag' && g.pauze != null) pauzeer(false); else if(['vraag', 'antwoord'].includes(g.phase)){ sp.uri = null; speel(vraag()); } }
+
 /* ===== Dranken ===== */
 function renderDranken(){
   $('dr-list').innerHTML = store.dranken.map(d => `<div class="dr"><span class="di">${drankIcon(d)}</span><b>${esc(d.n)}</b><small>${pctTxt(d)}</small><button type="button" class="kick" data-d="${esc(d.id)}" aria-label="${esc(d.n)} verwijderen">×</button></div>`).join('');
@@ -2513,33 +2922,23 @@ function renderDranken(){
     if(!over.some(d => !d.p)){ toast('Laat minstens één drank zonder alcohol staan.'); return; }
     store.dranken = over; save(); renderDranken(); mpBroadcast();
   });
-  $('sh-list').innerHTML = store.shots.map(d => `<div class="dr"><span class="di">${d.p ? '🥃' : '💧'}</span><b>${esc(d.n)}</b><small>${pctTxt(d)}</small><button type="button" class="kick" data-d="${esc(d.id)}" aria-label="${esc(d.n)} verwijderen">×</button></div>`).join('');
-  $('sh-list').querySelectorAll('button').forEach(b => b.onclick = () => {
-    if(store.shots.length < 3){ toast('Het rad heeft minstens twee shotjes nodig.'); return; }
-    store.shots = store.shots.filter(d => d.id !== b.dataset.d); save(); renderDranken();
-  });
-  document.querySelectorAll('#dr-w button').forEach(b => { const o = b.dataset.w === drWaar; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
 }
 ['dr-n', 'dr-p'].forEach(k => $(k).addEventListener('input', () => $('e-dr').classList.remove('show')));
 $('dr-form').addEventListener('submit', e => {
   e.preventDefault();
   const n = $('dr-n').value.trim(), r = $('dr-p').value.trim().replace(',', '.').replace('%', ''), p = r === '' ? NaN : Number(r);
-  const lijst = drWaar === 'rad' ? store.shots : store.dranken;
-  const m = !n ? 'Vul een naam in.' : !(p >= 0 && p <= 60) ? 'Vul een percentage in van 0 tot en met 60.' : lijst.some(d => norm(d.n) === norm(n)) ? 'Deze drank staat er al.' : drWaar === 'rad' && lijst.length >= 12 ? 'Er passen maximaal 12 shotjes op het rad.' : '';
+  const m = !n ? 'Vul een naam in.' : !(p >= 0 && p <= 60) ? 'Vul een percentage in van 0 tot en met 60.' : store.dranken.some(d => norm(d.n) === norm(n)) ? 'Deze drank staat er al.' : '';
   $('e-dr').textContent = m; $('e-dr').classList.toggle('show', !!m); if(m) return;
-  lijst.push({ id:'x' + randStr(6), n, p }); save(); e.target.reset(); renderDranken(); mpBroadcast(); toast(n + ' toegevoegd');
+  store.dranken.push({ id:'x' + randStr(6), n, p }); save(); e.target.reset(); renderDranken(); mpBroadcast(); toast(n + ' toegevoegd');
 });
-
-let drWaar = 'kaart';
-document.querySelectorAll('#dr-w button').forEach(b => b.onclick = () => { drWaar = b.dataset.w; renderDranken(); });
 
 /* ===== Instellingen ===== */
 const AU = (a, b) => [[true, 'Aan', a], [false, 'Uit', b]];
 const SETS = [
   ['aantal', 'Aantal vragen', [[25, '25'], [50, '50'], [75, '75'], [100, '100'], [0, 'Alles']], 'De vragen worden eerlijk over de categorieën verdeeld. Meezingers komen er nog bij.'],
-  ['muziek', 'Meezingers uit 100% NL', AU('3 nummers na elke ronde', 'geen muziekfragmenten'), 'Het grote scherm speelt een fragment van 30 seconden. De spelers raden de titel of de artiest. Hiervoor is internet nodig.'],
+  ['muziek', 'Meezingers uit 100% NL', [['spotify', 'Spotify', 'hele nummer, Premium'], ['app', 'Fragment', '30 seconden'], [false, 'Uit', 'geen muziek']], 'Na elke ronde komen er 3 nummers. De spelers raden de titel of de artiest.'],
   ['drink', 'Drankstraf', [[true, 'Aan', 'fout is drinken'], [false, 'Uit', 'alleen punten']], 'De straf hangt af van het drankje en het niveau dat de speler kiest. De app spreidt de drank over de quiz, tot hooguit 2, 3 of 4 glazen per niveau. Daarom is de straf soms water. Drie goede antwoorden op rij leveren altijd een schild op: met drankstraf kost je volgende fout dan geen drank, zonder drankstraf krijg je er toch 5 punten voor.'],
-  ['rad', 'Shotjesrad', AU('elke 5 vragen', 'geen rad'), 'Wie in de laatste 5 vragen de minste punten haalde, draait en neemt het shotje. De shotjes kies je bij Dranken.', 1],
+  ['rad', 'Shotjesrad', AU('elke 5 vragen', 'geen rad'), 'Alle spelers staan op het rad. Bij wie het stopt, neemt een shotje.', 1],
   ['maatje', 'Drinkmaatje', AU('elke ronde een ander', 'ieder voor zich'), 'Heeft je maatje het fout, dan drink je 1 slok mee.', 1],
   ['form', 'Soort vragen', Object.entries(FORMS).map(([k, x]) => [k, x[0], x[1]]), 'Vragen zonder foute antwoorden zijn altijd open. Kleine tikfouten rekent de app goed, en jij kunt elk open antwoord zelf nog goed- of afkeuren.'],
   ['tijd', 'Tijd per vraag', [[20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s'], [0, 'Geen']], 'Heeft iedereen geantwoord, dan komt het antwoord meteen.'],
@@ -2649,24 +3048,41 @@ function verder(){
   g.i++; if(vraag().r !== g.qs[g.i - 1].r) naarRonde(); else startVraag();
 }
 
-/* ===== Shotjesrad ===== */
+/* ===== Shotjesrad: alle spelers staan erop ===== */
+const RAD_MS = 7000;
 function naarRad(){
-  const g = G(), som = {}; Object.keys(g.players).forEach(p => som[p] = 0);
-  g.log.slice(-5).forEach(r => r && Object.keys(som).forEach(p => { if(r[p]) som[p] += r[p].pts; }));
-  const echt = verbonden().length ? verbonden() : Object.keys(som), min = Math.min(...echt.map(p => som[p]));
-  g.rads[g.i] = { wie:shuffle(echt.filter(p => som[p] === min))[0], shots:shuffle(store.shots).slice(0, 12), idx:null, klaar:false };
-  g.phase = 'rad'; save(); renderGame(); mpBroadcast();
+  const g = G(), l = verbonden().length ? verbonden() : Object.keys(g.players), s = shuffle(l).slice(0, 40), v = [];
+  while(v.length < 8 || v.length % s.length) v.push(s[v.length % s.length]);       // weinig spelers: iedereen even vaak op het rad
+  g.rads[g.i] = { v, idx:null, klaar:false }; g.phase = 'rad'; save(); renderGame(); mpBroadcast();
 }
 function draai(){
-  const g = G(), d = g.rads[g.i]; if(!d || d.idx != null) return;
-  d.idx = randomInt(d.shots.length); d.hoek = 360 * 6 - (d.idx + .5) * 360 / d.shots.length; save(); mpBroadcast();
-  const w = $('g-rad'); if(w) w.style.transform = `rotate(${d.hoek}deg)`; if($('g-next')) $('g-next').textContent = 'Het rad draait…';
-  setTimeout(() => radKlaar(g, d), 4300);
+  const g = G(), d = g.rads[g.i], n = d.v.length; if(d.start) return;
+  d.idx = randomInt(n); d.hoek = 360 * 8 - (d.idx + .15 + Math.random() * .7) * 360 / n; d.start = Date.now(); save(); mpBroadcast();
+  $('g-next').textContent = 'Het rad draait…'; draaiBeeld(g, d);
 }
-function radKlaar(g, d){ if(G() !== g || d.klaar) return; d.klaar = true; if(g.players[d.wie]) d.straf = radStraf(d.wie, d.shots[d.idx]); save(); renderGame(); mpBroadcast(); }
+// bewust per beeldje getekend: zo draait het rad ook als animaties op de computer uit staan
+function draaiBeeld(g, d){
+  let vak = -1; const n = d.v.length;
+  const stap = () => {
+    if(G() !== g || d.klaar) return;
+    const t = Math.min(1, (Date.now() - d.start) / RAD_MS), h = radHoek(d), w = $('g-rad'), p = $('g-pijl');
+    if(w) w.setAttribute('transform', `rotate(${h.toFixed(2)} 100 100)`);
+    const nu = Math.floor(h / (360 / n)); if(p){ p.style.transform = nu !== vak ? 'rotate(-20deg)' : 'rotate(0deg)'; } vak = nu;
+    if(t < 1) requestAnimationFrame(stap);
+  };
+  requestAnimationFrame(stap); setTimeout(() => radKlaar(g, d), Math.max(0, d.start + RAD_MS + 500 - Date.now()));
+}
+function radHoek(d){ if(d.klaar) return d.hoek; if(!d.start) return 0; const t = Math.min(1, (Date.now() - d.start) / RAD_MS); return d.hoek * (1 - Math.pow(1 - t, 3.2)); }
+function radKlaar(g, d){ if(G() !== g || d.klaar) return; d.klaar = true; d.wie = d.v[d.idx]; if(g.players[d.wie]) d.straf = radStraf(d.wie); save(); renderGame(); mpBroadcast(); }
 function radSvg(d){
-  const n = d.shots.length, K = ['#d98a22', '#8c2f22', '#4d7a45', '#f1ddb4'], P = a => [100 + 96 * Math.sin(a), 100 - 96 * Math.cos(a)].map(x => x.toFixed(2)).join(' ');
-  return `<div class="rad"><svg id="g-rad" viewBox="0 0 200 200" role="img" aria-label="Rad met ${d.shots.map(s => esc(s.n)).join(', ')}" style="transform:rotate(${d.idx != null ? d.hoek : 0}deg)"><circle cx="100" cy="100" r="99" fill="#fdf3dc"/>${d.shots.map((s, i) => { const a = i * 2 * Math.PI / n, b = (i + 1) * 2 * Math.PI / n, c = i === n - 1 && n % 4 === 1 ? 1 : i % 4, m = (i + .5) * 360 / n; return `<path d="M100 100L${P(a)}A96 96 0 ${b - a > Math.PI ? 1 : 0} 1 ${P(b)}Z" fill="${K[c]}"/><text transform="rotate(${(m - 90).toFixed(2)} 100 100)" x="${188}" y="103.5" text-anchor="end" font-size="${s.n.length > 13 ? 8 : 10}" font-weight="700" fill="${c === 1 || c === 2 ? '#fff' : '#22130a'}">${esc(s.n.length > 16 ? s.n.slice(0, 15) + '…' : s.n)}</text>`; }).join('')}<circle cx="100" cy="100" r="13" fill="#fdf3dc" stroke="#8c2f22" stroke-width="3"/></svg><b class="pijl"></b></div>`;
+  const g = G(), n = d.v.length, K = ['#d98a22', '#8c2f22', '#4d7a45', '#f1ddb4', '#3f6078'], P = a => [100 + 95 * Math.sin(a), 100 - 95 * Math.cos(a)].map(x => x.toFixed(2)).join(' ');
+  const m = Math.min(13, 235 / n), maxFs = Math.min(10.5, 170 / n);
+  const vakken = d.v.map((pid, i) => {
+    const p = g.players[pid] || { name:'?' }, a = i * 2 * Math.PI / n, b = (i + 1) * 2 * Math.PI / n, c = i === n - 1 && n % 5 === 1 ? 2 : i % 5, ch = charOf(p.char), nm = p.name.length > 11 ? p.name.slice(0, 10) + '…' : p.name, fs = Math.min(maxFs, (ch ? 64 - m : 74) / (nm.length * .6)).toFixed(2);
+    const av = !ch ? '' : ch.img ? `<image href="${ch.img}" x="${100 - m}" y="${18 - m}" width="${m * 2}" height="${m * 2}" clip-path="url(#radclip)"/>` : `<circle cx="100" cy="18" r="${m}" fill="${ch.bg || '#6b4526'}"/><text x="100" y="${18 + m * .5}" text-anchor="middle" font-size="${m * 1.4}">${ch.em}</text>`;
+    return `<g ${d.klaar && i !== d.idx ? 'opacity=".32"' : ''}><path d="M100 100L${P(a)}A95 95 0 0 1 ${P(b)}Z" fill="${K[c]}" stroke="#fdf3dc" stroke-width="1"/><g transform="rotate(${((i + .5) * 360 / n).toFixed(2)} 100 100)">${av}<text transform="translate(100 ${ch ? 20 + m : 10}) rotate(90)" y="${fs * .35}" font-size="${fs}" font-weight="700" fill="${c === 0 || c === 3 ? '#22130a' : '#fff'}">${esc(nm)}</text></g></g>`;
+  }).join('');
+  return `<div class="rad"><svg viewBox="0 0 200 200" role="img" aria-label="Rad met alle spelers"><defs><clipPath id="radclip"><circle cx="100" cy="18" r="${m}"/></clipPath></defs><circle cx="100" cy="100" r="99" fill="#fdf3dc"/><g id="g-rad" transform="rotate(${radHoek(d)} 100 100)">${vakken}</g><circle cx="100" cy="100" r="12" fill="#fdf3dc" stroke="#8c2f22" stroke-width="3"/></svg><b class="pijl" id="g-pijl"></b></div>`;
 }
 
 /* ===== Meezingers: fragmenten van 30 seconden via de openbare iTunes-zoekdienst, net als bij Familie Hitster ===== */
@@ -2674,9 +3090,10 @@ const audio = new Audio(); audio.preload = 'auto';
 const STIL = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 let los = false;
 function ontgrendel(){ if(los) return; los = true; try{ audio.src = STIL; const p = audio.play(); if(p) p.catch(() => {}); }catch(e){} }
-function speel(q){ if(!q.url) return; if(audio.src !== q.url) audio.src = q.url; audio.loop = true; const p = audio.play(); if(p) p.catch(e => { if(e.name === 'NotAllowedError') toast('Tik op Speel af om het nummer te horen.'); }); }
-function stopMuz(){ try{ audio.pause(); }catch(e){} }
-function muzKnop(){ const b = $('g-muz'); if(b) b.textContent = audio.paused ? '▶ Speel af' : '⏸ Stop muziek'; document.querySelectorAll('.vinyl').forEach(v => v.classList.toggle('stil', audio.paused)); }
+const speeltMuz = () => sp.speelt || !audio.paused;
+function speel(q){ if(!q.url) return; if(q.url.startsWith('spotify:')){ spSpeel(q); return; } if(audio.src !== q.url) audio.src = q.url; audio.loop = true; const p = audio.play(); if(p) p.catch(e => { if(e.name === 'NotAllowedError') toast('Tik op Speel af om het nummer te horen.'); }); }
+function stopMuz(){ spStil(); try{ audio.pause(); }catch(e){} }
+function muzKnop(){ const b = $('g-muz'); if(b) b.textContent = !speeltMuz() ? '▶ Speel af' : '⏸ Stop muziek'; document.querySelectorAll('.vinyl').forEach(v => v.classList.toggle('stil', !speeltMuz())); }
 ['playing', 'pause'].forEach(e => audio.addEventListener(e, muzKnop));
 audio.addEventListener('error', () => { const g = G(), q = g && g.qs[g.i]; if(!q || !q.muz || audio.src === STIL || audio.src !== q.url) return; q.url = null; if(g.phase === 'vraag') startVraag(); else toast('Dit fragment is niet meer beschikbaar.'); });
 function verseNummers(){
@@ -2697,10 +3114,10 @@ function maakMuz(n, r, form){
 }
 const mzW = s => norm(String(s).replace(/\(.*?\)|\[.*?\]/g, ' ').replace(/'/g, '')).split(' ').filter(w => w.length > 1 && !['the', 'de', 'het', 'and', 'en', 'feat', 'ft'].includes(w));
 function overlap(a, b){ const A = mzW(a), B = new Set(mzW(b)); return A.length ? A.filter(w => B.has(w)).length / A.length : 0; }
-function besteFragment(n, res){
+function besteFragment(n, res, alles){
   let best = null, hoog = 0;
   res.forEach((r, i) => {
-    if(!/^https:/.test(r.previewUrl || '') && !Net.local) return; if(!r.previewUrl) return;
+    if(!alles && !/^https:/.test(r.previewUrl || '')) return; if(!r.previewUrl) return;
     const a = Math.max(overlap(n.a, r.artistName || ''), overlap(r.artistName || '', n.a)), t = overlap(n.t, r.trackName || ''); if(t < .5 || a < .34) return;
     const s = a * 2 + t * 2 - i * .01 - (/karaoke|tribute|cover|made famous|in the style/i.test([r.artistName, r.collectionName, r.trackName].join(' ')) ? 2 : 0);
     if(s > hoog){ hoog = s; best = r.previewUrl; }
@@ -2719,8 +3136,13 @@ const bezig = new WeakMap();
 function laadMuz(q){
   if(q.url) return Promise.resolve(true); if(bezig.has(q)) return bezig.get(q);
   const g = G(), p = (async () => {
+    let viaSp = g.set.muziek === 'spotify';
     for(let i = 0; i < 5; i++){
-      let r = await zoekItunes(q.muz.t + ' ' + q.muz.a); if(r === null) return false;            // geen internet
+      if(viaSp){
+        try{ const u = await spZoek(q.muz); if(u){ q.url = u; if(G() === g) save(); return true; } }
+        catch(e){ viaSp = false; if(!g.spMeld){ g.spMeld = 1; toast('Spotify werkt nu niet, dus je hoort een fragment.'); } }
+      }
+      const r = await zoekItunes(q.muz.t + ' ' + q.muz.a); if(r === null) return false;            // geen internet
       const url = besteFragment(q.muz, r); if(url){ q.url = url; if(G() === g) save(); return true; }
       if(!g.reserve.length) return false;
       Object.assign(q, maakMuz(g.reserve.shift(), q.r, q.form));                                  // niet gevonden: ander nummer
@@ -2760,9 +3182,9 @@ function renderGame(){
   }else if(g.phase === 'laden'){
     h = `<div class="rnd">${beeldHtml('muz')}<h3>Nummer zoeken…</h3></div>`;
   }else if(g.phase === 'rad'){
-    const d = g.rads[g.i], w = g.players[d.wie], nm = w ? esc(w.name) : 'Iemand';
-    h = `<div class="radwrap">${radSvg(d)}<div class="radtxt">${w ? avHtml(d.wie, w.name, 'xl') : ''}<h3>${d.klaar ? nm + ' neemt' : nm + ' draait'}</h3>${d.klaar ? `<div class="straf"><i>${d.straf ? d.straf.ic : '🥃'}</i><b>${esc(d.straf ? d.straf.t : d.shots[d.idx].n)}</b>${d.straf && d.straf.t.indexOf(d.shots[d.idx].n) < 0 ? `<small>Het rad koos ${esc(d.shots[d.idx].n)}</small>` : ''}</div>` : '<p>Minste punten in de laatste 5 vragen</p>'}</div></div>`;
-    act = `<button class="btn btn-main" id="g-next">${d.klaar ? 'Proost, verder' : d.idx != null ? 'Het rad draait…' : 'Draai aan het rad'}</button>`;
+    const d = g.rads[g.i], w = d.klaar && g.players[d.wie];
+    h = `<div class="radwrap">${radSvg(d)}<div class="radtxt">${d.klaar ? `${w ? avHtml(d.wie, w.name, 'xl') : ''}<h3>${w ? esc(w.name) : 'Iemand'}</h3>${d.straf ? `<div class="straf"><i>${d.straf.ic}</i><b>${esc(d.straf.t)}</b></div>` : ''}` : '<h3>Wie neemt het shotje?</h3>'}</div></div>`;
+    act = `<button class="btn btn-main" id="g-next">${d.klaar ? 'Proost, verder' : d.start ? 'Het rad draait…' : 'Draai aan het rad'}</button>`;
   }else{
     const open = g.phase === 'antwoord', rij = open ? g.log[g.i] : {}, C = 289;
     const ring = !open && g.set.tijd ? `<div class="ring" id="g-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="46"/></svg><b></b></div>` : '';
@@ -2775,7 +3197,7 @@ function renderGame(){
   }
   $('g-main').innerHTML = h; $('g-act').innerHTML = act;
   if($('g-next')) $('g-next').onclick = volgende;
-  if($('g-muz')) $('g-muz').onclick = () => { if(audio.paused) speel(vraag()); else stopMuz(); };
+  if($('g-muz')) $('g-muz').onclick = () => { if(!speeltMuz()) speel(vraag()); else stopMuz(); };
   muzKnop(); if($('g-pauze')) $('g-pauze').onclick = () => pauzeer(G().pauze == null);
   renderTeams(); tik();
 }
@@ -2879,7 +3301,6 @@ function mpOnData(link, msg){
     return;
   }
   if(msg.t === 'doei'){ if(g.phase === 'lobby') verwijder(pid); else { delete mpLinks[pid]; renderTeams(); klaarCheck(); } return; }
-  if(msg.t === 'draai'){ if(g.phase === 'rad' && g.rads[g.i].wie === pid) draai(); return; }
   if(msg.t === 'geef'){
     if(msg.i !== g.i || !magGeven(pid) || msg.naar === pid || !Object.prototype.hasOwnProperty.call(g.players, msg.naar) || ![1, 2, 3].includes(msg.n)) return;
     g.log[g.i][pid].geef = { naar:msg.naar, n:msg.n, straf:maakStraf(msg.naar, gehad(msg.naar), msg.n) };
@@ -2898,7 +3319,7 @@ function sendState(pid){
   if(g.phase !== 'lobby'){
     const q = vraag(), st = stand(), rd = g.rondes[q.r], a = g.ans[pid];
     Object.assign(d, { i:g.i, n:g.qs.length, ronde:rd.naam, icon:rd.icon, r:q.r + 1, rn:g.rondes.length, board:st, jokers:p.jokers, ...(z => ({ schild:z.heeft, reeks:z.reeks }))(schildStand(pid)), maten:matenVan(pid).map(k => g.players[k].name) });
-    if(g.phase === 'rad'){ const w = g.rads[g.i]; d.rad = { ik:w.wie === pid, wie:w.wie, naam:g.players[w.wie] ? g.players[w.wie].name : 'Iemand', draait:w.idx != null, klaar:w.klaar, shot:w.klaar ? w.shots[w.idx].n : null, straf:w.klaar ? w.straf : null }; }
+    if(g.phase === 'rad'){ const w = g.rads[g.i]; d.rad = { draait:!!w.start, klaar:w.klaar, ik:w.klaar && w.wie === pid, wie:w.klaar ? w.wie : null, naam:w.klaar && g.players[w.wie] ? g.players[w.wie].name : 'Iemand', straf:w.klaar ? w.straf : null }; }
     if(g.phase === 'vraag' || g.phase === 'antwoord') Object.assign(d, { q:q.q, b:q.b, cat:q.cat, muz:!!q.muz, form:q.form, opts:q.opts || null });
     if(g.phase === 'vraag') Object.assign(d, { tijd:g.set.tijd * 1000, over:tijdOver(), pauze:g.pauze != null, mijn:a && a.klaar ? { v:a.v, joker:a.joker } : null });
     if(g.phase === 'antwoord') Object.assign(d, { a:q.a, nr:q.muz ? q.muz.t + ', ' + q.muz.a + ' (' + q.muz.j + ')' : null, meeVan:(z => z && z.mee ? z.mee.van.map(k => g.players[k] ? g.players[k].name : 'je maatje').join(' en ') : '')(g.log[g.i][pid]), res:g.log[g.i][pid] || null, kan:magGeven(pid), kreeg:Object.entries(g.log[g.i]).filter(([, x]) => x.geef && x.geef.naar === pid).map(([k, x]) => ({ van:g.players[k] ? g.players[k].name : 'Iemand', ic:x.geef.straf.ic, t:gTxt(x.geef), rem:x.geef.straf.rem })) });
@@ -3034,9 +3455,8 @@ function playerApp(){
       pw.innerHTML = topHtml() + `<div class="rnd">${beeldHtml('muz')}<h3>Tijd om mee te zingen</h3><p>Het nummer wordt opgezocht…</p></div>`;
     }else if(st.phase === 'rad'){
       const w = st.rad;
-      pw.innerHTML = topHtml() + `<div class="rnd">${avHtml(w.wie, w.naam, 'xl')}<h3>${w.klaar ? (w.ik ? 'Proost!' : esc(w.naam) + ' neemt') : w.draait ? 'Het rad draait…' : w.ik ? 'Jij mag draaien' : esc(w.naam) + ' draait'}</h3>${w.klaar ? '' : `<p>${w.draait ? 'Kijk op het grote scherm.' : 'Minste punten in de laatste 5 vragen.'}</p>`}</div>` +
-        (w.klaar && w.straf ? `<div class="straf"><i>${w.straf.ic}</i><b>${esc(w.straf.t)}</b>${w.ik && w.straf.rem ? '<small>Even water, zodat je het tot het eind volhoudt.</small>' : w.straf.t.indexOf(w.shot) < 0 ? `<small>Het rad koos ${esc(w.shot)}</small>` : ''}</div>` : '') + (w.ik && !w.draait ? '<button class="btn btn-main" id="p-draai">Draai aan het rad</button>' : '');
-      if($('p-draai')) $('p-draai').onclick = () => link.send({ t:'draai' });
+      pw.innerHTML = topHtml() + `<div class="rnd">${w.klaar ? avHtml(w.wie, w.naam, 'xl') : '<div class="e">🎡</div>'}<h3>${w.klaar ? (w.ik ? 'Jij bent het!' : esc(w.naam) + ' is het!') : w.draait ? 'Het rad draait…' : 'Shotjesrad'}</h3>${w.klaar ? '' : '<p>Kijk op het grote scherm wie het shotje neemt.</p>'}</div>` +
+        (w.straf ? `<div class="straf"><i>${w.straf.ic}</i><b>${esc(w.straf.t)}</b>${w.ik && w.straf.rem ? '<small>Even water, zodat je het tot het eind volhoudt.</small>' : ''}</div>` : '');
     }else if(st.phase === 'vraag' && (st.mijn || st.pauze)){
       const v = st.mijn && (st.form === 'mc' ? st.opts[+st.mijn.v] : st.mijn.v);
       pw.innerHTML = topHtml() + kop + pv + (st.pauze ? '<div class="banner ok">⏸ Pauze</div>' : '') + (st.mijn ? `<div class="panel ansline"><small>Jouw antwoord${st.mijn.joker ? ' met joker 🃏' : ''}</small><b>${esc(v)}</b></div><p class="tip">Ingeleverd. Wacht op de andere spelers.</p>` : '');
@@ -3081,17 +3501,23 @@ function playerApp(){
   if(me.code && me.name && metLink) connect(); else joinScreen();
 }
 
-if(new URLSearchParams(location.search).has('speler')) playerApp();
-else {
+const startHost = () => {
   // na herladen: lopende vraag op pauze, zodat de telefoons eerst weer kunnen verbinden
   if(G() && G().phase === 'vraag' && G().set.tijd && G().pauze == null) G().pauze = Math.max(5000, G().eind - Date.now());
   if(G()){
     const g = G(); g.rads = g.rads || {}; g.koppels = g.koppels || []; g.reserve = g.reserve || [];
     g.qs.forEach(q => { if(!q.b) q.b = beeldVan(q); }); if(g.phase === 'laden') g.phase = 'ronde';
-    const d = g.phase === 'rad' && g.rads[g.i]; if(d && d.idx != null && !d.klaar) radKlaar(g, d);
+    const d = g.phase === 'rad' && g.rads[g.i]; if(d && d.start && !d.klaar) radKlaar(g, d); else if(d && !d.v) g.phase = 'antwoord';
     mpStart();
   }
-  show('start'); setInterval(tik, 200);
+  show('start'); setInterval(tik, 200); handleSpotifyCallback();
+};
+{
+  const u = new URLSearchParams(location.search);
+  if(u.has('spkoppel')) phonePairStart();
+  else if(u.has('speler')) playerApp();
+  else if((u.has('code') || u.has('error')) && localStorage.getItem(PAIR_KEY)) phonePairFinish().then(ok => { if(!ok) startHost(); });
+  else startHost();
 }
 if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
