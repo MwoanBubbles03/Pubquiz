@@ -398,6 +398,8 @@
   .charpick{background:rgba(26,13,6,.96)}
   .owners button.on{background:var(--aqua);color:#22130a}
   .conn.ok{background:var(--groen);box-shadow:0 0 0 3px rgba(143,191,111,.22)}
+  .uitd{width:100%;font-size:18px;line-height:1.4;background:rgba(232,163,61,.2);border:1.5px solid var(--aqua);border-radius:14px;padding:12px 16px;overflow-wrap:anywhere}
+  .uitd.wacht{background:none;border-style:dashed}
 </style>
 </head>
 <body>
@@ -1814,7 +1816,7 @@ const BASE_CATS = [
 ["Welke specerij geldt als de duurste ter wereld?","Saffraan",["Vanille","Kardemom","Kaneel"],{o:1}],
 ["Welke sterkedrank zit er in een mojito?","Rum",["Wodka","Tequila","Gin"]]]]
 ];
-const APP_VER = '1.1';
+const APP_VER = '1.2';
 const DOEL = 50;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1847,22 +1849,31 @@ const NIVEAUS = [
 const SHOT_ML = 35, drankIcon = d => !d.p ? '🥤' : d.p > 20 ? '🥃' : d.p > 10 ? '🍷' : '🍺';
 const drankVan = p => store.dranken.find(d => d.id === p.drank) || null;
 const pctTxt = d => d.p ? String(d.p).replace('.', ',') + '%' : 'alcoholvrij';
-function strafVoor(pid, i){
-  const g = store.game, p = g.players[pid], d = drankVan(p), nv = NIVEAUS[p.niv] || NIVEAUS[0];
-  if(!d || !d.p || !nv.g) return { t:'2 slokken' + (d && !d.p ? ' ' + d.n : ' zonder alcohol'), ic:'🥤', a:0 };
-  const eerder = g.log.slice(0, i).map(r => r && r[pid] && !r[pid].ok && r[pid].straf).filter(Boolean), op = eerder.reduce((s, x) => s + x.a, 0);
-  const perMl = d.p / 100 * .8;
+// alles wat een speler tot nu toe moest drinken: eigen fouten en slokken die een ander uitdeelde
+function gehad(pid, tot, ook){
+  const l = [];
+  store.game.log.slice(0, tot).forEach(r => { if(!r) return; if(r[pid] && !r[pid].ok && r[pid].straf) l.push(r[pid].straf); Object.values(r).forEach(x => { if(x.geef && x.geef.naar === pid) l.push(x.geef.straf); }); });
+  return ook ? l.concat(ook) : l;
+}
+// n = uitgedeelde slokken; zonder n is het de straf voor een fout antwoord
+function maakStraf(pid, eerder, n){
+  const p = store.game.players[pid], d = drankVan(p), nv = NIVEAUS[p.niv] || NIVEAUS[0];
+  if(!d || !d.p || !nv.g) return { t:meervoud(n || 2, 'slok', 'slokken') + (d && !d.p ? ' ' + d.n : ' zonder alcohol'), ic:'🥤', a:0 };
+  const water = { t:meervoud(n || 2, 'slok', 'slokken') + ' water', ic:'💧', a:0, rem:1 };
+  const op = eerder.reduce((s, x) => s + x.a, 0), perMl = d.p / 100 * .8;
   if(d.p > 20){
-    const shot = SHOT_ML * perMl; if(op + shot > nv.max * 10) return { t:'2 slokken water', ic:'💧', a:0, rem:1 };
-    let spaar = nv.g; for(const x of eerder.slice().reverse()){ if(x.sp == null || x.a) break; spaar += x.sp; }
-    if(spaar >= shot - .01) return { t:'1 × ' + d.n, ic:'🥃', a:shot, sp:nv.g };
-    return { t:'Nog ' + meervoud(Math.ceil((shot - spaar) / nv.g - .01), 'fout', 'fouten') + ' tot ' + d.n, ic:'⏳', a:0, sp:nv.g };
+    const shot = SHOT_ML * perMl, sp = n ? n * .8 : nv.g; if(op + shot > nv.max * 10) return water;
+    let spaar = sp; for(const x of eerder.slice().reverse()){ if(x.a) break; spaar += x.sp || 0; }
+    if(spaar >= shot - .01) return { t:'1 × ' + d.n, ic:'🥃', a:shot, sp };
+    return { t:'Nog ' + meervoud(Math.ceil((shot - spaar) / nv.g - .01), 'fout', 'fouten') + ' tot ' + d.n, ic:'⏳', a:0, sp };
   }
-  const slok = (d.p > 8 ? 15 : 20) * perMl, n = Math.min(4, Math.max(1, Math.round(nv.g / slok)));
-  if(op + n * slok > nv.max * 10) return { t:'2 slokken water', ic:'💧', a:0, rem:1 };
+  const slok = (d.p > 8 ? 15 : 20) * perMl; if(!n) n = Math.min(4, Math.max(1, Math.round(nv.g / slok)));
+  if(op + n * slok > nv.max * 10) return water;
   return { t:meervoud(n, 'slok', 'slokken') + ' ' + d.n, ic:drankIcon(d), a:n * slok };
 }
-function glazen(pid){ return store.game.log.reduce((s, r) => s + (r && r[pid] && !r[pid].ok && r[pid].straf ? r[pid].straf.a : 0), 0) / 10; }
+function glazen(pid){ return gehad(pid).reduce((s, x) => s + x.a, 0) / 10; }
+// joker ingezet en goed: slokken uitdelen aan een tegenstander
+function magGeven(pid){ const g = store.game, r = g.phase === 'antwoord' && g.log[g.i], x = r && r[pid]; return !!(g.set.drink !== false && x && x.joker && x.ok && !x.geef && Object.keys(g.players).length > 1); }
 
 /* ===== Vragenbank ===== */
 const BASE = [];
@@ -2186,7 +2197,7 @@ const SETS = [
   ['form', 'Soort vragen', Object.entries(FORMS).map(([k, x]) => [k, x[0], x[1]]), 'Vragen zonder foute antwoorden zijn altijd open. Kleine tikfouten rekent de app goed, en jij kunt elk open antwoord zelf nog goed- of afkeuren.'],
   ['tijd', 'Tijd per vraag', [[20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s'], [0, 'Geen']], 'Heeft iedereen geantwoord, dan komt het antwoord meteen.'],
   ['snel', 'Bonus voor snelheid', [[true, 'Aan', 'tot 5 punten extra'], [false, 'Uit', '10 punten per vraag']], 'Werkt alleen met een tijdslimiet.'],
-  ['jokers', 'Jokers per speler', [[0, '0'], [1, '1'], [2, '2'], [3, '3'], [5, '5']], 'Een joker verdubbelt de punten van één vraag.'],
+  ['jokers', 'Jokers per speler', [[0, '0'], [1, '1'], [2, '2'], [3, '3'], [5, '5']], 'Een joker verdubbelt de punten van één vraag. Is het antwoord goed, dan mag de speler ook 1 tot 3 slokken uitdelen.'],
   ['volgorde', 'Volgorde', [['ronde', 'Per categorie', 'elke categorie is een ronde'], ['mix', 'Door elkaar', 'tussenstand na 10 vragen']], '']
 ];
 function renderSettings(){
@@ -2233,7 +2244,7 @@ function onthul(){
     rij[pid] = { v:heeft ? x.v : null, ms:x.ms != null ? x.ms : g.set.tijd * 1000, joker:!!x.joker && heeft, ok:isGoed(x.v, q) };
     if(rij[pid].joker) g.players[pid].jokers = Math.max(0, g.players[pid].jokers - 1);
     punten(rij[pid]);
-    if(g.set.drink !== false) rij[pid].straf = strafVoor(pid, g.i);
+    if(g.set.drink !== false) rij[pid].straf = maakStraf(pid, gehad(pid, g.i));
   });
   g.log[g.i] = rij; g.phase = 'antwoord'; g.pauze = null; save(); renderGame(); mpBroadcast();
 }
@@ -2286,6 +2297,7 @@ function renderGame(){
   $('g-next').onclick = volgende; if($('g-pauze')) $('g-pauze').onclick = () => pauzeer(G().pauze == null);
   renderTeams(); tik();
 }
+const gTxt = f => f.straf.ic === '⏳' ? meervoud(f.n, 'slok', 'slokken') + ' erbij gespaard. ' + f.straf.t : f.straf.t;
 function renderTeams(){
   const g = G(), el = $('g-teams'); if(!g || !$('s-game').classList.contains('active')) return;
   const ps = Object.entries(g.players), q = vraag();
@@ -2293,9 +2305,10 @@ function renderTeams(){
   if(g.phase === 'ronde'){ el.innerHTML = ''; return; }
   if(g.phase === 'vraag'){ el.innerHTML = ps.map(([pid, p]) => `<span class="tm ${g.ans[pid] && g.ans[pid].klaar ? 'klaar' : ''} ${mpLinks[pid] ? '' : 'weg'}">${avHtml(pid, p.name)}${esc(p.name)}${g.ans[pid] && g.ans[pid].klaar ? ' ✓' : mpLinks[pid] ? '' : ' (weg)'}</span>`).join(''); return; }
   const rij = g.log[g.i], open = q.form === 'open';
-  el.innerHTML = ps.map(([pid, p]) => { const x = rij[pid] || { v:null, ok:false, pts:0 }, t = open && x.v != null ? 'button' : 'span';
+  const nm = k => g.players[k] ? esc(g.players[k].name) : 'iemand', uit = ps.map(([pid]) => magGeven(pid) && mpLinks[pid] ? `<div class="uitd wacht">🃏 <b>${nm(pid)}</b> mag slokken uitdelen…</div>` : rij[pid] && rij[pid].geef ? `<div class="uitd">🃏 <b>${nm(pid)}</b> deelt uit aan <b>${nm(rij[pid].geef.naar)}</b>: ${rij[pid].geef.straf.ic} ${esc(gTxt(rij[pid].geef))}</div>` : '').join('');
+  el.innerHTML = uit + ps.map(([pid, p]) => { const x = rij[pid] || { v:null, ok:false, pts:0 }, t = open && x.v != null ? 'button' : 'span';
     return `<${t} class="tm ${x.ok ? 'ok' : 'bad'}" data-p="${esc(pid)}">${avHtml(pid, p.name)}<span>${esc(p.name)} ${open ? `<span class="g">${x.v == null ? 'geen antwoord' : esc(x.v)}</span>` : ''}</span><span class="s">${x.ok ? '✓ +' + x.pts : x.straf ? x.straf.ic + ' ' + esc(x.straf.t) : '✗'}${x.joker ? ' 🃏' : ''}</span></${t}>`; }).join('') + (open ? '<span class="uitleg">Tik op een speler om het antwoord alsnog goed of fout te rekenen.</span>' : '');
-  el.querySelectorAll('button').forEach(b => b.onclick = () => { const x = rij[b.dataset.p]; x.ok = !x.ok; punten(x); save(); renderTeams(); mpBroadcast(); });
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { const x = rij[b.dataset.p]; x.ok = !x.ok; if(!x.ok) delete x.geef; punten(x); save(); renderTeams(); mpBroadcast(); });
 }
 function tik(){
   const g = G(); if(!g || g.phase !== 'vraag' || !g.set.tijd) return;
@@ -2337,6 +2350,7 @@ function awardsData(){
   add('⚡', 'Snelste vinger', t => { const l = t.L.filter(x => x.ok); return l.length >= 3 ? -l.reduce((s, x) => s + x.ms, 0) / l.length : null; }, -Infinity, v => 'gemiddeld ' + (Math.round(-v / 100) / 10).toString().replace('.', ',') + ' sec per goed antwoord');
   add('🎯', 'Op dreef', t => { let b = 0, n = 0; t.L.forEach(x => { n = x.ok ? n + 1 : 0; b = Math.max(b, n); }); return b; }, 2, v => v + ' goede antwoorden op rij');
   add('🃏', 'Jokerkoning', t => t.L.reduce((s, x) => s + (x.joker ? x.pts / 2 : 0), 0), 1, v => Math.round(v) + ' punten extra met jokers');
+  add('🎁', 'Gulle gever', t => t.L.reduce((s, x) => s + (x.geef ? x.geef.n : 0), 0), 1, v => meervoud(v, 'slok', 'slokken') + ' uitgedeeld');
   add('🍀', 'Pechvogel', t => t.L.filter(x => !x.ok && x.v != null).length, 3, v => v + ' keer net niet');
   if(g.set.volgorde === 'ronde') g.rondes.forEach((r, k) => add(r.icon, 'Beste in ' + r.naam, t => t.L.filter(x => g.qs[x.i].r === k && x.ok).length, 1, v => v + ' van de ' + r.n + ' goed'));
   return out;
@@ -2382,6 +2396,11 @@ function mpOnData(link, msg){
     return;
   }
   if(msg.t === 'doei'){ if(g.phase === 'lobby') verwijder(pid); else { delete mpLinks[pid]; renderTeams(); klaarCheck(); } return; }
+  if(msg.t === 'geef'){
+    if(msg.i !== g.i || !magGeven(pid) || msg.naar === pid || !Object.prototype.hasOwnProperty.call(g.players, msg.naar) || ![1, 2, 3].includes(msg.n)) return;
+    g.log[g.i][pid].geef = { naar:msg.naar, n:msg.n, straf:maakStraf(msg.naar, gehad(msg.naar), msg.n) };
+    save(); renderTeams(); mpBroadcast(); return;
+  }
   if(msg.t === 'ans' && g.phase === 'vraag' && msg.i === g.i && g.pauze == null && !(g.ans[pid] && g.ans[pid].klaar)){
     const v = msg.v == null ? null : String(msg.v).slice(0, 80);
     g.ans[pid] = { v, joker:!!msg.joker && p.jokers > 0, ms:g.set.tijd ? g.set.tijd * 1000 - tijdOver() : Date.now() - g.begin, klaar:!!msg.klaar && v != null };
@@ -2397,7 +2416,7 @@ function sendState(pid){
     Object.assign(d, { i:g.i, n:g.qs.length, ronde:rd.naam, icon:rd.icon, r:q.r + 1, rn:g.rondes.length, board:st, jokers:p.jokers });
     if(g.phase === 'vraag' || g.phase === 'antwoord') Object.assign(d, { q:q.q, form:q.form, opts:q.opts || null });
     if(g.phase === 'vraag') Object.assign(d, { tijd:g.set.tijd * 1000, over:tijdOver(), pauze:g.pauze != null, mijn:a && a.klaar ? { v:a.v, joker:a.joker } : null });
-    if(g.phase === 'antwoord') Object.assign(d, { a:q.a, res:g.log[g.i][pid] || null });
+    if(g.phase === 'antwoord') Object.assign(d, { a:q.a, res:g.log[g.i][pid] || null, kan:magGeven(pid), kreeg:Object.entries(g.log[g.i]).filter(([, x]) => x.geef && x.geef.naar === pid).map(([k, x]) => ({ van:g.players[k] ? g.players[k].name : 'Iemand', ic:x.geef.straf.ic, t:gTxt(x.geef), rem:x.geef.straf.rem })) });
     if(g.phase === 'end') Object.assign(d, { podium:podiumData(), awards:awardsData() });
   }
   l.send(d);
@@ -2413,7 +2432,7 @@ function playerApp(){
   const bewaar = () => { try{ PS.setItem(PK, JSON.stringify(me)); }catch(e){} };
   const c0 = new URLSearchParams(location.search).get('code'); let metLink = !!c0;
   if(c0) me.code = c0.toUpperCase().slice(0, 4); bewaar();
-  let link = null, st = null, open = false, view = '', retryT = null, dl = 0, draft = null, joker = false, dI = -1, pickAuto = false, drAuto = false, dT = null;
+  let link = null, st = null, open = false, view = '', retryT = null, dl = 0, draft = null, joker = false, dI = -1, pickAuto = false, drAuto = false, gNaar = null, gN = 1, plek = '', dT = null;
 
   function joinScreen(err){
     if(link){ link.close(); link = null; } clearTimeout(retryT); st = null; view = 'join';
@@ -2450,7 +2469,7 @@ function playerApp(){
         if(d.ver !== APP_VER){ let v = ''; try{ v = sessionStorage.getItem('pqVer'); sessionStorage.setItem('pqVer', d.ver); }catch(e){} if(v !== d.ver){ const u = new URL(location.href); u.searchParams.set('v', Date.now()); location.replace(u); return; } }
         st = d; setChars(d.chars);
         if(d.chars[me.pid]) me.char = d.chars[me.pid];
-        if(d.phase === 'vraag'){ if(dI !== d.i || view === 'verbinden'){ if(dI !== d.i){ draft = null; joker = false; } dI = d.i; } dl = d.pauze || !d.tijd ? 0 : Date.now() + d.over; }
+        if(d.phase === 'vraag'){ if(dI !== d.i || view === 'verbinden'){ if(dI !== d.i){ draft = null; joker = false; gNaar = null; gN = 1; } dI = d.i; } dl = d.pauze || !d.tijd ? 0 : Date.now() + d.over; }
         const pk = $('p-pick'); if(pk){ if(pk.dataset.auto && d.phase !== 'lobby') pk.remove(); else openPicker(); }
         render();
       }
@@ -2511,7 +2530,7 @@ function playerApp(){
   }
 
   function render(){
-    const key = [st.phase, st.i, !!st.mijn, st.pauze, st.phase === 'lobby' ? st.lobby.map(x => x.name).join() + JSON.stringify(st.chars) + st.drank + st.niv + st.drink : '', st.res ? st.res.ok + ':' + st.res.pts : '', st.res && st.res.straf ? st.res.straf.t : ''].join('|');
+    const key = [st.phase, st.i, !!st.mijn, st.pauze, st.phase === 'lobby' ? st.lobby.map(x => x.name).join() + JSON.stringify(st.chars) + st.drank + st.niv + st.drink : '', st.res ? st.res.ok + ':' + st.res.pts : '', st.res && st.res.straf ? st.res.straf.t : '', st.kan, st.res && st.res.geef ? st.res.geef.naar : '', st.kreeg ? st.kreeg.length : ''].join('|');
     if(key === view){ top(); return; } view = key;
     const kop = st.phase === 'vraag' || st.phase === 'antwoord' ? `<div class="p-round">${st.icon} Vraag ${st.i + 1} van ${st.n}</div>` : '';
     if(st.phase === 'lobby'){
@@ -2533,7 +2552,7 @@ function playerApp(){
         (st.form === 'mc' ? `<div class="p-opts">${st.opts.map((o, i) => optHtml(o, i, draft === i ? 'sel' : '', '', 'button')).join('')}</div>` : `<div class="field"><label for="p-inp">Jouw antwoord</label><input id="p-inp" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(draft || '')}"></div>`) +
         (st.jokers > 0 ? `<button type="button" class="btn jokbtn ${joker ? 'on' : ''}" id="p-jok" aria-pressed="${joker}"></button>` : '') +
         `<button class="btn btn-main">Inleveren</button><div class="err" id="e-ans" aria-live="polite" style="text-align:center"></div></form>`;
-      const jl = () => { const b = $('p-jok'); if(b){ b.textContent = joker ? '🃏 Joker ingezet: dubbele punten' : `🃏 Joker inzetten (nog ${st.jokers})`; b.classList.toggle('on', joker); b.setAttribute('aria-pressed', joker); } }; jl();
+      const jl = () => { const b = $('p-jok'); if(b){ b.textContent = joker ? '🃏 Joker ingezet: dubbele punten' + (st.drink ? ' en uitdelen' : '') : `🃏 Joker inzetten (nog ${st.jokers})`; b.classList.toggle('on', joker); b.setAttribute('aria-pressed', joker); } }; jl();
       if($('p-jok')) $('p-jok').onclick = () => { joker = !joker; jl(); if(draft != null) stuur(false); };
       pw.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { draft = +b.dataset.o; $('e-ans').classList.remove('show'); pw.querySelectorAll('[data-o]').forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', x === b); }); stuur(false); });
       if($('p-inp')) $('p-inp').oninput = () => { draft = $('p-inp').value; $('e-ans').classList.remove('show'); clearTimeout(dT); dT = setTimeout(() => stuur(false), 250); };
@@ -2543,14 +2562,24 @@ function playerApp(){
     }else if(st.phase === 'antwoord'){
       const r = st.res, v = r && r.v != null ? (st.form === 'mc' ? st.opts[+r.v] : r.v) : null, pl = st.board.findIndex(x => x.pid === me.pid) + 1;
       pw.innerHTML = topHtml() + kop + `<div class="big-res ${r && r.ok ? 'ok' : 'bad'}"><b>${r && r.ok ? 'Goed! +' + r.pts : v == null ? 'Geen antwoord' : 'Helaas, fout'}</b><span>${r && r.joker ? (r.ok ? 'Dubbele punten met je joker. ' : 'Je joker is op. ') : ''}Je staat op plek ${pl} van ${st.board.length}</span></div>
+        ${st.kan ? `<div class="panel" id="p-geef" style="margin-bottom:16px"><div class="p-h" style="margin-bottom:12px">🃏 Deel slokken uit</div><label>Aan wie?</label><div class="owners">${st.board.filter(x => x.pid !== me.pid).map(x => `<button type="button" data-g="${esc(x.pid)}">${avHtml(x.pid, x.name, 'sm')}${esc(x.name)}</button>`).join('')}</div>
+          <label style="margin-top:16px">Hoeveel slokken?</label><div class="seg segn">${[1, 2, 3].map(n => `<button type="button" data-gn="${n}">${n}</button>`).join('')}</div><div class="err" id="e-geef" aria-live="polite" style="text-align:center;margin-top:10px"></div><button type="button" class="btn btn-main" id="p-geefok" style="margin-top:14px">Uitdelen</button></div>`
+        : r && r.geef ? `<div class="banner ok">Uitgedeeld aan ${esc((st.board.find(x => x.pid === r.geef.naar) || { name:'je tegenstander' }).name)}: ${meervoud(r.geef.n, 'slok', 'slokken')}</div>` : ''}
         ${r && !r.ok && r.straf ? `<div class="straf"><i>${r.straf.ic}</i><b>${esc(r.straf.t)}</b>${r.straf.rem ? '<small>Je zit aan je grens, dus vanaf nu water.</small>' : st.glazen >= .1 ? `<small>Je hebt door de quiz ongeveer ${st.glazen.toFixed(1).replace('.', ',')} glas op.</small>` : ''}</div>` : ''}
+        ${(st.kreeg || []).map(k => `<div class="straf"><i>${k.ic}</i><small>${esc(k.van)} deelt aan jou uit</small><b>${esc(k.t)}</b>${k.rem ? '<small>Je zit aan je grens, dus het is water.</small>' : ''}</div>`).join('')}
         <div class="panel ansline"><small>${esc(st.q)}</small><b>${esc(st.a)}</b>${v != null && !r.ok ? `<small style="margin-top:8px">Jouw antwoord: ${esc(v)}</small>` : ''}</div><div style="margin-top:16px">${boardHtml(st.board, me.pid)}</div>`;
+      if(st.kan){
+        const merk = () => { pw.querySelectorAll('[data-g]').forEach(b => { const o = b.dataset.g === gNaar; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); }); pw.querySelectorAll('[data-gn]').forEach(b => { const o = +b.dataset.gn === gN; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); }); }; merk();
+        pw.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { gNaar = b.dataset.g; $('e-geef').classList.remove('show'); merk(); });
+        pw.querySelectorAll('[data-gn]').forEach(b => b.onclick = () => { gN = +b.dataset.gn; merk(); });
+        $('p-geefok').onclick = () => { const m = !gNaar ? 'Kies eerst een tegenstander.' : !open ? 'Even geen verbinding. Probeer het zo nog eens.' : ''; $('e-geef').textContent = m; $('e-geef').classList.toggle('show', !!m); if(!m) link.send({ t:'geef', i:st.i, naar:gNaar, n:gN }); };
+      }
     }else if(st.phase === 'end'){
       const win = st.podium.rows[0] && st.podium.rows[0].pid === me.pid;
       pw.innerHTML = topHtml() + `<div class="logo" style="margin:6px 0 14px"><h1 style="font-size:32px">🏆 Einde <em>quiz</em></h1><p>${win ? 'Gefeliciteerd, je hebt gewonnen!' : 'Bedankt voor het meespelen!'}</p></div>` + podiumHtml(st.podium, me.pid) + awardsHtml(st.awards, me.pid);
     }
     bindTop(); tikP();
-    if(st.phase !== 'lobby') window.scrollTo(0, 0);
+    if(plek !== st.phase + st.i){ plek = st.phase + st.i; if(st.phase !== 'lobby') window.scrollTo(0, 0); }
   }
   function tikP(){ const b = $('p-bar'); if(!b || !dl) return; const l = Math.max(0, dl - Date.now()); b.firstElementChild.style.transform = `scaleX(${l / st.tijd})`; b.classList.toggle('low', l <= 5000); }
   setInterval(tikP, 200);
