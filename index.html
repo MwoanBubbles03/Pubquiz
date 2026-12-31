@@ -466,6 +466,9 @@
   .cat.kies{min-height:150px}div.cat{cursor:default}.cat .wie{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:30px}
   #g-main .cats{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}#g-main .cat b{font-size:19px}
   .cat.rij{flex-direction:row;justify-content:flex-start;text-align:left;min-height:62px;padding:10px 16px;gap:14px;width:100%}.cat.rij .ci{font-size:27px}
+  .vq.weg .t{opacity:1}.vq.weg .t b{color:var(--muted)}
+  .owners button small{color:inherit;font-size:12px;margin-left:3px}
+  #m-weg .btn{width:100%}
 </style>
 </head>
 <body>
@@ -488,6 +491,7 @@
     <div class="topbar"><button class="back" data-go="start">← Terug</button><h2>Categorieën kiezen</h2><span style="width:52px"></span></div>
     <div class="vcount" id="c-count" aria-live="polite"></div>
     <div class="cats" id="c-list"></div>
+    <div class="panel" id="c-weg" style="margin-top:16px"><p class="setp" id="c-wegt" style="margin:0 0 12px"></p><button type="button" class="btn btn-ghost" id="c-terug">Zet alles terug in het spel</button></div>
     <button class="btn btn-ghost" data-go="vragen" style="margin-top:20px">Vragen bekijken, wijzigen of toevoegen</button>
   </section>
 
@@ -625,6 +629,7 @@
     </div>
   </div>
 </div>
+<div class="modal" id="m-weg"><div class="panel"><h3>Gespeelde vragen terug in het spel?</h3><p id="weg-p"></p><button class="btn btn-main" id="weg-uit">Nee, laat ze eruit</button><button class="btn btn-ghost" id="weg-terug" style="margin-top:10px">Ja, zet alles terug</button><button class="splink" id="weg-nee">Nog niet afsluiten</button></div></div>
 <div class="modal" id="m-ask"><div class="panel"><h3 id="ask-h"></h3><p id="ask-p"></p><div class="row"><button class="btn btn-ghost" id="ask-no"></button><button class="btn btn-main" id="ask-yes"></button></div></div></div>
 
 <div id="p-app"><div class="pw" id="pw"></div></div>
@@ -2091,204 +2096,1177 @@ const NIEUW = [
 ["Zijn er in Nieuw-Zeeland meer schapen of meer mensen?","Schapen",["Mensen"],"🐑 👥 🥝"],
 ["Wat telt meer botten: een baby of een volwassene?","Een baby",["Een volwassene"],"👶 🦴 🧍"]]]
 ];
-/* ===== 100% NL-nummers: titel, artiest, jaar ===== */
-const NUMMERS = [["Goud", "Suzan & Freek", 2021],
-["Het Regent Zonnestralen", "Acda en De Munnik", 1998],
-["Door De Wind", "Miss Montreal", 2020],
-["Papa", "Stef Bos", 1990],
-["Roller Coaster", "Danny Vera", 2019],
-["Iedereen Is Van De Wereld", "The Scene", 1990],
-["Engelbewaarder", "Marco Schuitmaker", 2022],
-["Mag Ik Dan Bij Jou", "Claudia de Breij", 2010],
-["De Waarheid", "Marco Borsato", 1996],
-["Vluchtstrook", "Kris Kross Amsterdam, Antoon & Sigourney K", 2021],
-["Oceaan", "Racoon", 2012],
-["Stiekem", "Maan & Goldband", 2022],
-["Leef", "André Hazes Jr.", 2015],
-["Brabant", "Guus Meeuwis", 2002],
-["100%", "Flemming & Mart Hoogkamer", 2025],
-["I Would Stay", "Krezip", 2000],
-["Dromen Zijn Bedrog", "Marco Borsato", 1994],
-["Ik Zing", "Zoë Livay & Snelle", 2025],
-["Over De Muur", "Klein Orkest", 1983],
-["Soldier On", "DI-RECT", 2020],
-["Lichtje Branden", "Suzan & Freek", 2021],
-["Hoe Het Danst", "Marco Borsato, Armin van Buuren & Davina Michelle", 2019],
-["Hou Me Vast", "Volumia!", 1998],
-["Year Of Summer", "Wildstylez & Niels Geusebroek", 2012],
-["In De Schuur", "Snelle & Ronnie Flex", 2020],
-["Kleine Jongen", "André Hazes", 1990],
-["Weg Van Jou", "Suzan & Freek", 2020],
-["Que Si, Que No", "Jody Bernal", 2000],
-["Kronenburg Park", "Frank Boeijen Groep", 1985],
-["Niet Of Nooit Geweest", "Acda en De Munnik", 1998],
-["Noodgeval", "Goldband", 2021],
-["Multicolor", "Son Mieux", 2022],
-["Mannenharten", "Bløf & Nielson", 2013],
-["Het Is Een Nacht... (Levensecht)", "Guus Meeuwis & Vagant", 1995],
-["Nu Wij Niet Meer Praten", "Jaap Reesema & Pommelien Thijs", 2020],
-["Never Alone", "2 Brothers On The 4th Floor", 1993],
-["Baila De Gasolina", "Effe Serieus", 2025],
-["When The Lady Smiles", "Golden Earring", 1984],
-["Vlieg Met Me Mee", "Paul de Leeuw", 1992],
-["Jij Bent Zo", "Jeroen van der Boom", 2007],
-["Blikkendag", "Sven Versteeg & Likke Pêhp", 2024],
-["Sinds 1 Dag Of 2 (32 Jaar)", "Doe Maar", 1981],
-["Ladada (Mon Dernier Mot)", "Claude", 2022],
-["Summer Jam 2003", "Underdog Project & Sunclub", 2003],
-["In M'n Bloed", "Snelle", 2021],
-["Uitslover", "Samuel Welten & Bankzitters", 2026],
-["Sexy Als Ik Dans", "Nielson", 2014],
-["Loser", "Roxy Dekker", 2025],
-["Little Green Bag", "George Baker Selection", 1969],
-["Ik Leef M'n Eigen Leven", "André Hazes", 1994],
-["Wat Wil Je Van Mij", "Metejoor & Hannah Mae", 2022],
-["Nobody's Wife", "Anouk", 1997],
-["Automatisch", "Flemming", 2022],
-["Zo Stil", "Bløf", 2012],
-["I Will Survive (La La La)", "Hermes House Band", 1994],
-["Rosanne", "Nick & Simon", 2007],
-["Alles Wordt Beter", "Emma Heesters", 2025],
-["Laat Me", "Ramses Shaffy", 1978],
-["Blijven Slapen", "Snelle & Maan", 2021],
-["Aan De Kust", "Bløf", 1998],
-["Twilight Zone", "Golden Earring", 1982],
-["Paracetamollen", "Flemming", 2022],
-["Dat Heb Jij Gedaan", "Meau", 2021],
-["De Kapitein Deel II", "Acda en De Munnik", 2000],
-["Hard To Say Goodbye", "Rondé", 2021],
-["Heaven", "Do", 2002],
-["Alleen Met Jou", "Yves Berendse & Emma Heesters", 2024],
-["Zoet, Zout, Zuur", "Robert van Hemert", 2023],
-["Love You More", "Racoon", 2005],
-["Liefde In De Lucht", "Kraantje Pappie & Joshua Nolet", 2018],
-["Kijk Omhoog", "Nick & Simon", 2007],
-["Ik Wil Dat Je Liegt", "Hannah Mae & Maksim", 2024],
-["Waves", "Mr. Probz", 2013],
-["De Bom", "Doe Maar", 1982],
-["Ik Wou Dat Ik Jou Was", "Veldhuis & Kemper", 2003],
-["Kan Je Me Zien", "Bente", 2025],
-["Zij Weet Het", "Tino Martin", 2018],
-["Ze Huilt Maar Ze Lacht", "Maan", 2019],
-["This Is What It Feels Like", "Armin van Buuren & Trevor Guthrie", 2013],
-["Voorbestemd", "Luna & Russo", 2025],
-["Vriendschap", "Het Goede Doel", 1982],
-["Sweet Goodbyes", "Krezip", 2008],
-["'k Heb Je Lief", "Paul de Leeuw", 1997],
-["Loop Niet Weg", "Kris Kross Amsterdam, Tino Martin & Emma Heesters", 2020],
-["Belle Hélène", "Doe Maar", 1982],
-["Slaap Lekker (Fantastig Toch)", "Diggy Dex & Eva De Roovere", 2009],
-["In Nije Dei", "De Kast", 1997],
-["Weekend", "Earth & Fire", 1979],
-["Mijn Houten Hart", "De Poema's", 1999],
-["Pa Olvidarte", "Emma Heesters & Rolf Sanchez", 2019],
-["Passie", "Clouseau", 1995],
-["IJskoud", "Nielson", 2018],
-["De Soldaat", "Nick & Simon", 2006],
-["I'm Not So Tough", "Ilse DeLange", 1998],
-["Blauw", "The Scene", 1990],
-["Ik Kan Het Niet Alleen", "De Dijk", 1989],
-["Calm After The Storm", "The Common Linnets", 2014],
-["15 Miljoen Mensen", "Fluitsma & Van Tijn", 1995],
-["Hilversum III", "Herman van Veen", 1984],
-["In Your Arms", "Chef'Special", 2014],
-["Ik Wil Met Je Lachen", "Guus Meeuwis & Vagant", 1998],
-["Alles Kan Een Mens Gelukkig Maken", "René Froger & Het Goede Doel", 1989],
-["Done With It", "Kensington", 2015],
-["Zin In Jou", "Yves Berendse", 2016],
-["Liefdesliedjes", "Jazzpolitie", 1993],
-["No Sleep", "Martin Garrix & Bonn", 2019],
-["Jimmy", "Boudewijn de Groot", 1973],
-["Betekenis", "Jeroen van der Boom", 2008],
-["Holiday In Spain", "Counting Crows & Bløf", 2004],
-["Ice Queen", "Within Temptation", 2000],
-["Mississippi", "Pussycat", 1975],
-["Hoe", "Nielson & Miss Montreal", 2013],
-["Vrede", "Ruth Jacott", 1993],
-["Ik Wil Niet Dat Je Liegt", "Paul de Leeuw", 1993],
-["Mag Het Licht Uit", "De Dijk", 1987],
-["Avond", "Boudewijn de Groot", 1996],
-["The Great Escape", "Ilse DeLange", 2006],
-["Afscheid", "Volumia!", 1998],
-["Love Me Just A Little Bit More (Totally Hooked On You)", "Dolly Dots", 1983],
-["Ruthless Queen", "Kayak", 1978],
-["Zeg Me Dat Het Niet Zo Is", "Frank Boeijen Groep", 1989],
-["Ik Voel Me Zo Verdomd Alleen", "Danny de Munk", 1984],
-["Treur Niet (Ode Aan Het Leven)", "Diggy Dex & JW Roy", 2015],
-["Wonderfull Days", "Charly Lownoise & Mental Theo", 1994],
-["Nobody Else", "René Froger", 1991],
-["Anne", "Clouseau", 1989],
-["Nooduitgang", "Het Goede Doel", 1987],
-["Nergens Goed Voor", "De Dijk", 1989],
-["Net Als In De Film", "Toontje Lager", 1982],
-["Lost", "Anouk", 2005],
-["Mag Ik Naar Je Kijken", "Marcel de Groot", 1995],
-["Zonder Jou", "Erik Mesie", 1986],
-["Nothing Really Matters", "Mr. Probz", 2014],
-["Linda", "Frank Boeijen Groep", 1983],
-["Hemel & Aarde", "Edsilia Rombley", 1998],
-["In And Out Of Love", "Armin van Buuren & Sharon den Adel", 2008],
-["Stiekem Gedanst", "Toontje Lager", 1983],
-["Take Your Time Girl", "Niels Geusebroek", 2013],
-["Een Stap Terug", "Miss Montreal", 2019],
-["So Incredible", "Ilse DeLange", 2008],
-["Why Tell Me, Why", "Anita Meyer", 1981],
-["A Night Like This", "Caro Emerald", 2009],
-["Rain Down On Me", "Kane", 2001],
-["Back In My Life", "Alice Deejay", 1999],
-["Dit Is Mijn Stad", "Bastiaan Ragas", 2007],
-["Ik Neem Je Mee", "Gers Pardoel", 2011],
-["Dreams (Will Come Alive)", "2 Brothers On The 4th Floor", 1994],
-["Wêr Bisto", "Twarres", 2000],
-["Laat De Zon In Je Hart", "René Schuurmans", 2007],
-["Zo Kan Het Dus Ook", "Maan", 2019],
-["Get Ready For This", "2 Unlimited", 1991],
-["Suzanne", "V.O.F. De Kunst", 1983],
-["Laat Me Nu Toch Niet Alleen", "Clouseau", 1995],
-["In Het Donker", "Kadanz", 1983],
-["Somebody Else's Lover", "Total Touch", 1996],
-["Uit De Schaduw", "I.O.S.", 2006],
-["Zing Voor Me", "Lange Frans & Thé Lau", 2010],
-["Baby Get Higher", "VanVelzen", 2006],
-["Zwijgen", "Het Goede Doel", 1986],
-["Sex On The Beach", "T-Spoon", 1997],
-["Stilte In De Storm", "Jan Smit", 2008],
-["Get Spanish", "De Jeugd van Tegenwoordig", 2010],
-["Je Vecht Nooit Alleen", "3JS", 2011],
-["Ademnood", "Linda, Roos & Jessica", 1995],
-["Vrijgezel", "Benny Neyman", 1981],
-["De Eerste Keer", "Maxine & Franklin Brown", 1996],
-["Even Aan Mijn Moeder Vragen", "Bloem", 1980],
-["Hallelujah", "Lisa Lois", 2009],
-["Zondag", "Rob de Nijs", 1980],
-["Eén Kopje Koffie", "V.O.F. De Kunst", 1987],
-["You'll Never Walk Alone", "Lee Towers", 1976],
-["Als Je Wint", "Herman Brood & Henny Vrienten", 1984],
-["Het Werd Zomer", "Rob de Nijs", 1977],
-["Je Loog Tegen Mij", "Drukwerk", 1981],
-["Als De Zon Schijnt", "André van Duin", 1982],
-["Kom Van Dat Dak Af", "Peter Koelewijn & Zijn Rockets", 1959],
-["Paloma Blanca", "George Baker Selection", 1975],
-["You're The Greatest Lover", "Luv'", 1978],
-["Radio", "Dolly Dots", 1979],
-["Welterusten, Mijnheer De President", "Boudewijn de Groot", 1966],
-["Zing, Vecht, Huil, Bid, Lach, Werk En Bewonder", "Ramses Shaffy", 1971],
-["Late At Night", "Maywood", 1980],
-["You And Me", "Spargo", 1980],
-["Better Off Alone", "DJ Jurgen", 1999],
-["Oya Lélé", "K3", 2003],
-["You", "Ten Sharp", 1991],
-["It's The First Time", "Loïs Lane", 1989],
-["Gaia", "Valensia", 1993],
-["Dansplaat", "Brainpower", 2002],
-["Schudden", "Def Rhymz", 2001],
-["Bagagedrager", "Gers Pardoel & Sef", 2011],
-["Op Fietse", "Skik", 1997],
-["Kon Ik Maar Even Bij Je Zijn", "Gordon", 1991],
-["Ik Heb De Hele Nacht Liggen Dromen", "Wolter Kroes", 2000],
-["Het Is Altijd Lente In De Ogen Van De Tandarts-Assistente", "Peter de Koning", 1995],
-["Energie", "Ronnie Flex & Frenna", 2017]];
-const APP_VER = '3.0';
+/* ===== Muzieksoorten en nummers: titel, artiest, jaar, soorten ===== */
+const MUZIEK = [['nl', '100% NL', '🧡', '#b3541e'], ['top', 'Top 2000', '📻', '#8c2f22'], ['fout', 'Foute muziek', '🕺', '#8a3b63'], ['fam', 'Familiefavorieten', '🏠', '#4d7a45'], ['70', 'Jaren 60 en 70', '✌️', '#8a6414'], ['80', 'Jaren 80', '🕹️', '#5b4a9c'], ['90', 'Jaren 90', '📼', '#2f6f73'], ['00', 'Jaren 00', '💿', '#3f6078'], ['10', '2010 tot nu', '🎧', '#7a4a8c'], ['kerst', 'Kerst', '🎄', '#2f6b3c']];
+const NUMMERS = [["Bohemian Rhapsody", "Queen", 1975, "70,top"],
+["Stairway To Heaven", "Led Zeppelin", 1971, "70,top"],
+["Telegraph Road", "Dire Straits", 1982, "80,top"],
+["In The Air Tonight", "Phil Collins", 1981, "80,top"],
+["Cold Little Heart", "Michael Kiwanuka", 2016, "10,top"],
+["Mr. Brightside", "The Killers", 2004, "00,top"],
+["Shallow", "Lady Gaga & Bradley Cooper", 2018, "10,top"],
+["Islands In The Stream", "Dolly Parton & Kenny Rogers", 1983, "80,top"],
+["Lola Montez", "Volbeat", 2013, "10,top"],
+["Blackbird", "The Beatles", 1968, "70,top"],
+["Private Investigations", "Dire Straits", 1982, "80,top"],
+["Here Comes The Sun", "The Beatles", 1969, "70,top"],
+["Zoutelande", "Bløf & Geike", 2017, "10,top"],
+["Man In The Mirror", "Michael Jackson", 1987, "80,top"],
+["Where The Streets Have No Name", "U2", 1987, "80,top"],
+["Oude Maasweg", "The Amazing Stroopwafels", 1982, "80,top"],
+["Voilà", "Barbara Pravi", 2020, "10,top"],
+["She's Always A Woman To Me", "Billy Joel", 1977, "70,top"],
+["My Boy", "Elvis Presley", 1974, "70,top"],
+["Papillon", "Editors", 2009, "00,top"],
+["Als Ze Er Niet Is", "De Dijk", 1994, "90,top"],
+["Jeremy", "Pearl Jam", 1991, "90,top"],
+["Smooth Criminal", "Michael Jackson", 1987, "80,top"],
+["Chiquitita", "ABBA", 1979, "70,top"],
+["Exit Music (For A Film)", "Radiohead", 1997, "90,top"],
+["Une Belle Histoire", "Michel Fugain", 1972, "70,top"],
+["Barcelona", "Freddie Mercury & Montserrat Caballé", 1987, "80,top"],
+["One Day Like This", "Elbow", 2008, "00,top"],
+["Romeo And Juliet", "Dire Straits", 1980, "80,top"],
+["Hurricane", "Bob Dylan", 1975, "70,top"],
+["Sad Man's Tongue", "Volbeat", 2007, "00,top"],
+["All Along The Watchtower", "The Jimi Hendrix Experience", 1968, "70,top"],
+["Even Flow", "Pearl Jam", 1991, "90,top"],
+["Bad Moon Rising", "Creedence Clearwater Revival", 1969, "70,top"],
+["Alone", "Heart", 1987, "80,top"],
+["Here You Come Again", "Dolly Parton", 1977, "70,top"],
+["Take It Easy", "Eagles", 1972, "70,top"],
+["Alles Geprobeerd", "Het Goede Doel", 1986, "80,top"],
+["Vivo Per Lei", "Andrea Bocelli & Giorgia", 1995, "90,top"],
+["Wake Me Up", "Avicii & Aloe Blacc", 2013, "10,top"],
+["Bad Guy", "Billie Eilish", 2019, "10,top"],
+["Rhiannon", "Fleetwood Mac", 1975, "70,top"],
+["Just A Little Bit Of Peace In My Heart", "Golden Earring", 1968, "70,top"],
+["Faith", "George Michael", 1987, "80,top"],
+["I Am... I Said", "Neil Diamond", 1971, "70,top"],
+["Rocket Man", "Elton John", 1972, "70,top"],
+["Redemption Song", "Bob Marley & The Wailers", 1980, "80,top"],
+["Happy New Year", "ABBA", 1980, "80,top"],
+["Take Me Out", "Franz Ferdinand", 2003, "00,top"],
+["Hello", "Adele", 2015, "10,top"],
+["Chan Chan", "Buena Vista Social Club", 1997, "90,top"],
+["Waterdicht", "Hannah Mae", 2023, "10,top"],
+["Born In The USA", "Bruce Springsteen", 1984, "80,top"],
+["Geef Mij Je Angst", "Guus Meeuwis", 2004, "00,top"],
+["A Kind Of Magic", "Queen", 1986, "80,top"],
+["Crazy Train", "Ozzy Osbourne", 1980, "80,top"],
+["Albatross", "Fleetwood Mac", 1969, "70,top"],
+["Slapeloze Nachten", "The Opposites", 2012, "10,top"],
+["Unwritten", "Natasha Bedingfield", 2004, "00,top"],
+["Die On This Hill", "Sienna Spiro", 2025, "10,top"],
+["Smooth Operator", "Sade", 1984, "80,top"],
+["Halo Of Flies", "Alice Cooper", 1971, "70,top"],
+["Zij Maakt Het Verschil", "De Poema's", 2001, "00,top"],
+["Iron Man", "Black Sabbath", 1970, "70,top"],
+["Sometimes It Snows In April", "Prince", 1986, "80,top"],
+["Going To A Town", "Rufus Wainwright", 2007, "00,top"],
+["Happier Than Ever", "Billie Eilish", 2021, "10,top"],
+["Leave The Door Open", "Silk Sonic", 2021, "10,top"],
+["Civil War", "Guns N' Roses", 1990, "90,top"],
+["Waiting On A Friend", "The Rolling Stones", 1981, "80,top"],
+["Tinseltown In The Rain", "The Blue Nile", 1984, "80,top"],
+["Go With The Flow", "Queens Of The Stone Age", 2002, "00,top"],
+["Personal Jesus", "Depeche Mode", 1990, "90,top"],
+["The Unforgiven II", "Metallica", 1997, "90,top"],
+["The Eve Of The War", "Jeff Wayne & Justin Hayward", 1978, "70,top"],
+["Lemon Tree", "Fools Garden", 1995, "90,top"],
+["Girl", "Anouk", 2004, "00,top"],
+["Voulez-Vous", "ABBA", 1979, "70,top"],
+["Crime Of The Century", "Supertramp", 1974, "70,top"],
+["Daar Gaat Ze", "Clouseau", 1989, "80,top"],
+["Streets", "Kensington", 2014, "10,top"],
+["Send Me An Angel", "Scorpions", 1990, "90,top"],
+["Vrijheid, Gelijkheid, Zusterschap", "Sophie Straat", 2022, "10,top"],
+["Big In Japan", "Alphaville", 1984, "80,top"],
+["Life's What You Make It", "Talk Talk", 1985, "80,top"],
+["How To Save A Life", "The Fray", 2005, "00,top"],
+["Hunger Strike", "Temple Of The Dog", 1991, "90,top"],
+["In-A-Gadda-Da-Vida", "Iron Butterfly", 1968, "70,top"],
+["Here Without You", "3 Doors Down", 2002, "00,top"],
+["Live To Tell", "Madonna", 1986, "80,top"],
+["When The Sun Goes Down", "Arctic Monkeys", 2006, "00,top"],
+["Brown Sugar", "The Rolling Stones", 1971, "70,top"],
+["Sir Duke", "Stevie Wonder", 1976, "70,top"],
+["Band On The Run", "Paul McCartney & Wings", 1973, "70,top"],
+["Mooi Liedje", "Acda en De Munnik", 1997, "90,top"],
+["Dromen In Kleur", "Suzan & Freek", 2021, "10,top"],
+["Listen To Your Heart", "Roxette", 1988, "80,top"],
+["Blaosmuziek", "Gé Reinders", 1999, "90,top"],
+["Your Love", "The Outfield", 1985, "80,top"],
+["All The Small Things", "blink-182", 1999, "90,top"],
+["Is Dit Alles", "Doe Maar", 1982, "80,top"],
+["West End Girls", "Pet Shop Boys", 1986, "80,top"],
+["Mia", "Gorki", 1992, "90,top"],
+["Somebody Told Me", "The Killers", 2004, "00,top"],
+["Praying For Time", "George Michael", 1990, "90,top"],
+["Down Down", "Status Quo", 1975, "70,top"],
+["Amerika", "Rammstein", 2004, "00,top"],
+["Holiday", "Green Day", 2004, "00,top"],
+["Oscar Winning Tears", "RAYE", 2023, "10,top"],
+["Just The Way You Are", "Bruno Mars", 2010, "10,top"],
+["Lippy Kids", "Elbow", 2011, "10,top"],
+["Just Can't Get Enough", "Depeche Mode", 1981, "80,top"],
+["We Are The People", "Empire Of The Sun", 2008, "00,top"],
+["Guilty", "Barbra Streisand & Barry Gibb", 1980, "80,top"],
+["London Calling", "The Clash", 1979, "70,top"],
+["White Flag", "Dido", 2003, "00,top"],
+["Because The Night", "Patti Smith", 1978, "70,top"],
+["Voor Ik Vergeet", "Spinvis", 2002, "00,top"],
+["No Good (Start The Dance)", "The Prodigy", 1994, "90,top"],
+["Cambodia", "Kim Wilde", 1981, "80,top"],
+["A Change Is Gonna Come", "Sam Cooke", 1964, "70,top"],
+["'n Vriend", "André Hazes", 1980, "80,top"],
+["Zaterdag", "Bløf", 1999, "90,top"],
+["Daughter", "Pearl Jam", 1993, "90,top"],
+["Heading Up High", "Armin van Buuren & Kensington", 2015, "10,top"],
+["Killing Me Softly", "Fugees", 1996, "90,top"],
+["So Lonely", "The Police", 1978, "70,top"],
+["Grace", "Jeff Buckley", 1994, "90,top"],
+["Ride", "Twenty One Pilots", 2015, "10,top"],
+["Liberian Girl", "Michael Jackson", 1987, "80,top"],
+["Cose Della Vita", "Eros Ramazzotti & Tina Turner", 1997, "90,top"],
+["Make It Wit Chu", "Queens Of The Stone Age", 2007, "00,top"],
+["The A Team", "Ed Sheeran", 2011, "10,top"],
+["Me Gustas Tu", "Manu Chao", 2000, "00,top"],
+["Don't Leave Me This Way", "The Communards & Sarah Jane Morris", 1986, "80,top"],
+["Pour Que Tu M'aimes Encore", "Céline Dion", 1995, "90,top"],
+["Heathens", "Twenty One Pilots", 2016, "10,top"],
+["Magic", "Coldplay", 2014, "10,top"],
+["Sailing", "Christopher Cross", 1979, "70,top"],
+["Wonderful Life", "Black", 1987, "80,top"],
+["In Your Eyes", "Peter Gabriel", 1986, "80,top"],
+["Don't You Want Me", "The Human League", 1981, "80,top"],
+["Calling Elvis", "Dire Straits", 1991, "90,top"],
+["Pressure Makes Diamonds", "Danny Vera", 2020, "10,top"],
+["Weather With You", "Crowded House", 1991, "90,top"],
+["De Weg", "Guus Meeuwis", 2005, "00,top"],
+["You're Still The One", "Shania Twain", 1997, "90,top"],
+["Seven Wonders", "Fleetwood Mac", 1987, "80,top"],
+["Think", "Aretha Franklin", 1968, "70,top"],
+["Max", "Paolo Conte", 1987, "80,top"],
+["Waiting On A Sunny Day", "Bruce Springsteen", 2002, "00,top"],
+["Mercedes Benz", "Janis Joplin", 1970, "70,top"],
+["Circles", "Post Malone", 2019, "10,top"],
+["Coming Up Roses", "Harry Styles", 2026, "10,top"],
+["Something Just Like This", "Coldplay & The Chainsmokers", 2017, "10,top"],
+["Het Is Koud Zonder Jou", "André Hazes", 1980, "80,top"],
+["Radio", "Lana Del Rey", 2011, "10,top"],
+["High And Dry", "Radiohead", 1995, "90,top"],
+["One Vision", "Queen", 1985, "80,top"],
+["Nightporter", "Japan", 1980, "80,top"],
+["Mr. Bojangles", "Robbie Williams", 2001, "00,top"],
+["Dancing On My Own", "Robyn", 2010, "10,top"],
+["7 Years", "Lukas Graham", 2015, "10,top"],
+["Start Me Up", "The Rolling Stones", 1981, "80,top"],
+["I Don't Live Here Anymore", "The War On Drugs & Lucius", 2021, "10,top"],
+["Reünie", "Snelle", 2019, "10,top"],
+["Stuck In The Middle With You", "Stealers Wheel", 1972, "70,top"],
+["Luka", "Suzanne Vega", 1987, "80,top"],
+["Just Say Yes", "Snow Patrol", 2009, "00,top"],
+["Fast Car", "Luke Combs", 2023, "10,top"],
+["Dreamer", "Ozzy Osbourne", 2001, "00,top"],
+["25 Or 6 To 4", "Chicago", 1970, "70,top"],
+["Take Me Home", "Phil Collins", 1985, "80,top"],
+["Rubber Band Man", "Mumford & Sons & Hozier", 2025, "10,top"],
+["Nen Amerikaan", "Boh Foi Toch", 1992, "90,top"],
+["(I've Had) The Time Of My Life", "Bill Medley & Jennifer Warnes", 1987, "80,top"],
+["P.Y.T. (Pretty Young Thing)", "Michael Jackson", 1982, "80,top"],
+["Bloodbuzz Ohio", "The National", 2010, "10,top"],
+["If You Don't Know Me By Now", "Simply Red", 1989, "80,top"],
+["Hart Van Mijn Gevoel", "De Kast", 1999, "90,top"],
+["Cowboy Like Me", "Taylor Swift", 2020, "10,top"],
+["Can't Stand Losing You", "The Police", 1978, "70,top"],
+["Be The One", "Dua Lipa", 2015, "10,top"],
+["All My Life", "Foo Fighters", 2002, "00,top"],
+["Kwijt", "Suzan & Freek", 2022, "10,top"],
+["Starboy", "The Weeknd & Daft Punk", 2016, "10,top"],
+["Is It A Crime", "Sade", 1985, "80,top"],
+["Prikkebeen", "Boudewijn de Groot & Elly Nieman", 1968, "70,top"],
+["Training Season", "Dua Lipa", 2024, "10,top"],
+["DARE", "Gorillaz", 2005, "00,top"],
+["Telephone", "Lady Gaga & Beyoncé", 2009, "00,top"],
+["La Vie Est Belle", "Diggy Dex & Vali", 2018, "10,top"],
+["Right Next Door", "The Robert Cray Band", 1986, "80,top"],
+["Brilliant Disguise", "Bruce Springsteen", 1987, "80,top"],
+["Tijd Genoeg", "Doe Maar", 1981, "80,top"],
+["Faded", "Alan Walker", 2015, "10,top"],
+["Out In The Fields", "Gary Moore & Philip Lynott", 1985, "80,top"],
+["You've Got A Friend", "James Taylor", 1971, "70,top"],
+["Zombie", "Yungblud", 2025, "10,top"],
+["True", "Spandau Ballet", 1983, "80,top"],
+["Goud", "Suzan & Freek", 2021, "10,nl"],
+["Het Regent Zonnestralen", "Acda en De Munnik", 1998, "90,nl"],
+["Door De Wind", "Miss Montreal", 2020, "10,nl"],
+["Papa", "Stef Bos", 1990, "90,nl"],
+["Roller Coaster", "Danny Vera", 2019, "10,nl"],
+["Iedereen Is Van De Wereld", "The Scene", 1990, "90,nl"],
+["Engelbewaarder", "Marco Schuitmaker", 2022, "10,nl"],
+["Mag Ik Dan Bij Jou", "Claudia de Breij", 2010, "10,nl"],
+["Radar Love", "Golden Earring", 1973, "70,nl"],
+["De Waarheid", "Marco Borsato", 1996, "90,nl"],
+["Vluchtstrook", "Kris Kross Amsterdam, Antoon & Sigourney K", 2021, "10,nl"],
+["Oceaan", "Racoon", 2012, "10,nl"],
+["Stiekem", "Maan & Goldband", 2022, "10,nl"],
+["Leef", "André Hazes Jr.", 2015, "10,nl"],
+["Brabant", "Guus Meeuwis", 2002, "00,nl"],
+["100%", "Flemming & Mart Hoogkamer", 2025, "10,nl"],
+["I Would Stay", "Krezip", 2000, "00,nl"],
+["Dromen Zijn Bedrog", "Marco Borsato", 1994, "90,nl"],
+["Ik Zing", "Zoë Livay & Snelle", 2025, "10,nl"],
+["Over De Muur", "Klein Orkest", 1983, "80,nl"],
+["Soldier On", "DI-RECT", 2020, "10,nl"],
+["Lichtje Branden", "Suzan & Freek", 2021, "10,nl"],
+["Hoe Het Danst", "Marco Borsato, Armin van Buuren & Davina Michelle", 2019, "10,nl"],
+["Hou Me Vast", "Volumia!", 1998, "90,nl"],
+["Year Of Summer", "Wildstylez & Niels Geusebroek", 2012, "10,nl"],
+["In De Schuur", "Snelle & Ronnie Flex", 2020, "10,nl"],
+["Kleine Jongen", "André Hazes", 1990, "90,nl"],
+["Weg Van Jou", "Suzan & Freek", 2020, "10,nl"],
+["Que Si, Que No", "Jody Bernal", 2000, "00,nl"],
+["Kronenburg Park", "Frank Boeijen Groep", 1985, "80,nl"],
+["Niet Of Nooit Geweest", "Acda en De Munnik", 1998, "90,nl"],
+["Noodgeval", "Goldband", 2021, "10,nl"],
+["Zij Gelooft In Mij", "André Hazes", 2000, "00,nl"],
+["Multicolor", "Son Mieux", 2022, "10,nl"],
+["Mannenharten", "Bløf & Nielson", 2013, "10,nl"],
+["Het Is Een Nacht... (Levensecht)", "Guus Meeuwis & Vagant", 1995, "90,nl"],
+["Nu Wij Niet Meer Praten", "Jaap Reesema & Pommelien Thijs", 2020, "10,nl"],
+["Never Alone", "2 Brothers On The 4th Floor", 1993, "90,nl"],
+["Baila De Gasolina", "Effe Serieus", 2025, "10,nl"],
+["When The Lady Smiles", "Golden Earring", 1984, "80,nl"],
+["Vlieg Met Me Mee", "Paul de Leeuw", 1992, "90,nl"],
+["Jij Bent Zo", "Jeroen van der Boom", 2007, "00,nl"],
+["Blikkendag", "Sven Versteeg & Likke Pêhp", 2024, "10,nl"],
+["Sinds 1 Dag Of 2 (32 Jaar)", "Doe Maar", 1981, "80,nl"],
+["Ladada (Mon Dernier Mot)", "Claude", 2022, "10,nl"],
+["Summer Jam 2003", "Underdog Project & Sunclub", 2003, "00,nl"],
+["In M'n Bloed", "Snelle", 2021, "10,nl"],
+["Uitslover", "Samuel Welten & Bankzitters", 2026, "10,nl"],
+["Sexy Als Ik Dans", "Nielson", 2014, "10,nl"],
+["Loser", "Roxy Dekker", 2025, "10,nl"],
+["Little Green Bag", "George Baker Selection", 1969, "70,nl"],
+["Ik Leef M'n Eigen Leven", "André Hazes", 1994, "90,nl"],
+["Wat Wil Je Van Mij", "Metejoor & Hannah Mae", 2022, "10,nl"],
+["Nobody's Wife", "Anouk", 1997, "90,nl"],
+["Automatisch", "Flemming", 2022, "10,nl"],
+["Zo Stil", "Bløf", 2012, "10,nl"],
+["I Will Survive (La La La)", "Hermes House Band", 1994, "90,nl"],
+["Rosanne", "Nick & Simon", 2007, "00,nl"],
+["Alles Wordt Beter", "Emma Heesters", 2025, "10,nl"],
+["Laat Me", "Ramses Shaffy", 1978, "70,nl"],
+["Blijven Slapen", "Snelle & Maan", 2021, "10,nl"],
+["Aan De Kust", "Bløf", 1998, "90,nl"],
+["Twilight Zone", "Golden Earring", 1982, "80,nl"],
+["Paracetamollen", "Flemming", 2022, "10,nl"],
+["Dat Heb Jij Gedaan", "Meau", 2021, "10,nl"],
+["De Kapitein Deel II", "Acda en De Munnik", 2000, "00,nl"],
+["Hard To Say Goodbye", "Rondé", 2021, "10,nl"],
+["Heaven", "Do", 2002, "00,nl"],
+["Alleen Met Jou", "Yves Berendse & Emma Heesters", 2024, "10,nl"],
+["Zoet, Zout, Zuur", "Robert van Hemert", 2023, "10,nl"],
+["Love You More", "Racoon", 2005, "00,nl"],
+["Liefde In De Lucht", "Kraantje Pappie & Joshua Nolet", 2018, "10,nl"],
+["Kijk Omhoog", "Nick & Simon", 2007, "00,nl"],
+["Ik Wil Dat Je Liegt", "Hannah Mae & Maksim", 2024, "10,nl"],
+["Waves", "Mr. Probz", 2013, "10,nl"],
+["De Bom", "Doe Maar", 1982, "80,nl"],
+["Ik Wou Dat Ik Jou Was", "Veldhuis & Kemper", 2003, "00,nl"],
+["Kan Je Me Zien", "Bente", 2025, "10,nl"],
+["Zij Weet Het", "Tino Martin", 2018, "10,nl"],
+["Ze Huilt Maar Ze Lacht", "Maan", 2019, "10,nl"],
+["This Is What It Feels Like", "Armin van Buuren & Trevor Guthrie", 2013, "10,nl"],
+["Voorbestemd", "Luna & Russo", 2025, "10,nl"],
+["Vriendschap", "Het Goede Doel", 1982, "80,nl"],
+["Sweet Goodbyes", "Krezip", 2008, "00,nl"],
+["'k Heb Je Lief", "Paul de Leeuw", 1997, "90,nl"],
+["Venus", "Shocking Blue", 1969, "70,nl"],
+["Loop Niet Weg", "Kris Kross Amsterdam, Tino Martin & Emma Heesters", 2020, "10,nl"],
+["Belle Hélène", "Doe Maar", 1982, "80,nl"],
+["Slaap Lekker (Fantastig Toch)", "Diggy Dex & Eva De Roovere", 2009, "00,nl"],
+["In Nije Dei", "De Kast", 1997, "90,nl"],
+["Weekend", "Earth & Fire", 1979, "70,nl"],
+["Mijn Houten Hart", "De Poema's", 1999, "90,nl"],
+["Pa Olvidarte", "Emma Heesters & Rolf Sanchez", 2019, "10,nl"],
+["Passie", "Clouseau", 1995, "90,nl"],
+["IJskoud", "Nielson", 2018, "10,nl"],
+["De Soldaat", "Nick & Simon", 2006, "00,nl"],
+["I'm Not So Tough", "Ilse DeLange", 1998, "90,nl"],
+["Blauw", "The Scene", 1990, "90,nl"],
+["Ik Kan Het Niet Alleen", "De Dijk", 1989, "80,nl"],
+["Calm After The Storm", "The Common Linnets", 2014, "10,nl"],
+["15 Miljoen Mensen", "Fluitsma & Van Tijn", 1995, "90,nl"],
+["Hilversum III", "Herman van Veen", 1984, "80,nl"],
+["In Your Arms", "Chef'Special", 2014, "10,nl"],
+["Ik Wil Met Je Lachen", "Guus Meeuwis & Vagant", 1998, "90,nl"],
+["Alles Kan Een Mens Gelukkig Maken", "René Froger & Het Goede Doel", 1989, "80,nl"],
+["Done With It", "Kensington", 2015, "10,nl"],
+["Zin In Jou", "Yves Berendse", 2016, "10,nl"],
+["Arcade", "Duncan Laurence", 2019, "10,nl"],
+["Liefdesliedjes", "Jazzpolitie", 1993, "90,nl"],
+["No Sleep", "Martin Garrix & Bonn", 2019, "10,nl"],
+["Jimmy", "Boudewijn de Groot", 1973, "70,nl"],
+["Betekenis", "Jeroen van der Boom", 2008, "00,nl"],
+["Holiday In Spain", "Counting Crows & Bløf", 2004, "00,nl"],
+["Ice Queen", "Within Temptation", 2000, "00,nl"],
+["Mississippi", "Pussycat", 1975, "70,nl"],
+["Hoe", "Nielson & Miss Montreal", 2013, "10,nl"],
+["Vrede", "Ruth Jacott", 1993, "90,nl"],
+["Ik Wil Niet Dat Je Liegt", "Paul de Leeuw", 1993, "90,nl"],
+["Mag Het Licht Uit", "De Dijk", 1987, "80,nl"],
+["Avond", "Boudewijn de Groot", 1996, "90,nl"],
+["The Great Escape", "Ilse DeLange", 2006, "00,nl"],
+["Afscheid", "Volumia!", 1998, "90,nl"],
+["Love Me Just A Little Bit More (Totally Hooked On You)", "Dolly Dots", 1983, "80,nl"],
+["Ruthless Queen", "Kayak", 1978, "70,nl"],
+["Zeg Me Dat Het Niet Zo Is", "Frank Boeijen Groep", 1989, "80,nl"],
+["Ik Voel Me Zo Verdomd Alleen", "Danny de Munk", 1984, "80,nl"],
+["Treur Niet (Ode Aan Het Leven)", "Diggy Dex & JW Roy", 2015, "10,nl"],
+["Wonderfull Days", "Charly Lownoise & Mental Theo", 1994, "90,nl"],
+["Nobody Else", "René Froger", 1991, "90,nl"],
+["Anne", "Clouseau", 1989, "80,nl"],
+["Nooduitgang", "Het Goede Doel", 1987, "80,nl"],
+["Nergens Goed Voor", "De Dijk", 1989, "80,nl"],
+["Net Als In De Film", "Toontje Lager", 1982, "80,nl"],
+["Lost", "Anouk", 2005, "00,nl"],
+["Mag Ik Naar Je Kijken", "Marcel de Groot", 1995, "90,nl"],
+["Zonder Jou", "Erik Mesie", 1986, "80,nl"],
+["Nothing Really Matters", "Mr. Probz", 2014, "10,nl"],
+["Linda", "Frank Boeijen Groep", 1983, "80,nl"],
+["Hemel & Aarde", "Edsilia Rombley", 1998, "90,nl"],
+["In And Out Of Love", "Armin van Buuren & Sharon den Adel", 2008, "00,nl"],
+["Stiekem Gedanst", "Toontje Lager", 1983, "80,nl"],
+["Take Your Time Girl", "Niels Geusebroek", 2013, "10,nl"],
+["Een Stap Terug", "Miss Montreal", 2019, "10,nl"],
+["So Incredible", "Ilse DeLange", 2008, "00,nl"],
+["Why Tell Me, Why", "Anita Meyer", 1981, "80,nl"],
+["A Night Like This", "Caro Emerald", 2009, "00,nl"],
+["Rain Down On Me", "Kane", 2001, "00,nl"],
+["Back In My Life", "Alice Deejay", 1999, "90,nl"],
+["Dit Is Mijn Stad", "Bastiaan Ragas", 2007, "00,nl"],
+["Ik Neem Je Mee", "Gers Pardoel", 2011, "10,nl"],
+["Dreams (Will Come Alive)", "2 Brothers On The 4th Floor", 1994, "90,nl"],
+["Wêr Bisto", "Twarres", 2000, "00,nl"],
+["Laat De Zon In Je Hart", "René Schuurmans", 2007, "00,nl"],
+["Zo Kan Het Dus Ook", "Maan", 2019, "10,nl"],
+["Get Ready For This", "2 Unlimited", 1991, "90,nl"],
+["Suzanne", "V.O.F. De Kunst", 1983, "80,nl"],
+["Laat Me Nu Toch Niet Alleen", "Clouseau", 1995, "90,nl"],
+["In Het Donker", "Kadanz", 1983, "80,nl"],
+["Somebody Else's Lover", "Total Touch", 1996, "90,nl"],
+["Uit De Schaduw", "I.O.S.", 2006, "00,nl"],
+["Zing Voor Me", "Lange Frans & Thé Lau", 2010, "10,nl"],
+["Baby Get Higher", "VanVelzen", 2006, "00,nl"],
+["Zwijgen", "Het Goede Doel", 1986, "80,nl"],
+["Sex On The Beach", "T-Spoon", 1997, "90,nl"],
+["Stilte In De Storm", "Jan Smit", 2008, "00,nl"],
+["Get Spanish", "De Jeugd van Tegenwoordig", 2010, "10,nl"],
+["Je Vecht Nooit Alleen", "3JS", 2011, "10,nl"],
+["Ademnood", "Linda, Roos & Jessica", 1995, "90,nl"],
+["Vrijgezel", "Benny Neyman", 1981, "80,nl"],
+["De Eerste Keer", "Maxine & Franklin Brown", 1996, "90,nl"],
+["Even Aan Mijn Moeder Vragen", "Bloem", 1980, "80,nl"],
+["Hallelujah", "Lisa Lois", 2009, "00,nl"],
+["Zondag", "Rob de Nijs", 1980, "80,nl"],
+["Eén Kopje Koffie", "V.O.F. De Kunst", 1987, "80,nl"],
+["You'll Never Walk Alone", "Lee Towers", 1976, "70,nl"],
+["Als Je Wint", "Herman Brood & Henny Vrienten", 1984, "80,nl"],
+["Het Werd Zomer", "Rob de Nijs", 1977, "70,nl"],
+["Je Loog Tegen Mij", "Drukwerk", 1981, "80,nl"],
+["Als De Zon Schijnt", "André van Duin", 1982, "80,nl"],
+["Kom Van Dat Dak Af", "Peter Koelewijn & Zijn Rockets", 1959, "70,nl"],
+["Paloma Blanca", "George Baker Selection", 1975, "70,nl"],
+["You're The Greatest Lover", "Luv'", 1978, "70,nl"],
+["Radio", "Dolly Dots", 1979, "70,nl"],
+["Welterusten, Mijnheer De President", "Boudewijn de Groot", 1966, "70,nl"],
+["Zing, Vecht, Huil, Bid, Lach, Werk En Bewonder", "Ramses Shaffy", 1971, "70,nl"],
+["Late At Night", "Maywood", 1980, "80,nl"],
+["You And Me", "Spargo", 1980, "80,nl"],
+["Better Off Alone", "DJ Jurgen", 1999, "90,nl"],
+["Oya Lélé", "K3", 2003, "00,nl"],
+["You", "Ten Sharp", 1991, "90,nl"],
+["It's The First Time", "Loïs Lane", 1989, "80,nl"],
+["Gaia", "Valensia", 1993, "90,nl"],
+["Dansplaat", "Brainpower", 2002, "00,nl"],
+["Schudden", "Def Rhymz", 2001, "00,nl"],
+["Bagagedrager", "Gers Pardoel & Sef", 2011, "10,nl"],
+["Op Fietse", "Skik", 1997, "90,nl"],
+["Kon Ik Maar Even Bij Je Zijn", "Gordon", 1991, "90,nl"],
+["Ik Heb De Hele Nacht Liggen Dromen", "Wolter Kroes", 2000, "00,nl"],
+["Het Is Altijd Lente In De Ogen Van De Tandarts-Assistente", "Peter de Koning", 1995, "90,nl"],
+["Energie", "Ronnie Flex & Frenna", 2017, "10,nl"],
+["Atemlos Durch Die Nacht", "Helene Fischer", 2013, "10,fout"],
+["Moët Dat Nou", "Robert van Hemert & Donnie", 2026, "10,fout"],
+["Schultenbräu", "Donnie & Chantal Janzen", 2023, "10,fout"],
+["Paradise By The Dashboard Light", "Meat Loaf", 1977, "70,fout"],
+["Schaduw", "K3 & Donnie", 2026, "10,fout"],
+["Atje Voor De Sfeer", "René Karst", 2019, "10,fout"],
+["1001 Arabian Nights", "Ch!pz", 2004, "00,fout"],
+["The Grease Megamix", "John Travolta & Olivia Newton-John", 1991, "90,fout"],
+["'t Dondert En 't Bliksemt", "Guus Meeuwis & Vagant", 1998, "90,fout"],
+["Barbie Girl", "Aqua", 1997, "90,fout"],
+["Ik Ga Zwemmen", "Mart Hoogkamer", 2021, "10,fout"],
+["Tarzan & Jane", "Toy-Box", 1999, "90,fout"],
+["Children Of The Night", "Nakatomi", 1996, "90,fout"],
+["De 3 Biggetjes", "K3", 2003, "00,fout"],
+["Everybody (Backstreet's Back)", "Backstreet Boys", 1997, "90,fout"],
+["Hardcore Feelings", "Charly Lownoise & Mental Theo", 1996, "90,fout"],
+["Hier Mag Alles", "Donnie & Marco Schuitmaker", 2023, "10,fout"],
+["Oops!... I Did It Again", "Britney Spears", 2000, "00,fout"],
+["Boom, Boom, Boom, Boom!!", "Vengaboys", 1998, "90,fout"],
+["Thunderstruck", "AC/DC", 1990, "90,fout"],
+["Maak Me Gek", "Gerard Joling", 2007, "00,fout"],
+["Africa", "Toto", 1982, "80,fout"],
+["99 Luftballons", "Nena", 1983, "80,fout"],
+["Everytime We Touch", "Cascada", 2005, "00,fout"],
+["Don't Stop Me Now", "Queen", 1978, "70,fout"],
+["Macarena", "Los Del Rio", 1995, "90,fout"],
+["Vrouwkes", "Snollebollekes", 2013, "10,fout"],
+["Aquarius", "Party Animals", 1996, "90,fout"],
+["Cowboy", "Ch!pz", 2003, "00,fout"],
+["Bon Gepakt", "Donnie & René Froger", 2021, "10,fout"],
+["Jolene", "Dolly Parton", 1973, "70,fout"],
+["Weekend!", "Scooter", 2003, "00,fout"],
+["Kabouterdans", "Kabouter Plop", 2000, "00,fout"],
+["Dragostea Din Teï", "O-Zone", 2004, "00,fout"],
+["Bewegen Is Gezond", "Kinderen voor Kinderen", 2013, "10,fout"],
+["Never Gonna Give You Up", "Rick Astley", 1987, "80,fout"],
+["Heb Je Even Voor Mij", "Frans Bauer", 1993, "90,fout"],
+["Blue (Da Ba Dee)", "Eiffel 65", 1999, "90,fout"],
+["The Promised Land", "DJ Paul Elstak", 1996, "90,fout"],
+["Viva Hollandia", "Wolter Kroes", 2008, "00,fout"],
+["I Want To Break Free", "Queen", 1984, "80,fout"],
+["Heyah Mama", "K3", 1999, "90,fout"],
+["Stop", "Spice Girls", 1997, "90,fout"],
+["Feesttent", "Kraantje Pappie & MC Jiggy Djé", 2014, "10,fout"],
+["Livin' On A Prayer", "Bon Jovi", 1986, "80,fout"],
+["Come Take My Hand", "2 Brothers On The 4th Floor", 1995, "90,fout"],
+["Ik Leef Niet Meer Voor Jou", "Marco Borsato", 1996, "90,fout"],
+["Sterrenstof", "De Jeugd van Tegenwoordig", 2010, "10,fout"],
+["Rio", "Maywood", 1981, "80,fout"],
+["Shirt Uit & Zwaaien", "Het Feestteam & DJ Maurice", 2016, "10,fout"],
+["My Heart Will Go On", "Céline Dion", 1998, "90,fout"],
+["Stars", "Charly Lownoise & Mental Theo", 1995, "90,fout"],
+["Take On Me", "a-ha", 1985, "80,fout"],
+["Liever Te Dik In De Kist", "Stef Ekkel & René Karst", 2016, "10,fout"],
+["Hardcore Vibes", "Dune", 1995, "90,fout"],
+["Gasolina", "Daddy Yankee", 2005, "00,fout"],
+["Nog 3... 2... 1...", "Carlo & Irene", 1995, "90,fout"],
+["Boten Anna", "Basshunter", 2006, "00,fout"],
+["Per Spoor (Kedeng Kedeng)", "Guus Meeuwis & Vagant", 1996, "90,fout"],
+["Baby", "Justin Bieber & Ludacris", 2010, "10,fout"],
+["Cotton Eye Joe", "Rednex", 1994, "90,fout"],
+["Als De Nacht Verdwijnt", "Jan Smit", 2004, "00,fout"],
+["Best Friend", "Toy-Box", 1998, "90,fout"],
+["Gotta Catch 'Em All (Pokémon Theme)", "Jason Paige", 1998, "90,fout"],
+["Ik Heb 'n Toeter Op M'n Waterscooter", "Gebroeders Ko", 2002, "00,fout"],
+["Sweet Caroline", "Neil Diamond", 1969, "70,fout"],
+["Viben", "K-Liber", 2004, "00,fout"],
+["Waka Waka (This Time For Africa)", "Shakira & Freshlyground", 2010, "10,fout"],
+["Friends", "Scooter", 1995, "90,fout"],
+["Angels", "Robbie Williams", 1997, "90,fout"],
+["Sex Met Die Kale", "Lawineboys & DJ Jerome", 2010, "10,fout"],
+["The Real Slim Shady", "Eminem", 2000, "00,fout"],
+["As Long As You Love Me", "Backstreet Boys", 1997, "90,fout"],
+["In De Blote Kont", "Mooi Wark", 2007, "00,fout"],
+["De Vlieger", "André Hazes", 1977, "70,fout"],
+["Liberté", "Parla & Pardoux", 2000, "00,fout"],
+["Amalia", "Wesly Bronkhorst", 2022, "10,fout"],
+["Highway To Hell", "AC/DC", 1979, "70,fout"],
+["Simarik", "Tarkan", 1997, "90,fout"],
+["Gabbertje", "Hakkûhbar", 1996, "90,fout"],
+["De Overkant", "Suzan & Freek & Snelle", 2020, "10,fout"],
+["We Will Rock You", "Queen", 1977, "70,fout"],
+["Dromendans", "Vinzzent", 2010, "10,fout"],
+["Bye Bye Bye", "'NSYNC", 2000, "00,fout"],
+["Turbo", "New Kids & DJ Paul Elstak", 2010, "10,fout"],
+["The Ketchup Song (Aserejé)", "Las Ketchup", 2002, "00,fout"],
+["Potentie", "Stefan, Sean & Bram Krikke", 2019, "10,fout"],
+["All By Myself", "Céline Dion", 1996, "90,fout"],
+["Vanavond (Uit M'n Bol)", "Kris Kross Amsterdam, Donnie & Tino Martin", 2022, "10,fout"],
+["Blijf Je Vanavond", "Monique Smit", 2008, "00,fout"],
+["Best Song Ever", "One Direction", 2013, "10,fout"],
+["Anton Aus Tirol", "Anton aus Tirol & DJ Ötzi", 2000, "00,fout"],
+["It Wasn't Me", "Shaggy & RikRok", 2000, "00,fout"],
+["Ik Ben Kachel", "OBZ", 2020, "10,fout"],
+["Blah Blah Blah", "Armin van Buuren", 2018, "10,fout"],
+["Whenever, Wherever", "Shakira", 2001, "00,fout"],
+["Het Tietenlied", "Kinderen voor Kinderen", 1996, "90,fout"],
+["Anyplace, Anywhere, Anytime", "Nena & Kim Wilde", 2002, "00,fout"],
+["Boom Boom Bailando", "Jan Smit", 2005, "00,fout"],
+["My Name Is", "Eminem", 1999, "90,fout"],
+["Witch Doctor", "Cartoons", 1998, "90,fout"],
+["Helemaal Naar De Klote", "Partysquad, Jayh, Sjaak & Reverse", 2013, "10,fout"],
+["Alice, Who The X Is Alice", "Gompie", 1995, "90,fout"],
+["Ai Se Eu Te Pego!", "Michel Teló", 2011, "10,fout"],
+["Your Smile", "Charly Lownoise & Mental Theo", 1996, "90,fout"],
+["Ons Moeder Zeej Nog", "Jan Biggel", 2020, "10,fout"],
+["Fell In Love With An Alien", "The Kelly Family", 1996, "90,fout"],
+["The Riddle", "Gigi D'Agostino", 1999, "90,fout"],
+["Verdammt, Ich Lieb' Dich", "Matthias Reim", 1990, "90,fout"],
+["Jump For Joy", "2 Unlimited", 1995, "90,fout"],
+["Doctor Jones", "Aqua", 1997, "90,fout"],
+["Bestel Mar", "Rowwen Hèze", 1991, "90,fout"],
+["Mambo No. 5 (A Little Bit Of...)", "Lou Bega", 1999, "90,fout"],
+["Ik Moet Zuipen!", "PartyFrieX & Schorre Chef", 2017, "10,fout"],
+["It's My Life", "Bon Jovi", 2000, "00,fout"],
+["Spice Up Your Life", "Spice Girls", 1997, "90,fout"],
+["Cowboys & Indianen", "Dikdakkers", 2009, "00,fout"],
+["Country Roads", "HHB International", 2001, "00,fout"],
+["Fairytales", "2 Brothers On The 4th Floor", 1996, "90,fout"],
+["Ich Bin Wie Du", "Marianne Rosenberg", 1975, "70,fout"],
+["Does Your Mother Know", "ABBA", 1979, "70,fout"],
+["Toppertje!", "Guillermo & Tropical Danny", 2006, "00,fout"],
+["Sweet Child O' Mine", "Guns N' Roses", 1987, "80,fout"],
+["Zing Met Me Mee", "Gerard Joling", 1995, "90,fout"],
+["Haus Am See", "Peter Fox", 2009, "00,fout"],
+["Hava Naquila", "Party Animals", 1996, "90,fout"],
+["Traag", "Bizzey, Jozo & Kraantje Pappie", 2017, "10,fout"],
+["I Will Always Love You", "Whitney Houston", 1992, "90,fout"],
+["Springen", "Zanger Kafke", 2018, "10,fout"],
+["Parada De Tettas", "Vengaboys", 1997, "90,fout"],
+["Annabel", "Hans de Booy", 1983, "80,fout"],
+["Bailamos", "Enrique Iglesias", 1999, "90,fout"],
+["Come With Me", "Special D.", 2003, "00,fout"],
+["I Was Made For Lovin' You", "Kiss", 1979, "70,fout"],
+["A Thousand Miles", "Vanessa Carlton", 2002, "00,fout"],
+["All That She Wants", "Ace Of Base", 1992, "90,fout"],
+["Axel F", "Crazy Frog", 2005, "00,fout"],
+["Jeanny (Part 1)", "Falco", 1985, "80,fout"],
+["Temperature", "Sean Paul", 2006, "00,fout"],
+["Van Goes Tot Purmerend", "Jan Smit & Marco Schuitmaker", 2023, "10,fout"],
+["What Makes You Beautiful", "One Direction", 2011, "10,fout"],
+["Are You Ready To Fly", "Dune", 1995, "90,fout"],
+["Coco Jamboo", "Mr. President", 1996, "90,fout"],
+["Lambada", "Kaoma", 1989, "80,fout"],
+["I Want You", "La Fuente", 2022, "10,fout"],
+["Wij Houden Van Oranje", "André Hazes & Het Nederlands Elftal", 1988, "80,fout"],
+["Danza Kuduro", "Lucenzo & Don Omar", 2011, "10,fout"],
+["The Final Countdown", "Europe", 1986, "80,fout"],
+["Larger Than Life", "Backstreet Boys", 1999, "90,fout"],
+["Zonder Jou", "Paul de Leeuw & Simone Kleinsma", 1995, "90,fout"],
+["Moi... Lolita", "Alizée", 2001, "00,fout"],
+["How Much Is The Fish?", "Scooter", 1998, "90,fout"],
+["Damn (I Think I Love You)", "Starmaker", 2001, "00,fout"],
+["Dans Je De Hele Nacht Met Mij", "Sjonnies", 1995, "90,fout"],
+["Bring It All Back", "S Club 7", 2000, "00,fout"],
+["Mysterious Girl", "Peter Andre & Bubbler Ranx", 1996, "90,fout"],
+["Jij Krijgt Die Lach Niet Van Mijn Gezicht", "John de Bever", 2015, "10,fout"],
+["Uptown Girl", "Westlife", 2001, "00,fout"],
+["Gangnam Style", "PSY", 2012, "10,fout"],
+["I Wanna Be A Hippy", "Technohead", 1995, "90,fout"],
+["Circle Of Life", "Elton John", 1994, "90,fout"],
+["Watskeburt?!", "De Jeugd van Tegenwoordig", 2005, "00,fout"],
+["Don't Stop Believin'", "Journey", 1981, "80,fout"],
+["Joost", "Lawineboys", 2012, "10,fout"],
+["On The Floor", "Jennifer Lopez & Pitbull", 2011, "10,fout"],
+["It's All Coming Back To Me Now", "Céline Dion", 1996, "90,fout"],
+["Op Een Onbewoond Eiland", "Kinderen voor Kinderen", 1981, "80,fout"],
+["Everybody Get Up", "Five", 1998, "90,fout"],
+["Lay All Your Love On Me", "ABBA", 1980, "80,fout"],
+["Freefall", "Jeckyll & Hyde", 2007, "00,fout"],
+["Alane", "Wes", 1997, "90,fout"],
+["You're The One That I Want", "John Travolta & Olivia Newton-John", 1978, "70,fout"],
+["Het Bananenlied", "De Boswachters", 1999, "90,fout"],
+["Bad Romance", "Lady Gaga", 2009, "00,fout"],
+["Club Tropicana", "Wham!", 1983, "80,fout"],
+["Walk On Water", "Milk Inc.", 2000, "00,fout"],
+["Despacito", "Luis Fonsi & Daddy Yankee", 2017, "10,fout"],
+["In Spanje", "Mart Hoogkamer", 2023, "10,fout"],
+["Sing", "Nakatomi", 1996, "90,fout"],
+["Banana", "Conkarah & Shaggy", 2020, "10,fout"],
+["Bumpy Ride", "Mohombi", 2010, "10,fout"],
+["Ja Jij", "Joe Stagiair van de Show", 2022, "10,fout"],
+["Hips Don't Lie", "Shakira & Wyclef Jean", 2006, "00,fout"],
+["Schatje, Mag Ik Je Foto", "Gebroeders Ko", 2008, "00,fout"],
+["Hand In Hand", "Dune", 1996, "90,fout"],
+["Jij Denkt Maar Dat Je Alles Mag Van Mij", "Frans Duijts", 2008, "00,fout"],
+["I'm Still Standing", "Elton John", 1983, "80,fout"],
+["La Bomba", "King Africa", 2000, "00,fout"],
+["Boombastic", "Shaggy", 1995, "90,fout"],
+["Springen Nondeju", "Snollebollekes", 2016, "10,fout"],
+["When The Rain Begins To Fall", "Jermaine Jackson & Pia Zadora", 1984, "80,fout"],
+["Step Right Up", "Jamai", 2003, "00,fout"],
+["Ticket To The Tropics", "Gerard Joling", 1985, "80,fout"],
+["Kernkraft 400", "Zombie Nation", 1999, "90,fout"],
+["Meisje (Zo Lelijk Als De Nacht)", "DJ Madman", 1997, "90,fout"],
+["Lady Marmalade", "Christina Aguilera, Lil' Kim, Mýa & P!nk", 2001, "00,fout"],
+["Ochtendgymnastiek", "Carlo & Irene", 1997, "90,fout"],
+["Give Me Everything", "Pitbull, Ne-Yo, Afrojack & Nayer", 2011, "10,fout"],
+["Keep On Movin'", "Five", 1999, "90,fout"],
+["Toxic", "Britney Spears", 2004, "00,fout"],
+["All I Want for Christmas Is You", "Mariah Carey", 1994, "kerst"],
+["Last Christmas", "Wham!", 1984, "kerst"],
+["Fairytale of New York", "The Pogues & Kirsty MacColl", 1987, "kerst"],
+["Feliz Navidad", "José Feliciano", 1970, "kerst"],
+["Jingle Bell Rock", "Bobby Helms", 1957, "kerst"],
+["Rockin' Around the Christmas Tree", "Brenda Lee", 1958, "kerst"],
+["Do They Know It's Christmas?", "Band Aid", 1984, "kerst"],
+["Happy Xmas (War Is Over)", "John Lennon & Yoko Ono", 1971, "kerst"],
+["Santa Tell Me", "Ariana Grande", 2014, "kerst"],
+["Underneath the Tree", "Kelly Clarkson", 2013, "kerst"],
+["Merry Christmas Everyone", "Shakin' Stevens", 1985, "kerst"],
+["Wonderful Christmastime", "Paul McCartney", 1979, "kerst"],
+["Step Into Christmas", "Elton John", 1973, "kerst"],
+["White Christmas", "Bing Crosby", 1942, "kerst"],
+["Mistletoe", "Justin Bieber", 2011, "kerst"],
+["Christmas Lights", "Coldplay", 2010, "kerst"],
+["Thank God It's Christmas", "Queen", 1984, "kerst"],
+["Lonely This Christmas", "Mud", 1974, "kerst"],
+["Merry Xmas Everybody", "Slade", 1973, "kerst"],
+["Santa Baby", "Eartha Kitt", 1953, "kerst"],
+["Blue Christmas", "Elvis Presley", 1957, "kerst"],
+["Mary's Boy Child / Oh My Lord", "Boney M.", 1978, "kerst"],
+["Snowman", "Sia", 2017, "kerst"],
+["Merry Christmas", "Ed Sheeran & Elton John", 2021, "kerst"],
+["Fantasyland", "The Purge", 2023, "10,fam"],
+["Hard to Get", "Daymian van Os", 2026, "10,fam"],
+["Tussen jou en mij", "Willem & Jan", 2022, "10,fam"],
+["The Devil", "Rejecta", 2026, "10,fam"],
+["Together", "Rejecta & Galactixx", 2025, "10,fam"],
+["Lonely Road", "Jelly Roll & Machine Gun Kelly", 2024, "10,fam"],
+["Kingdom of Fear", "Cameron Whitcomb", 2026, "10,fam"],
+["Catch 'Em", "NSIDE & Oblivion", 2026, "10,fam"],
+["Back in My Head", "Oblivion", 2026, "10,fam"],
+["Trippy Space", "The Purge", 2022, "10,fam"],
+["Onderweg", "Robert van Hemert", 2026, "10,fam"],
+["Bon Vibes", "Chip Charlez & Jairzinho", 2019, "10,fam"],
+["Pure Verleiding", "Arjon Oostrom", 2014, "10,fam"],
+["Spijt", "Gerrit Schneider & SHQQ", 2026, "10,fam"],
+["Doe Je Dansie", "Jari Hellegers", 2025, "10,fam"],
+["Greedy", "Tate McRae", 2023, "10,fam"],
+["Sports car", "Tate McRae", 2025, "10,fam"],
+["You broke me first", "Tate McRae", 2020, "10,fam"],
+["Espresso", "Sabrina Carpenter", 2024, "10,fam"],
+["Under the Influence", "Chris Brown", 2019, "10,fam"],
+["Yeah 3X", "Chris Brown", 2010, "10,fam"],
+["Love Yourself", "Justin Bieber", 2015, "10,fam"],
+["Blinding Lights", "The Weeknd", 2019, "10,fam"],
+["Die with a smile", "Bruno Mars & Lady Gaga", 2024, "10,fam"],
+["Houdini", "Dua Lipa", 2023, "10,fam"],
+["As It Was", "Harry Styles", 2022, "10,fam"],
+["Messy", "Lola Young", 2024, "10,fam"],
+["Viva La Vida", "Coldplay", 2008, "00,fam"],
+["Savage Love", "Jason Derulo", 2020, "10,fam"],
+["24K Magic", "Bruno Mars", 2016, "10,fam"],
+["Housewife (Live)", "Tate McRae", 2026, "10,fam"],
+["Leak It", "FLO", 2026, "10,fam"],
+["Trapped", "Kolter", 2026, "10,fam"],
+["Maladie", "Mauvais Djo", 2026, "10,fam"],
+["Flights Booked", "Drake", 2023, "10,fam"],
+["Pilé (Gospel)", "Mauvais Djo", 2026, "10,fam"],
+["Jij Kan Chillen Met Mij", "SFB", 2015, "10,fam"],
+["Beauty And A Beat", "Justin Bieber", 2012, "10,fam"],
+["Rich Baby Daddy", "Drake", 2023, "10,fam"],
+["What's A Girl To Do", "Luvstruck", 2025, "10,fam"],
+["Teenage Dream", "Katy Perry", 2010, "10,fam"],
+["Angel Numbers / Ten Toes", "Chris Brown", 2023, "10,fam"],
+["Spijt Is Voor Later", "Martin Morero", 2024, "10,fam"],
+["Nobody's Girl", "Tate McRae", 2025, "10,fam"],
+["Forever", "Chris Brown", 2008, "00,fam"],
+["Deurdonderen", "Normaal", 1982, "80,fam"],
+["België", "Het Goede Doel", 1982, "80,fam"],
+["Stil In Mij", "Van Dik Hout", 1995, "90,fam"],
+["Bestel Maar", "Rowwen Hèze", 1989, "80,fam"],
+["Zwart-Wit", "Frank Boeijen Groep", 1983, "80,fam"],
+["I Promised Myself", "Nick Kamen", 1990, "90,fam"],
+["Is This Love", "Whitesnake", 1987, "80,fam"],
+["Still loving you", "Scorpions", 1984, "80,fam"],
+["Don't bring me Down", "Electric Light Orchestra", 1979, "70,fam"],
+["Hartslag van de Stad", "Tino Martin", 2023, "10,fam"],
+["Het Dorp", "Wim Sonneveld", 1974, "70,fam"],
+["Bloed, Zweet en tranen", "André Hazes", 2002, "00,fam"],
+["Three Little Birds", "Bob Marley & The Wailers", 1977, "70,fam"],
+["Zelfs je naam is mooi", "Henk Westerbroek", 1998, "90,fam"],
+["Toen ik je zag", "Hero", 1997, "90,fam"],
+["Adio Amore Adio", "Jannes", 2004, "00,fam"],
+["Piano Man", "Billy Joel", 1973, "70,fam"],
+["When will I be Famous", "Bros", 1988, "80,fam"],
+["Bad", "U2", 1984, "80,fam"],
+["The Promise you made", "Cock Robin", 1985, "80,fam"],
+["Born to be alive", "Patrick Hernandez", 1978, "70,fam"],
+["Be my Lover", "La Bouche", 1995, "90,fam"],
+["Show me Love", "Robin S.", 1990, "90,fam"],
+["Onderweg", "Abel", 2000, "00,fam"],
+["Broken Wings", "Mr. Mister", 1985, "80,fam"],
+["Sorry", "Kensington", 2016, "10,fam"],
+["Sunday Bloody Sunday", "U2", 1983, "80,fam"],
+["Kali", "Django Wagner", 2009, "00,fam"],
+["Heaven", "Bryan Adams", 1984, "80,fam"],
+["Malle Babbe", "Rob de Nijs", 1973, "70,fam"],
+["Rainbow in the Sky", "DJ Paul Elstak", 1995, "90,fam"],
+["Luv U More", "DJ Paul Elstak", 1995, "90,fam"],
+["No Limit", "2 Unlimited", 1993, "90,fam"],
+["Baby One More Time", "Britney Spears", 1998, "90,fam"],
+["Captain Jack", "Captain Jack", 1995, "90,fam"],
+["L'Amour Toujours", "Gigi D'Agostino", 1999, "90,fam"],
+["Als het avond is", "Suzan & Freek", 2018, "10,fam"],
+["I Want It That Way", "Backstreet Boys", 1999, "90,fam"],
+["Have you ever been Mellow", "Party Animals", 1993, "90,fam"],
+["Freed From Desire", "Gala", 1996, "90,fam"],
+["We're Going To Ibiza!", "Vengaboys", 1999, "90,fam"],
+["Blauwe Dag", "Suzan & Freek", 2019, "10,fam"],
+["Als De Morgen Is Gekomen", "Jan Smit", 2006, "00,fam"],
+["Huisje op Wielen", "Frank van Etten", 2017, "10,fam"],
+["Zwoele Zomernachten", "Rutger van Barneveld", 2026, "10,fam"],
+["Girls Just Want to Have Fun", "Cyndi Lauper", 1983, "80,fam"],
+["9 to 5", "Dolly Parton", 1980, "80,fam"],
+["Bed of Roses", "Bon Jovi", 1993, "90,fam"],
+["Echte liefde is te koop", "Samuel Welten", 2025, "10,fam"],
+["Perfect", "Ed Sheeran", 2017, "10,fam"],
+["Summer of '69", "Bryan Adams", 1985, "80,fam"],
+["Terug in De Tijd", "Yves Berendse", 2024, "10,fam"],
+["Proud Mary", "Ike & Tina Turner", 1971, "70,fam"],
+["The Rose", "Bette Midler", 1979, "70,fam"],
+["Through the looking glass", "Di-rect", 2022, "10,fam"],
+["Take Me Home, Country Roads", "John Denver", 1971, "70,fam"],
+["Massachusetts", "Bee Gees", 1967, "70,fam"],
+["Wannabe", "Spice Girls", 1996, "90,fam"],
+["Ordinary", "Alex Warren", 2025, "10,fam"],
+["Fever dream", "Alex Warren", 2026, "10,fam"],
+["Bloodline", "Alex Warren", 2025, "10,fam"],
+["Belong Together", "Mark Ambor", 2024, "10,fam"],
+["You can Call me Al", "Paul Simon", 1986, "80,fam"],
+["Come On Eileen", "Dexys Midnight Runners", 1982, "80,fam"],
+["Last train to London", "Electric Light Orchestra", 1979, "70,fam"],
+["Waterloo", "ABBA", 1974, "70,fam"],
+["Don't Stop", "Fleetwood Mac", 1977, "70,fam"],
+["Bangerhart", "Rob de Nijs", 1996, "90,fam"],
+["1973", "James Blunt", 2007, "00,fam"],
+["Home", "Dotan", 2014, "10,fam"],
+["Babydoll", "Jamie Miller", 2026, "10,fam"],
+["End Of Beginning", "Djo", 2022, "10,fam"],
+["A Bar Song (Tipsy)", "Shaboozey", 2024, "10,fam"],
+["Locked out of Heaven", "Bruno Mars", 2012, "10,fam"],
+["Maneater", "Daryl Hall & John Oates", 1982, "80,fam"],
+["Stop Loving You", "TOTO", 1988, "80,fam"],
+["War", "Kensington", 2014, "10,fam"],
+["Out of Touch", "Daryl Hall & John Oates", 1984, "80,fam"],
+["Drops of Jupiter", "Train", 2001, "00,fam"],
+["Glory Days", "Bruce Springsteen", 1984, "80,fam"],
+["Englishman In New York", "Sting", 1987, "80,fam"],
+["Listen To The Music", "The Doobie Brothers", 1972, "70,fam"],
+["Everywhere", "Fleetwood Mac", 1987, "80,fam"],
+["Stargazing", "Myles Smith", 2024, "10,fam"],
+["Riptide", "Vance Joy", 2013, "10,fam"],
+["Footloose", "Kenny Loggins", 1984, "80,fam"],
+["Shotgun", "George Ezra", 2018, "10,fam"],
+["September", "Earth, Wind & Fire", 1978, "70,fam"],
+["Shut Up and Dance", "Walk the Moon", 2014, "10,fam"],
+["Born To Run", "Bruce Springsteen", 1975, "70,fam"],
+["Thunder Road", "Bruce Springsteen", 1975, "70,fam"],
+["Tenth Avenue Freeze-Out", "Bruce Springsteen", 1975, "70,fam"],
+["Fisherman's Blues", "The Waterboys", 1988, "80,fam"],
+["The Passenger", "Iggy Pop", 1977, "70,fam"],
+["Wish You Were Here", "Pink Floyd", 1975, "70,fam"],
+["Time", "Pink Floyd", 1973, "70,fam"],
+["Money For Nothing", "Dire Straits", 1985, "80,fam"],
+["American Pie", "Don McLean", 1971, "70,fam"],
+["Drive", "The Cars", 1984, "80,fam"],
+["Go Your Own Way", "Fleetwood Mac", 1976, "70,fam"],
+["Burn, Burn, Burn", "Zach Bryan", 2022, "10,fam"],
+["Turn to Stone", "Electric Light Orchestra", 1977, "70,fam"],
+["Heroes", "David Bowie", 1977, "70,fam"],
+["Purple Rain", "Prince", 1984, "80,fam"],
+["Down The River", "Caamp", 2022, "10,fam"],
+["The Boxer", "Simon & Garfunkel", 1969, "70,fam"],
+["Wild World", "Yusuf / Cat Stevens", 1970, "70,fam"],
+["Eleanor Rigby", "The Beatles", 1966, "70,fam"],
+["Love Really Hurts Without you", "Billy Ocean", 1976, "70,fam"],
+["I'd Do Anything For Love", "Meat Loaf", 1993, "90,fam"],
+["Love Hurts", "Nazareth", 1974, "70,fam"],
+["Total Eclipse of the heart", "Bonnie Tyler", 1983, "80,fam"],
+["For What It's Worth", "Buffalo Springfield", 1966, "70,fam"],
+["Message In A Bottle", "The Police", 1979, "70,fam"],
+["Make Believe", "TOTO", 1982, "80,fam"],
+["The Logical Song", "Supertramp", 1979, "70,fam"],
+["(Sittin' On) The Dock of the Bay", "Otis Redding", 1968, "70,fam"],
+["Baby Jane", "Rod Stewart", 1983, "80,fam"],
+["Suspicious Minds", "Elvis Presley", 1969, "70,fam"],
+["Drivers License", "Olivia Rodrigo", 2021, "10,fam"],
+["Good 4 U", "Olivia Rodrigo", 2021, "10,fam"],
+["Vampire", "Olivia Rodrigo", 2023, "10,fam"],
+["Cruel Summer", "Taylor Swift", 2019, "10,fam"],
+["Blank Space", "Taylor Swift", 2014, "10,fam"],
+["The Fate of Ophelia", "Taylor Swift", 2025, "10,fam"],
+["Thank u, next", "Ariana Grande", 2018, "10,fam"],
+["Positions", "Ariana Grande", 2020, "10,fam"],
+["Please Please Please", "Sabrina Carpenter", 2024, "10,fam"],
+["Sugardaddy", "Roxy Dekker", 2024, "10,fam"],
+["Smoorverliefd", "Snelle", 2020, "10,fam"],
+["Duurt Te Lang", "Davina Michelle", 2018, "10,fam"],
+["APT.", "Bruno Mars & ROSÉ", 2024, "10,fam"],
+["Hij is van mij", "Maan", 2019, "10,fam"],
+["Back To Friends", "sombr", 2024, "10,fam"],
+["Over Datum", "Roxy Dekker", 2025, "10,fam"],
+["Problem", "Ariana Grande", 2014, "10,fam"],
+["Sweet Life", "Frank Ocean", 2012, "10,fam"],
+["Jij Hebt Mij", "Roxy Dekker & Kevin", 2026, "10,fam"],
+["Get Him Back!", "Olivia Rodrigo", 2023, "10,fam"],
+["Drop Dead", "Olivia Rodrigo", 2026, "10,fam"],
+["Into You", "Ariana Grande", 2016, "10,fam"],
+["My Boo", "Usher & Alicia Keys", 2004, "00,fam"],
+["The Visitor", "Sienna Spiro", 2026, "10,fam"],
+["Superstar", "Roxy Dekker", 2026, "10,fam"],
+["DtMF", "Bad Bunny", 2025, "10,fam"],
+["Upgrade U", "Beyoncé & Jay-Z", 2006, "00,fam"],
+["Just Keep Watching", "Tate McRae", 2025, "10,fam"],
+["Nobody Gets Me", "SZA", 2022, "10,fam"],
+["Can't Feel My Face", "The Weeknd", 2015, "10,fam"],
+["Cheerio", "Justin de Wildt", 2026, "10,fam"],
+["Dancing Queen", "ABBA", 1976, "70,fam"],
+["Gimme Gimme Gimme", "ABBA", 1979, "70,fam"],
+["Mamma Mia", "ABBA", 1975, "70,fam"],
+["Met de vlam in de pijp", "Henk Wijngaard", 1978, "70,fam"],
+["Like a Prayer", "Madonna", 1989, "80,fam"],
+["I wanna dance with somebody", "Whitney Houston", 1987, "80,fam"],
+["Thriller", "Michael Jackson", 1982, "80,fam"],
+["Billie Jean", "Michael Jackson", 1982, "80,fam"],
+["Beat It", "Michael Jackson", 1982, "80,fam"],
+["La Isla Bonita", "Madonna", 1986, "80,fam"],
+["Oerend Hard", "Normaal", 1977, "70,fam"],
+["Material Girl", "Madonna", 1984, "80,fam"],
+["Touch Me There", "Total Touch", 1996, "90,fam"],
+["Rood", "Marco Borsato", 2006, "00,fam"],
+["Poker Face", "Lady Gaga", 2008, "00,fam"],
+["Links Rechts", "Snollebollekes", 2015, "10,fam"],
+["Wake Me Up Before You Go-Go", "Wham!", 1984, "80,fam"],
+["Jailhouse Rock", "Elvis Presley", 1957, "70,fam"],
+["One Last Time", "Ariana Grande", 2014, "10,fam"],
+["Fireball", "Pitbull", 2014, "10,fam"],
+["Firework", "Katy Perry", 2010, "10,fam"],
+["What is Love", "Haddaway", 1993, "90,fam"],
+["We Like To Party", "Vengaboys", 1998, "90,fam"],
+["Rhythm Is a Dancer", "Snap!", 1992, "90,fam"],
+["Y.M.C.A.", "Village People", 1978, "70,fam"],
+["Europapa", "Joost Klein", 2024, "10,fam"],
+["The Rhythm of the Night", "Corona", 1993, "90,fam"],
+["Black", "Pearl Jam", 1991, "90,fam"],
+["Red Red Wine", "UB40", 1983, "80,fam"],
+["Pamela", "TOTO", 1988, "80,fam"],
+["Just Breathe", "Pearl Jam", 2009, "00,fam"],
+["No Woman No Cry", "Bob Marley & The Wailers", 1974, "70,fam"],
+["Baby, I Love Your Way", "Big Mountain", 1994, "90,fam"],
+["Our House", "Madness", 1982, "80,fam"],
+["Alive", "Pearl Jam", 1991, "90,fam"],
+["Losing My Religion", "R.E.M.", 1991, "90,fam"],
+["Society", "Eddie Vedder", 2007, "00,fam"],
+["Rooster", "Alice in Chains", 1992, "90,fam"],
+["Bitter Sweet Symphony", "The Verve", 1997, "90,fam"],
+["Come As You Are", "Nirvana", 1991, "90,fam"],
+["Rat in Mi Kitchen", "UB40", 1986, "80,fam"],
+["Fly Away", "Lenny Kravitz", 1998, "90,fam"],
+["Could You Be Loved", "Bob Marley & The Wailers", 1980, "80,fam"],
+["Killing in the Name", "Rage Against the Machine", 1992, "90,fam"],
+["Smells Like Teen Spirit", "Nirvana", 1991, "90,fam"],
+["Psycho", "Muse", 2015, "10,fam"],
+["Remedy", "The Black Crowes", 1992, "90,fam"],
+["I Alone", "Live", 1994, "90,fam"],
+["Food for Thought", "UB40", 1980, "80,fam"],
+["Hard to Handle", "The Black Crowes", 1990, "90,fam"],
+["Lightning Crashes", "Live", 1994, "90,fam"],
+["Chop Suey!", "System of a Down", 2001, "00,fam"],
+["God Is a DJ", "Faithless", 1998, "90,fam"],
+["Under the Bridge", "Red Hot Chili Peppers", 1992, "90,fam"],
+["Zombie", "The Cranberries", 1994, "90,fam"],
+["Creep", "Radiohead", 1992, "90,fam"]];
+/* ===== Extra vragen: vraag|goed|fout;fout;fout|plaatje|soort ===== */
+const MEER = String.raw`# Aardrijkskunde|a
+Wat is de hoofdstad van Nieuw-Zeeland?|Wellington|Auckland;Christchurch;Hamilton|🥝 🐑 🏉
+Wat is de hoofdstad van Brazilië?|Brasilia|Rio de Janeiro;São Paulo;Salvador|⚽ 💃 🌴
+In welke stad zetelt de Zwitserse regering?|Bern|Zürich;Genève;Bazel|⛷️ 🧀 ⌚
+Wat is de hoogste berg ter wereld?|Mount Everest|K2;Mont Blanc;Kilimanjaro|🏔️ 🧗 ❄️|o
+Wat is de grootste oceaan ter wereld?|De Stille Oceaan|De Atlantische Oceaan;De Indische Oceaan;De Noordelijke IJszee|🌊 🐋 🧭|o
+Wat is de grootste hete woestijn ter wereld?|De Sahara|De Gobi;De Kalahari;De Namib|🐪 ☀️ 🏜️|o
+In welk land staat de tempel Angkor Wat?|Cambodja|Thailand;Vietnam;Laos|🛕 🌴 🐒
+Welke provincie heeft de meeste inwoners?|Zuid-Holland|Noord-Holland;Noord-Brabant;Gelderland|👥 🏙️ 🌷
+Welke provincie heeft de grootste oppervlakte aan land?|Gelderland|Noord-Brabant;Friesland;Overijssel|📏 🗺️ 🌳
+Welke rivier stroomt door Maastricht?|De Maas|De Rijn;De Waal;De IJssel|🥧 🌉 🛶|o
+Welke stad heeft als bijnaam de Domstad?|Utrecht|Den Bosch;Groningen;Amersfoort|⛪ 🚲 🌉|o
+Bij welk land hoort Tenerife?|Spanje|Portugal;Italië;Marokko|🏖️ 🌋 🍹|o
+Bij welk koninkrijk hoort Groenland?|Denemarken|Noorwegen;Zweden;Verenigd Koninkrijk|🧊 🐻 🛷
+Wat is de hoofdstad van Portugal?|Lissabon|Porto;Faro;Braga|🚋 🐟 🎶|o
+Wat is de hoofdstad van Egypte?|Caïro|Alexandrië;Luxor;Gizeh|🐪 🏺 ☀️
+Wat is het meest oostelijke bewoonde Nederlandse Waddeneiland?|Schiermonnikoog|Ameland;Terschelling;Vlieland|🏖️ 🦭 ⛴️
+In welke stad staat het hoogste gebouw ter wereld?|Dubai|Shanghai;New York;Kuala Lumpur|🏙️ 🌤️ 📏
+In welk land ligt Transsylvanië?|Roemenië|Hongarije;Bulgarije;Servië|🧛 🏰 🦇
+Hoe heet het water tussen Engeland en Frankrijk?|Het Kanaal|De Ierse Zee;De Golf van Biskaje;De Botnische Golf|⛴️ 🏊 🚇
+Wat is de hoofdstad van Noorwegen?|Oslo|Bergen;Stockholm;Trondheim|🎿 🌲 🐟|o
+Hoeveel sterren staan er op de Europese vlag?|12|10;15;27|🌟 🔵 🏛️
+Van welk land is Reykjavik de hoofdstad?|IJsland|Finland;Groenland;Noorwegen|🌋 ♨️ 🐎|o
+Welk land deelt het Titicacameer met Peru?|Bolivia|Chili;Ecuador;Colombia|🦙 🛶 🏔️
+In welk land ligt de stad Marrakesh?|Marokko|Tunesië;Algerije;Egypte|🕌 🐪 🍵|o
+In welke stad staat het Vrijheidsbeeld?|New York|Boston;Washington;Philadelphia|🗽 🚕 🍎|o
+Wat is het diepste meer ter wereld?|Het Baikalmeer|Het Victoriameer;Loch Ness;Het Tanganyikameer|🐟 📏 🧊
+Aan welke zee ligt Kroatië?|De Adriatische Zee|De Zwarte Zee;De Egeïsche Zee;De Oostzee|⛵ 🏖️ 🏰
+Wat is de langste rivier van Zuid-Amerika?|De Amazone|De Paraná;De Orinoco;De Magdalena|🦜 🐍 🌴|o
+Welke Europese hoofdstad ligt aan de Moldau?|Praag|Boedapest;Warschau;Wenen|🍺 🏰 🌉
+In welk land kun je de Taj Mahal bezoeken?|India|Pakistan;Nepal;Iran|🕌 🐘 🍛|o
+Welk land heeft Nairobi als hoofdstad?|Kenia|Tanzania;Ghana;Ethiopië|🦁 🏃 ☕
+# Geschiedenis|g
+In welk jaar begon de Tachtigjarige Oorlog?|1568|1548;1600;1648|⚔️ 🏰 🧡
+In welk jaar begon de Franse Revolutie?|1789|1715;1815;1848|🥖 🏛️ 🔥
+Wie was de eerste president van de Verenigde Staten?|George Washington|Abraham Lincoln;Thomas Jefferson;John Adams|🎩 🦅 📜|o
+Welke Amerikaanse president werd in 1963 in Dallas vermoord?|John F. Kennedy|Richard Nixon;Ronald Reagan;Abraham Lincoln|🚗 🕶️ 🗞️|o
+Van welke farao werd in 1922 het graf gevonden?|Toetanchamon|Ramses II;Cheops;Achnaton|⚱️ 🔦 🏜️
+Welke admiraal leidde de tocht naar Chatham?|Michiel de Ruyter|Maarten Tromp;Piet Hein;Jan van Speijk|⛵ 💣 🧭
+Welke keizer liet een muur bouwen in Noord-Engeland?|Hadrianus|Nero;Augustus;Caligula|🧱 🐑 🛡️
+Wat gooiden boze kolonisten in 1773 in de haven van Boston?|Thee|Koffie;Suiker;Tabak|🚢 😡 🌊|o
+Welk volk plunderde rond het jaar 850 de stad Dorestad?|De Vikingen|De Hunnen;De Romeinen;De Moren|🛶 🪓 🔥|o
+In welk jaar kregen vrouwen in Nederland algemeen kiesrecht?|1919|1901;1933;1945|🗳️ 👩 📜
+In welke bloem werd in de zeventiende eeuw wild gespeculeerd?|De tulp|De roos;De lelie;De orchidee|💰 📈 🌱|o
+Wie was de eerste vrouwelijke premier van het Verenigd Koninkrijk?|Margaret Thatcher|Theresa May;Angela Merkel;Liz Truss|👜 ☂️ 🏛️
+Wie schilderde De Nachtwacht?|Rembrandt van Rijn|Johannes Vermeer;Frans Hals;Jan Steen|🖼️ 🎨 🌙|o
+Welke ziekte doodde in de veertiende eeuw miljoenen Europeanen?|De pest|De pokken;De cholera;De Spaanse griep|🐀 ☠️ 🕯️|o
+Welke zeevaarder overwinterde op Nova Zembla?|Willem Barentsz|Abel Tasman;Jan Pieterszoon Coen;Olivier van Noort|❄️ 🐻 🛖
+In welk land heerste tot begin jaren negentig de apartheid?|Zuid-Afrika|Zimbabwe;Kenia;Australië|✊ 🦁 🗳️|o
+Op welke datum was D-Day?|6 juni 1944|5 mei 1945;10 mei 1940;17 september 1944|🪖 🏖️ 🚢
+Welke Nederlandse stad werd op 14 mei 1940 zwaar gebombardeerd?|Rotterdam|Nijmegen;Arnhem;Middelburg|✈️ 🏚️ 🕯️|o
+Op welk eiland stierf Napoleon?|Sint-Helena|Elba;Corsica;Malta|🎩 🌊 ⚓
+Welke keizer regeerde toen Rome in het jaar 64 afbrandde?|Nero|Caesar;Augustus;Trajanus|🔥 🎻 🏛️
+In welke plaats ontplofte in 1986 een kernreactor?|Tsjernobyl|Fukushima;Harrisburg;Sellafield|☢️ 🏭 ☁️|o
+Hoe heetten de broers die in 1903 de eerste motorvlucht maakten?|Wright|Montgolfier;Boeing;Lumière|✈️ 👬 🌬️
+Welk land werd onder leiding van Gandhi onafhankelijk?|India|Pakistan;Sri Lanka;Birma|🧂 🕊️ 👓|o
+Hoe heet de dijk die in 1932 de Zuiderzee afsloot?|De Afsluitdijk|De Houtribdijk;De Westfriese Omringdijk;De Brouwersdam|🌊 🚜 🌬️|o
+Wie was de eerste mens in de ruimte?|Joeri Gagarin|Alan Shepard;John Glenn;Neil Armstrong|🚀 🌍 👨‍🚀
+In welke Duitse stad stonden nazileiders na de oorlog terecht?|Neurenberg|Berlijn;München;Dresden|⚖️ 🏛️ 📜
+Welke vloot veroverde Piet Hein in 1628?|De Zilvervloot|De Gouden Vloot;De Armada;De Moorse vloot|⛵ 💰 🎶|o
+Door welk schandaal trad president Nixon af?|Watergate|Irangate;Lockheed;Enron|🕵️ 📼 🗞️
+Van welk land was Cleopatra koningin?|Egypte|Griekenland;Perzië;Carthago|👑 🐍 🥛|o
+Wie leidde de Sovjet-Unie tijdens de Tweede Wereldoorlog?|Jozef Stalin|Vladimir Lenin;Nikita Chroesjtsjov;Leonid Brezjnev|🧥 ❄️ 🎖️
+Wie maakte rond 1450 in Mainz de boekdrukkunst in Europa mogelijk?|Johannes Gutenberg|Maarten Luther;Erasmus;Leonardo da Vinci|📖 🔠 🖨️
+Welke Nederlandse koning was de eerste, vanaf 1815?|Willem I|Willem III;Lodewijk Napoleon;Willem II|👑 🧡 📜|k
+# Muziek|m
+Welke artiest maakte ‘Purple Rain’?|Prince|Michael Jackson;Lenny Kravitz;Stevie Wonder|💜 🌧️ 🎸|o
+Welke band is bekend van ‘Smells Like Teen Spirit’?|Nirvana|Pearl Jam;Foo Fighters;Soundgarden|🎸 👕 🤘|o
+Welke band maakte ‘Hotel California’?|Eagles|Fleetwood Mac;The Doors;Toto|🏨 🌴 🌙
+Wie wordt de King of Rock-'n-roll genoemd?|Elvis Presley|Chuck Berry;Little Richard;Buddy Holly|👑 🕺 🎙️|o
+Wie was de drummer van The Beatles?|Ringo Starr|George Harrison;Paul McCartney;John Lennon|🥁 🚶 🌼
+Wie is de zanger van The Rolling Stones?|Mick Jagger|Keith Richards;Roger Daltrey;Rod Stewart|👅 🪨 🎤|o
+Welke zangeres scoorde in 1984 met ‘Like a Virgin’?|Madonna|Cyndi Lauper;Kylie Minogue;Whitney Houston|👰 🎀 📼|o
+Wie is de zangeres van Within Temptation?|Sharon den Adel|Anneke van Giersbergen;Floor Jansen;Ilse DeLange|🤘 🖤 🎤
+Wie zingt ‘Brabant’?|Guus Meeuwis|Frans Duijts;Gerard van Maasakkers;Marco Borsato|🌙 🚜 🏠|o
+Wie zong ‘Het dorp’, over het tuinpad van zijn vader?|Wim Sonneveld|Toon Hermans;Boudewijn de Groot;Ramses Shaffy|🏡 🌳 🐎
+Wie scoorde in 1994 met ‘Dromen zijn bedrog’?|Marco Borsato|René Froger;Gordon;Paul de Leeuw|😴 💭 🥇|o
+Welke componist schreef ‘De vier jaargetijden’?|Antonio Vivaldi|Johann Sebastian Bach;Giuseppe Verdi;Joseph Haydn|🍂 ❄️ 🌸
+Wie componeerde de opera ‘Die Zauberflöte’?|Wolfgang Amadeus Mozart|Richard Wagner;Ludwig van Beethoven;Franz Schubert|🎼 🪄 🎭
+Wie schreef de muziek van het ballet ‘Het Zwanenmeer’?|Tsjaikovski|Stravinsky;Chopin;Prokofjev|🦢 🩰 🌙
+Hoeveel snaren heeft een standaard basgitaar?|4|5;6;8|🎸 🔊 🎵
+Welk instrument bespeelde Louis Armstrong?|Trompet|Saxofoon;Trombone;Piano|🎷 🎩 🌃
+Welk muziekgenre maakte Bob Marley wereldberoemd?|Reggae|Ska;Calypso;Salsa|🌴 ☀️ ✌️|o
+Wie is de zanger van Coldplay?|Chris Martin|Thom Yorke;Gary Lightbody;Brandon Flowers|🌈 ⭐ 🎹
+Wie maakte de wereldhit ‘Shape of You’?|Ed Sheeran|Justin Bieber;Sam Smith;Shawn Mendes|🧡 🎸 🔁|o
+Wie zingt ‘Rocket Man’?|Elton John|David Bowie;Billy Joel;George Michael|🚀 🕶️ 🎹
+Welke meidengroep brak door met ‘Wannabe’?|Spice Girls|All Saints;Destiny's Child;Sugababes|✌️ 👯 🌶️|o
+Uit welk land kwam dj Avicii?|Zweden|Noorwegen;Frankrijk;Duitsland|🎧 🎛️ 🌅
+Uit welke stad komt André Rieu?|Maastricht|Venlo;Roermond;Eindhoven|🎻 💃 🏰|o
+Welk festival is elk jaar in Biddinghuizen?|Lowlands|Pinkpop;Zwarte Cross;Down The Rabbit Hole|⛺ 🎪 🍻|o
+Uit welk land komt K3?|België|Nederland;Duitsland;Luxemburg|👯 🌈 🎀
+Welke groep scoorde met ‘Barbie Girl’?|Aqua|Vengaboys;Toy-Box;Ace of Base|💖 👠 🚗|o
+Wie schreef ‘I Will Always Love You’ en zong het als eerste?|Dolly Parton|Whitney Houston;Celine Dion;Tina Turner|💔 🤠 🎬
+Welke band maakte ‘Wonderwall’?|Oasis|Blur;The Verve;Pulp|🧱 🎸 ☔|o
+Welke Ierse band maakte ‘Zombie’?|The Cranberries|U2;The Corrs;Westlife|🧟 🍀 🎸
+Wie zingt ‘Umbrella’?|Rihanna|Beyoncé;Alicia Keys;Shakira|☂️ 🌧️ 💃|o
+Welke band is bekend van ‘Sultans of Swing’?|Dire Straits|Supertramp;The Police;Status Quo|🎸 🎷 🌃
+Welke zangeres heeft een album dat ‘21’ heet?|Adele|Amy Winehouse;Taylor Swift;Duffy|💿 🔢 😢|o
+# Film, tv en boeken|f
+Wie regisseerde ‘Pulp Fiction’?|Quentin Tarantino|Martin Scorsese;Guy Ritchie;Oliver Stone|🍔 🕺 🔫
+Hoe heet het leeuwtje in ‘The Lion King’?|Simba|Mufasa;Scar;Nala|🦁 🌅 👑|o
+Hoe heet de vergeetachtige vis in ‘Finding Nemo’?|Dory|Marlin;Coral;Pearl|🐠 🌊 🤔|o
+Welke serie speelt zich af in Westeros?|Game of Thrones|Vikings;The Witcher;The Last Kingdom|🐉 ⚔️ ❄️|o
+Welke acteur speelt Iron Man?|Robert Downey Jr.|Chris Evans;Mark Ruffalo;Chris Hemsworth|🤖 🔴 🚀
+In wat voor vrucht woont SpongeBob?|Een ananas|Een kokosnoot;Een meloen;Een banaan|🧽 🌊 🏠|o
+Welke acteur speelde als eerste James Bond in de bioscoop?|Sean Connery|Roger Moore;George Lazenby;Timothy Dalton|🍸 🔫 🚗
+Wie schreef ‘In de ban van de ring’?|J.R.R. Tolkien|C.S. Lewis;George R.R. Martin;Terry Pratchett|💍 🧙 🌋
+Hoe heet de eigenaar van de chocoladefabriek van Roald Dahl?|Willy Wonka|Sjakie Stevens;Meester Bulstronk;Opa Jakob|🍫 🎩 🎫|o
+Hoe heet de rechercheur in de serie ‘Baantjer’?|De Cock|Vledder;Van Zwam;Grijpstra|🕵️ 🥃 🎩|o
+Wie schreef ‘Turks fruit’?|Jan Wolkers|Harry Mulisch;Gerard Reve;Remco Campert|🍬 📖 🎨
+Welke actrice speelde naast Rutger Hauer in ‘Turks fruit’?|Monique van de Ven|Renée Soutendijk;Willeke van Ammelrooy;Sylvia Kristel|🚲 ❤️ 🎬
+Wie bedacht Nijntje?|Dick Bruna|Marten Toonder;Max Velthuijs;Fiep Westendorp|🐰 🎨 📚|o
+Wie tekende als eerste Suske en Wiske?|Willy Vandersteen|Hergé;Marc Sleen;Jef Nys|👧 👦 📖
+Hoe heet de hond van Kuifje?|Bobbie|Rantanplan;Idéfix;Boule|🐕 🚀 🧢|o
+Hoe heet de dikke vriend van Asterix?|Obelix|Panoramix;Abraracourcix;Kakofonix|🐗 🪨 💪|o
+In welke serie heeft het meisje Eleven bijzondere krachten?|Stranger Things|Dark;The Umbrella Academy;Heroes|🧇 🚲 🔦|o
+Uit welk land komt de serie ‘Squid Game’?|Zuid-Korea|Japan;China;Thailand|🦑 🔺 🎲|o
+Van welke kunstenaar zijn de maskers in ‘La Casa de Papel’?|Salvador Dalí|Pablo Picasso;Vincent van Gogh;Frida Kahlo|🎭 💶 🔴
+In welke stad wonen The Simpsons?|Springfield|Quahog;South Park;Shelbyville|🍩 🍺 🏭|o
+Welke acteur speelt Jack in de film ‘Titanic’?|Leonardo DiCaprio|Matt Damon;Brad Pitt;Johnny Depp|🚢 🎨 🧊|o
+In welke afdeling van Zweinstein zit Harry Potter?|Griffoendor|Zwadderich;Ravenklauw;Huffelpuf|🪄 🦉 ⚡|o
+Wie schreef ‘Dracula’?|Bram Stoker|Mary Shelley;Edgar Allan Poe;Oscar Wilde|🧛 🦇 🏰
+In welke stad speelt ‘Romeo en Julia’ zich af?|Verona|Venetië;Florence;Rome|🌹 💔 🗡️
+Hoe heet de sneeuwpop in ‘Frozen’?|Olaf|Sven;Kristoff;Hans|⛄ 🥕 ☀️|o
+Welke stad beschermt Batman?|Gotham City|Metropolis;Star City;Central City|🦇 🌃 🚗|o
+Uit welk dorp komen de New Kids?|Maaskantje|Schijndel;Den Dungen;Berlicum|🍺 🚗 💥|o
+Wie schreef ‘Don Quichot’?|Miguel de Cervantes|Gabriel García Márquez;Dante;Paulo Coelho|🐴 🌬️ 🛡️
+In welke stad speelt ‘Peaky Blinders’ zich af?|Birmingham|Londen;Manchester;Glasgow|🧢 🥃 🐎
+Hoe heet de vrouw van Shrek?|Fiona|Rapunzel;Assepoester;Doornroosje|💚 🏰 🐲|o
+Wie presenteerde jarenlang ‘All You Need Is Love’?|Robert ten Brink|Henny Huisman;Carlo Boszhard;Ron Brandsteder|💌 🚐 🎄|o
+Voor welk papierbedrijf werkt Michael Scott in ‘The Office’?|Dunder Mifflin|Wernham Hogg;Initech;Sterling Cooper|📄 🖨️ ☕
+# Wetenschap en natuur|w
+Hoeveel planeten telt ons zonnestelsel?|8|7;9;10|🪐 ☀️ 🔭
+Welke planeet wordt de rode planeet genoemd?|Mars|Venus;Jupiter;Mercurius|🔴 🚀 👽|o
+Wat is het scheikundige symbool voor zilver?|Ag|Au;Zi;Si|🥈 ⚗️ 💍
+Hoeveel tanden en kiezen heeft een volwassene met een compleet gebit?|32|28;30;36|🦷 🪥 😁
+Wat is de grootste vogel ter wereld?|De struisvogel|De emoe;De albatros;De condor|🪶 📏 🥚|o
+Bij welk dier draagt het mannetje de eitjes in een buidel?|Het zeepaardje|De kikker;De krab;De zeeotter|🤰 🌊 👨|o
+Hoeveel poten heeft een insect?|6|4;8;10|🐜 🐝 🔍
+Wat is het hardste natuurlijke materiaal?|Diamant|Graniet;Kwarts;IJzer|⛏️ 💪 🔨|o
+Hoe snel gaat het licht ongeveer?|300.000 km per seconde|30.000 km per seconde;3.000 km per seconde;3 miljoen km per seconde|💡 ⚡ 🌌|k
+Welke vitamine maakt je huid aan door zonlicht?|Vitamine D|Vitamine A;Vitamine C;Vitamine B12|☀️ 🏖️ 💊|k
+Welk orgaan maakt insuline?|De alvleesklier|De lever;De milt;De nieren|🩸 💉 🍬
+In welk deel van je lichaam zit het kleinste botje?|Het oor|De neus;De pink;De kleine teen|🦴 🔬 🤏
+Hoe heet het jong van een paard?|Een veulen|Een kalf;Een lam;Een big|🐴 🍼 🌾|o
+Hoe heet een mannetjeseend?|Een woerd|Een gent;Een doffer;Een haan|🦆 🌊 🍞|o
+Wie formuleerde de wet van de zwaartekracht?|Isaac Newton|Galileo Galilei;Albert Einstein;Nicolaas Copernicus|🍎 🌳 ⬇️|o
+Wie won twee Nobelprijzen voor onderzoek naar radioactiviteit en elementen?|Marie Curie|Rosalind Franklin;Lise Meitner;Ada Lovelace|☢️ 🏅 ⚗️
+Wie schreef ‘Over het ontstaan van soorten’?|Charles Darwin|Gregor Mendel;Louis Pasteur;Carl Linnaeus|🐢 🐒 📖|o
+In welke eenheid meet je elektrische spanning?|Volt|Ampère;Watt;Ohm|⚡ 🔌 🔋|o
+Welke pH-waarde is neutraal?|7|0;5;10|🧪 ⚖️ 💧
+Wat is de grootste haai ter wereld?|De walvishaai|De witte haai;De tijgerhaai;De hamerhaai|🦈 📏 🌊
+Welke vogel uit Nieuw-Zeeland kan niet vliegen en heet net als een vrucht?|De kiwi|De kakapo;De mango;De emoe|🐦 🍈 🚶|o
+Hoe heet een groep wolven?|Een roedel|Een school;Een zwerm;Een kudde|🐺 🌕 🌲|o
+Van welke boom komen eikels?|De eik|De beuk;De kastanje;De esdoorn|🐿️ 🍂 🌳|o
+Welke planeet staat bekend om zijn opvallende ringen?|Saturnus|Uranus;Neptunus;Venus|💍 🔭 🌌|o
+Welk metaal is vloeibaar bij kamertemperatuur?|Kwik|Lood;Tin;Zink|🌡️ 💧 ⚗️|o
+Welke vorm heeft DNA?|Een dubbele helix|Een ring;Een kubus;Een ster|🧬 🔬 🌀
+Hoeveel armen hebben de meeste zeesterren?|5|4;6;8|🏖️ 🌊 🖐️
+Wat eet een reuzenpanda vooral?|Bamboe|Eucalyptus;Vis;Bessen|🐼 🍽️ 😴|o
+Hoeveel hartkamers en boezems heeft het menselijk hart samen?|4|2;3;6|❤️ 🩺 🫀
+Hoe heet de wetenschap die het weer bestudeert?|Meteorologie|Geologie;Astrologie;Ecologie|🌦️ 🌡️ 📡
+Wat is de dichtstbijzijnde ster bij de aarde?|De zon|De Poolster;Sirius;Proxima Centauri|⭐ 🌍 📏
+Welk zoogdier legt eieren?|Het vogelbekdier|De egel;De luiaard;De otter|🥚 🥚 😮
+# Sport, eten en drinken|e
+Hoeveel spelers van één basketbalteam staan er op het veld?|5|4;6;7|🏀 ⛹️ 👟
+Wat is de hoogste score met drie pijlen bij darts?|180|150;170;501|🎯 🍺 📣|o
+Uit welk land komt judo?|Japan|China;Zuid-Korea;Thailand|🥋 🤼 🥇|o
+In welk jaar werd de laatste Elfstedentocht gereden?|1997|1986;1991;2001|⛸️ ❄️ 🌬️|o
+Wie won de Elfstedentocht van 1997?|Henk Angenent|Erik Hulzebosch;Evert van Benthem;Reinier Paping|⛸️ 🥇 🥬
+Hoeveel ringen heeft het olympische logo?|5|4;6;7|🔥 🌍 🏅
+Hoe heet bij golf één slag onder par?|Birdie|Bogey;Eagle;Albatros|⛳ 🏌️ 🌳
+Welke zwemmer won de meeste olympische medailles ooit?|Michael Phelps|Ian Thorpe;Mark Spitz;Pieter van den Hoogenband|🏊 🥇 🏅|o
+Welke Nederlandse voetballer werd beroemd met rugnummer 14?|Johan Cruijff|Marco van Basten;Ruud Gullit;Willem van Hanegem|⚽ 🔢 🧡|o
+In welke sport won Epke Zonderland olympisch goud?|Turnen|Judo;Atletiek;Zwemmen|🥇 💪 🤸
+Hoe heet het bij bowlen als je alles in één keer omgooit?|Strike|Spare;Split;Turkey|🎳 💥 👟|o
+Met hoeveel spelers speelt een team gewoon rugby union?|15|11;13;18|🏉 💪 🌱
+Wat is het hoofdingrediënt van hummus?|Kikkererwten|Linzen;Witte bonen;Aubergine|🥙 🧄 🍋|o
+Hoe heet het zeewier om sushi?|Nori|Wasabi;Tofu;Miso|🍣 🥢 🌊
+Uit welk land komt paella?|Spanje|Portugal;Mexico;Italië|🥘 🦐 🍚|o
+Welke stad is bekend om de stroopwafel?|Gouda|Edam;Deventer;Alkmaar|🧇 🍯 🧀|o
+Welke groente zit er in tzatziki?|Komkommer|Courgette;Paprika;Selderij|🥣 🧄 🫓|o
+Hoe heet pasta in de vorm van een strikje?|Farfalle|Penne;Fusilli;Rigatoni|🍝 🎀 🦋
+Welke stof maakt tonic bitter?|Kinine|Cafeïne;Tannine;Hop|🍸 🍋 🧊
+Van welke vrucht wordt cider meestal gemaakt?|Appel|Druif;Pruim;Kers|🍾 🌳 🍂|o
+Uit welk land komt bourbon?|Verenigde Staten|Schotland;Ierland;Canada|🥃 🌽 🤠
+Waarvan wordt sake gemaakt?|Rijst|Aardappelen;Gerst;Druiven|🍶 🥢 🌸|o
+Van welke groente wordt Popeye sterk?|Spinazie|Boerenkool;Broccoli;Andijvie|💪 ⚓ 🥫|o
+Met welke schaal meet je hoe heet een peper is?|Scoville|Richter;Beaufort;Fahrenheit|🌶️ 🥵 🥛
+Uit welke provincie komt Berenburg van oudsher?|Friesland|Drenthe;Zeeland;Limburg|🥃 🌿 🐄|o
+Welke zachte kaas zit er in tiramisu?|Mascarpone|Ricotta;Mozzarella;Gorgonzola|🍰 ☕ 🥄
+Welke peulvrucht is de basis van snert?|Spliterwten|Bruine bonen;Linzen;Kapucijners|🍲 🥓 ❄️
+Welke cocktail maak je met wodka, koffielikeur en espresso?|Espresso Martini|White Russian;Cosmopolitan;Irish Coffee|🍸 ☕ 🌙
+Welke twee groenten zitten met aardappel in hutspot?|Wortel en ui|Prei en kool;Spruitjes en ui;Wortel en prei|🥔 🍲 🏰
+In welke sport kun je een ippon scoren?|Judo|Boksen;Schermen;Tennis|🥋 💥 🏆
+Uit welk land komt het biermerk Guinness?|Ierland|Schotland;Engeland;België|🍺 🍀 🎻|o
+# Dit was 2026|j
+Welk land schakelde Oranje dit jaar uit op het WK voetbal?|Marokko|Mexico;Japan;Senegal|🧡 😭 ⚽|o
+Wie maakte het enige doelpunt in de WK-finale van dit jaar?|Ferran Torres|Lamine Yamal;Pedri;Dani Olmo|🥅 ⚽ 🎉
+Wie werd uitgeroepen tot beste speler van het WK van dit jaar?|Rodri|Lionel Messi;Kylian Mbappé;Lamine Yamal|🏅 ⚽ ⭐
+Welke club won dit jaar de Champions League?|Paris Saint-Germain|Arsenal;Real Madrid;Bayern München|🏆 ⚽ 🌟|o
+Welke club werd dit jaar landskampioen in de Eredivisie?|PSV|Ajax;Feyenoord;AZ|🏆 ⚽ 🥳|o
+Wie won dit jaar olympisch goud op de 500 meter schaatsen bij de vrouwen?|Femke Kok|Jutta Leerdam;Anna Boersma;Suzanne Schulting|⛸️ 🥇 💨
+Wie won dit jaar olympisch goud op de 1000 meter schaatsen bij de vrouwen?|Jutta Leerdam|Femke Kok;Antoinette Rijpma-de Jong;Marijke Groenewoud|⛸️ 🥇 😭|o
+Welke broers wonnen dit jaar samen olympisch goud in het shorttrack?|Van 't Wout|Mulder;Knegt;De Boo|⛸️ 👬 🥇
+In welk land waren dit jaar de Olympische Winterspelen?|Italië|Frankrijk;Zwitserland;Oostenrijk|⛷️ ❄️ 🏔️|o
+Wie won dit jaar Wimbledon bij de mannen?|Jannik Sinner|Carlos Alcaraz;Novak Djokovic;Alexander Zverev|🎾 🌱 🍓|o
+Wie won dit jaar Roland Garros bij de mannen?|Alexander Zverev|Jannik Sinner;Carlos Alcaraz;Flavio Cobolli|🎾 🧱 🗼
+Wie won dit jaar de Giro d'Italia?|Jonas Vingegaard|Tadej Pogačar;Primož Roglič;Remco Evenepoel|🚴 💗 🍕
+Wie won dit jaar de Formule 1-race in Zandvoort?|Lando Norris|Max Verstappen;Kimi Antonelli;Oscar Piastri|🏎️ 🏖️ 🧡
+Welk nieuw team reed dit jaar voor het eerst in de Formule 1?|Cadillac|Porsche;Toyota;Lamborghini|🏎️ 🆕 🔧
+In welke Zeeuwse plaats was dit jaar het WK veldrijden?|Hulst|Goes;Terneuzen;Zierikzee|🚴 💩 🏆
+Wie won in januari het WK darts?|Luke Littler|Michael van Gerwen;Gian van Veen;Luke Humphries|🎯 🏆 🍺|o
+Welk team won dit jaar de Super Bowl?|Seattle Seahawks|Kansas City Chiefs;New England Patriots;Philadelphia Eagles|🏈 🏆 🍗
+Wie trad dit jaar op in de rust van de Super Bowl?|Bad Bunny|Taylor Swift;Kendrick Lamar;Bruno Mars|🏈 🎤 🎆
+Wie was dit jaar de mol in ‘Wie is de Mol?’|Daan Boom|Bram Krikke;Quinty Misiedjan;Jan Versteegh|🕵️ 🟢 🤫
+Wie won dit jaar ‘Wie is de Mol?’|Bram Krikke|Daan Boom;Quinty Misiedjan;Rik van de Westelaken|🏆 🕵️ 💶
+Wat werd het Van Dale Woord van het Jaar 2026?|Koeltekaart|Hittestress;Vuurpaard;Zweetbonus|📖 🥇 💬
+Hoe heette de NASA-missie die dit jaar met mensen rond de maan vloog?|Artemis II|Apollo 18;Orion I;Gemini 13|🚀 🌕 👩‍🚀
+Van welk dier is het Chinese jaar dat dit jaar begon?|Het paard|De slang;De geit;De draak|🧧 🐉 🏮
+In welke Brabantse plaats was dit jaar de landelijke intocht van Sinterklaas?|Grave|Oss;Veghel;Boxmeer|🎅 🚢 🎁
+In welke stad was dit jaar WorldPride?|Amsterdam|Berlijn;Madrid;Kopenhagen|🏳️‍🌈 🛶 🎉|o
+Welke film bracht dit jaar wereldwijd het meeste op?|Spider-Man: Brand New Day|The Odyssey;Avengers: Doomsday;Toy Story 5|🍿 💰 🎬
+Welke bondscoach stopte dit jaar na het WK bij Oranje?|Ronald Koeman|Louis van Gaal;Frank de Boer;Dick Advocaat|🧡 📋 👋|o
+Welk vuurwerk mag je sinds deze zomer nog wel zelf afsteken?|Sterretjes|Vuurpijlen;Rotjes;Cakeboxen|🎆 🚫 🥽
+Welk land voerde op 1 januari de euro in?|Bulgarije|Roemenië;Polen;Tsjechië|💶 🆕 🏦
+Welke popster gaf dit jaar tien concerten in de Johan Cruijff ArenA?|Harry Styles|Ed Sheeran;Bruno Mars;Chris Martin|🎤 🏟️ 🔟
+# Schatten|s
+Hoeveel landen deden er mee aan het WK voetbal van dit jaar?|48 landen|🌍 ⚽ 🔢
+Hoeveel minuten zitten er in een dag?|1.440 minuten|⏰ 🌞 🌙
+Hoeveel meter hoog is de Eiffeltoren, antenne meegeteld?|330 meter|🗼 📏 🥖
+Hoeveel meter hoog is de Domtoren in Utrecht ongeveer?|112 meter|⛪ 📏 🔔
+Hoeveel kilometer lang is de Elfstedentocht ongeveer?|200 kilometer|⛸️ 📏 ❄️
+Hoeveel kilometer staat de maan gemiddeld van de aarde?|384.400 kilometer|🌕 🌍 🚀
+Hoeveel kilometer is de omtrek van de aarde bij de evenaar?|40.075 kilometer|🌍 📏 🎒
+Hoeveel nekwervels heeft een giraffe?|7 wervels|🦒 🦴 🧣
+Hoeveel meter hoog is de Mount Everest?|8.849 meter|🏔️ 📏 🧗
+Hoeveel meter hoog is de Burj Khalifa in Dubai?|828 meter|🏙️ 📏 🌤️
+Hoeveel kilometer lang is de Afsluitdijk ongeveer?|32 kilometer|🌊 🚗 📏
+Hoeveel landen zijn lid van de Verenigde Naties?|193 landen|🌐 🕊️ 🏛️
+Hoeveel landen zijn lid van de Europese Unie?|27 landen|🌟 🔵 🏛️
+Hoeveel ogen staan er in totaal op één dobbelsteen?|21 ogen|🎲 👀 ➕
+Hoeveel ogen staan er in totaal op een complete dominoset van 28 stenen?|168 ogen|🁫 👀 ➕
+Hoeveel graden was het deze zomer gemiddeld in De Bilt?|19,3 graden|☀️ 🌡️ 🍦
+In hoeveel seconden liep Usain Bolt zijn wereldrecord op de 100 meter?|9,58 seconden|🏃 ⚡ ⏱️
+Hoeveel minuten duurt de film ‘Titanic’ ongeveer?|195 minuten|🚢 🍿 ⏱️
+Hoeveel kamers heeft Buckingham Palace?|775 kamers|💂 👑 🚪
+Hoeveel keer klopt je hart ongeveer op een dag?|100.000 keer|❤️ ⏱️ 🔢
+Hoeveel zetels heeft de Tweede Kamer?|150 zetels|🏛️ 🗳️ 💺
+Hoeveel astronauten vlogen er dit jaar mee met Artemis II?|4 astronauten|🚀 🌕 👩‍🚀
+Hoe oud was de wereldkampioen Formule 1 van dit jaar toen hij de titel pakte?|20 jaar|🏎️ 🎂 🏆
+Hoeveel landstitels heeft PSV na die van dit jaar?|27 titels|🏆 ⚽ 🔢
+Hoeveel kleine blokjes zie je aan de buitenkant van een gewone Rubiks kubus?|26 blokjes|🧩 🌈 🤯
+Hoeveel jaar bestond de Verenigde Staten dit jaar op 4 juli?|250 jaar|🗽 🎆 🎂
+# Gekke kwesties|k
+Kat of hond?|Hond|Kat|🐶 🐱 ❤️|stem
+Bier of wijn?|Bier|Wijn|🍺 🍷 🥊|stem
+Zomer of winter?|Zomer|Winter|☀️ ❄️ 🥊|stem
+Hoort er boter onder de pindakaas?|Ja|Nee|🥜 🧈 🍞|stem
+Mayonaise over de friet of ernaast?|Ernaast|Eroverheen|🍟 😱 🥄|stem
+Douchen in de ochtend of in de avond?|Ochtend|Avond|🚿 🌅 🌙|stem
+Wat is erger: lauw bier of koude friet?|Lauw bier|Koude friet|🍺 🍟 🤢|stem
+Is water nat?|Ja|Nee|💧 🤔 🤯|stem
+iPhone of Android?|iPhone|Android|📱 🥊 🔋|stem
+Kunnen vliegen of onzichtbaar zijn?|Vliegen|Onzichtbaar|🦸 🕊️ 👻|stem
+Naar het verleden of naar de toekomst reizen?|Verleden|Toekomst|⏳ 🚀 🦖|stem
+Eén eend zo groot als een paard of honderd paarden zo groot als een eend bevechten?|Eén grote eend|Honderd kleine paarden|🦆 🐴 🥊|stem
+Sokken aan in bed: goed idee?|Nee|Ja|🧦 🛏️ 🥶|stem
+Oliebol met of zonder krenten?|Zonder|Met|🍩 🍇 🎆|stem
+Oliebol of appelflap?|Oliebol|Appelflap|🎆 🍎 🥊|stem
+Zoute of zoete drop?|Zoute|Zoete|🖤 🍬 😖|stem
+Kerst of oud en nieuw?|Oud en nieuw|Kerst|🎄 🎆 🥊|stem
+Eerst de melk of eerst de cornflakes?|Cornflakes|Melk|🥣 🥛 🌽|stem
+Pure of melkhagelslag?|Melk|Puur|🍞 🍫 🥊|stem
+Nooit meer kaas of nooit meer chocola?|Nooit meer chocola|Nooit meer kaas|🧀 🍫 😭|stem
+Uitslapen of vroeg op?|Uitslapen|Vroeg op|😴 ⏰ 🐓|stem
+Zijn er in Nederland meer varkens of meer honden?|Varkens|Honden|🐷 🐶 🔢
+Zijn er op aarde meer mieren of meer mensen?|Mieren|Mensen|🐜 👥 🌍
+Wat is zwaarder: een kilo veren of een kilo lood?|Even zwaar|Een kilo lood;Een kilo veren|🪶 ⚖️ 🤔
+Wie weegt meestal meer: een nijlpaard of een ijsbeer?|Een nijlpaard|Een ijsbeer|🦛 🐻 ⚖️
+Welke stad ligt noordelijker: Amsterdam of Londen?|Amsterdam|Londen|🧭 🌷 💂
+Welke stad ligt noordelijker: New York of Rome?|Rome|New York|🧭 🗽 🏛️
+Is een banaan volgens plantkundigen een bes?|Ja|Nee|🍌 🤓 🌱
+Is een aardbei volgens plantkundigen een bes?|Nee|Ja|🍓 🤓 🌱
+Leefde Cleopatra dichter bij de maanlanding of bij de bouw van de piramide van Cheops?|De maanlanding|De piramide|👑 🌕 🏜️
+Welke kleur heeft de huid van een ijsbeer onder zijn vacht?|Zwart|Wit;Roze;Grijs|🐻‍❄️ ❄️ 🤔
+Wat is ouder: de universiteit van Oxford of het Azteekse rijk?|Oxford|Het Azteekse rijk|🎓 🗿 ⏳
+Duurt een dag op Venus langer dan een jaar op Venus?|Ja|Nee|🪐 📅 🤯
+Welk dier poept blokjes?|De wombat|De kangoeroe;De luiaard;Het stekelvarken|💩 🧊 🌏
+Waardoor worden flamingo's roze?|Door hun eten|Door de zon;Door hun leeftijd;Door zout water|🦩 🦐 💗
+Welke kleur hadden veel wortels voordat ze oranje werden?|Paars|Blauw;Groen;Roze|🥕 🎨 ⏳
+`;
+const APP_VER = '3.1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT;
@@ -2301,8 +3279,8 @@ const meervoud = (n, een, meer) => n + ' ' + (n === 1 ? een : meer);
 
 /* ===== Opslag (blijft bewaard in deze browser) ===== */
 const KEY = 'pubquiz.v1';
-const DEF = { form:'mix', tijd:30, snel:true, jokers:3, drink:true, stemmen:false, muziek:'spotify', rad:true, maatje:true };
-const store = Object.assign({ aan:{}, eigen:[], edits:{}, gespeeld:{}, gehoord:{}, game:null }, (() => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } })());
+const DEF = { form:'mix', tijd:30, snel:true, jokers:3, drink:true, stemmen:false, per:5, muziek:'spotify', rad:true, maatje:true };
+const store = Object.assign({ aan:{}, eigen:[], edits:{}, weg:{}, wegMuz:{}, game:null }, (() => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } })());
 store.set = Object.assign({}, DEF, store.set); if(store.set.muziek === true) store.set.muziek = 'spotify';
 if(!store.sp) store.sp = {};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
@@ -2375,15 +3353,23 @@ BASE_CATS.forEach(([cat, , qs]) => qs.forEach(([q, a, w, x]) => BASE.push(Object
 { let n = 0; EXTRA.forEach(([cat, qs]) => qs.forEach(([q, a, w, b, o]) => BASE.push({ id:'n' + (++n), cat, q, a, w, b, o }))); }
 NIEUW.forEach(([cat, , p, qs]) => qs.forEach((r, i) => BASE.push(p === 's' ? { id:p + (i + 1), cat, q:r[0], a:r[1], w:[], b:r[2], t:'schat' } : Object.assign({ id:p + (i + 1), cat, q:r[0], a:r[1], w:r[2], b:r[3] }, r[4] === 'stem' ? { t:'stem' } : r[4]))));
 const CATS = BASE_CATS.concat(NIEUW);
+// aanvulling tot 50 vragen per categorie
+{ let c = null, p = '', n = 0;
+  MEER.trim().split('\n').forEach(r => {
+    if(r.startsWith('# ')){ [c, p] = r.slice(2).split('|'); n = 0; return; }
+    const d = r.split('|'), id = 'm' + p + (++n);
+    BASE.push(p === 's' ? { id, cat:c, q:d[0], a:d[1], w:[], b:d[2], t:'schat' } : Object.assign({ id, cat:c, q:d[0], a:d[1], w:d[2].split(';'), b:d[3] }, d[4] === 'stem' ? { t:'stem' } : d[4] === 'o' ? { o:1 } : d[4] === 'k' ? { k:1 } : {}));
+  }); }
 const KLEUR = { 'Dit was 2026':'#8c2f22', 'Schatten':'#2f6f73', 'Gekke kwesties':'#7a4a8c', 'Aardrijkskunde':'#4d8a57', 'Geschiedenis':'#8c2f22', 'Muziek':'#a8571d', 'Film, tv en boeken':'#3f6078', 'Wetenschap en natuur':'#5f7a2c', 'Sport, eten en drinken':'#b07a14', 'Meezingen':'#8a3b63' };
 const catIcon = c => (CATS.find(x => x[0] === c) || [0, '💬'])[1];
 function vragen(){ return BASE.map(b => store.edits[b.id] ? Object.assign({ gewijzigd:true }, store.edits[b.id], { id:b.id }) : b).concat(store.eigen).map((v, i) => [v, i]).sort((x, y) => catNr(x[0].cat) - catNr(y[0].cat) || x[1] - y[1]).map(x => x[0]); }
 function catNr(c){ const i = CATS.findIndex(x => x[0] === c); return i < 0 ? 99 : i; }
 function isAan(v){ return store.aan[v.id] != null ? store.aan[v.id] : true; }
-// een quiz heeft altijd 5 categorieën van 5 vragen
-const RONDES = 5, PER_RONDE = 5;
-function catVragen(c){ return vragen().filter(v => v.cat === c && isAan(v)); }
-const catKan = c => catVragen(c).length >= PER_RONDE;
+// een quiz heeft altijd 5 categorieën; het aantal vragen per categorie staat bij Instellingen
+const RONDES = 5, per = () => store.set.per;
+// store.weg = vragen die na een vorige quiz uit het spel zijn gehouden
+function catVragen(c){ return vragen().filter(v => v.cat === c && isAan(v) && !store.weg[v.id]); }
+const catKan = c => catVragen(c).length >= per();
 if(!Array.isArray(store.cats)) store.cats = ['Muziek', 'Sport, eten en drinken', 'Dit was 2026', 'Schatten', 'Gekke kwesties'];
 function gekozenCats(){ const alle = catsVan(vragen()); return alle.filter(c => store.cats.includes(c) && catKan(c)); }
 function klaarOmTeSpelen(){ return store.set.stemmen ? catsVan(vragen()).filter(catKan).length >= RONDES : gekozenCats().length === RONDES; }
@@ -2616,7 +3602,7 @@ const FORMS = { mix:['Mix','meerkeuze en open'], mc:['Meerkeuze','tik op A, B, C
 function renderStart(){
   const g = store.game, s = store.set;
   $('st-sub').textContent = s.drink ? 'Weet je het niet? Dan drink je.' : 'Wie weet het meest?';
-  $('stats').innerHTML = `<span class="chip"><b>${RONDES}</b> rondes</span><span class="chip"><b>${RONDES * PER_RONDE}</b> vragen</span>${s.muziek ? `<span class="chip"><b>${RONDES * 3}</b> meezingers</span>` : ''}`;
+  $('stats').innerHTML = `<span class="chip"><b>${RONDES}</b> rondes</span><span class="chip"><b>${RONDES * per()}</b> vragen</span>${s.muziek ? `<span class="chip"><b>${RONDES * 3}</b> meezingers</span>` : ''}`;
   $('play-label').textContent = g ? 'Verder met de quiz' : 'Quiz starten';
   $('play-sub').textContent = g ? (g.phase === 'lobby' ? 'Het wachtscherm staat open, code ' + g.code : g.phase === 'kies' ? 'De spelers kiezen een categorie' : 'Je was bij vraag ' + (g.i + 1) + ' van ' + g.tot) : 'Open het wachtscherm en laat de spelers meedoen';
   $('vr-sub').textContent = s.stemmen ? 'De spelers stemmen tijdens de quiz' : `${gekozenCats().length} van ${RONDES} gekozen`;
@@ -2642,17 +3628,20 @@ $('btn-play').onclick = () => {
 /* ===== Categorieën kiezen: altijd precies 5 ===== */
 function magStarten(){
   if(klaarOmTeSpelen()) return true;
-  toast(store.set.stemmen ? 'Er zijn minstens 5 categorieën met 5 vragen nodig.' : 'Kies eerst precies 5 categorieën.'); show('cats'); return false;
+  toast(store.set.stemmen ? 'Er zijn minstens 5 categorieën met ' + per() + ' beschikbare vragen nodig.' : 'Kies eerst precies 5 categorieën.'); show('cats'); return false;
 }
+const gespeeldTekst = () => { const v = Object.keys(store.weg).length, m = Object.keys(store.wegMuz).length; return v || m ? meervoud(v, 'vraag', 'vragen') + ' en ' + meervoud(m, 'nummer', 'nummers') + ' zijn al gespeeld en doen niet mee.' : ''; };
+function zetTerug(){ store.weg = {}; store.wegMuz = {}; save(); toast('Alle vragen en nummers doen weer mee'); }
 function renderCats(){
+  $('c-weg').style.display = gespeeldTekst() ? '' : 'none'; $('c-wegt').textContent = gespeeldTekst();
   const s = store.set.stemmen, n = gekozenCats().length;
   $('c-count').innerHTML = s ? 'De spelers kiezen<small>Stemmen staat aan bij Instellingen. Voor elke ronde stemmen de spelers op een categorie die nog niet is geweest.</small>'
-    : `${n} van ${RONDES} gekozen<small>${n < RONDES ? 'Kies er nog ' + (RONDES - n) + '.' : 'Klaar. Wil je wisselen, zet dan eerst een categorie uit.'} De quiz pakt uit elke categorie 5 willekeurige vragen.</small><i><b style="width:${n / RONDES * 100}%"></b></i>`;
+    : `${n} van ${RONDES} gekozen<small>${n < RONDES ? 'Kies er nog ' + (RONDES - n) + '.' : 'Klaar. Wil je wisselen, zet dan eerst een categorie uit.'} De quiz pakt uit elke categorie ${per()} willekeurige vragen.</small><i><b style="width:${n / RONDES * 100}%"></b></i>`;
   $('c-list').innerHTML = catsVan(vragen()).map(c => { const k = catVragen(c).length, kan = catKan(c), aan = !s && kan && store.cats.includes(c);
-    return `<button type="button" class="cat ${aan ? 'on' : ''} ${kan ? '' : 'leeg'}" style="--k:${KLEUR[c] || '#8c2f22'}" data-c="${esc(c)}" ${s ? 'disabled' : `aria-pressed="${aan}"`}><span class="ci">${catIcon(c)}</span><b>${esc(c)}</b><small>${kan ? meervoud(k, 'vraag', 'vragen') : 'nog ' + (PER_RONDE - k) + ' nodig'}</small></button>`; }).join('');
+    return `<button type="button" class="cat ${aan ? 'on' : ''} ${kan ? '' : 'leeg'}" style="--k:${KLEUR[c] || '#8c2f22'}" data-c="${esc(c)}" ${s ? 'disabled' : `aria-pressed="${aan}"`}><span class="ci">${catIcon(c)}</span><b>${esc(c)}</b><small>${kan ? meervoud(k, 'vraag', 'vragen') : k + ' over, ' + per() + ' nodig'}</small></button>`; }).join('');
   $('c-list').querySelectorAll('button').forEach(b => b.onclick = () => {
     const c = b.dataset.c;
-    if(!catKan(c)){ toast('Deze categorie heeft minstens 5 vragen nodig.'); return; }
+    if(!catKan(c)){ toast('Hier zijn nog maar ' + catVragen(c).length + ' vragen over. Zet gespeelde vragen terug of kies minder vragen per categorie.'); return; }
     const l = gekozenCats();
     if(l.includes(c)) store.cats = l.filter(x => x !== c);
     else if(l.length >= RONDES){ toast('Je hebt er al 5. Zet er eerst een uit.'); return; }
@@ -2661,6 +3650,8 @@ function renderCats(){
   });
 }
 
+$('c-terug').onclick = () => { zetTerug(); renderCats(); };
+
 /* ===== Vragen bekijken en wijzigen ===== */
 let vCat = '';
 function renderVragen(){
@@ -2668,7 +3659,7 @@ function renderVragen(){
   $('v-cats').innerHTML = ['', ...cats].map(c => `<button type="button" class="${c === vCat ? 'on' : ''}" aria-pressed="${c === vCat}" data-c="${esc(c)}">${c ? catIcon(c) + ' ' + esc(c) : 'Alles'}</button>`).join('');
   $('v-cats').querySelectorAll('button').forEach(b => b.onclick = () => { vCat = b.dataset.c; renderVragen(); });
   const l = all.filter(v => !vCat || v.cat === vCat);
-  $('v-list').innerHTML = l.map(v => `<div class="vq"><label><input type="checkbox" data-id="${v.id}" ${isAan(v) ? 'checked' : ''}><span class="ve" aria-hidden="true">${esc(beeldVan(v)[0])}</span><span class="t"><b>${esc(v.q)}</b><span>${v.t === 'stem' ? esc([v.a, ...v.w].join(' / ')) : esc(v.a)}</span><small>${v.t === 'stem' ? '👥 De meerderheid wint' : v.t === 'schat' ? '🎯 Schatting, dichtstbij wint' : v.w.length ? 'Fout: ' + v.w.map(esc).join(', ') : 'Open vraag'}</small></span></label><button type="button" class="ed" data-e="${v.id}">Wijzig</button></div>`).join('');
+  $('v-list').innerHTML = l.map(v => `<div class="vq ${store.weg[v.id] ? 'weg' : ''}"><label><input type="checkbox" data-id="${v.id}" ${isAan(v) ? 'checked' : ''}><span class="ve" aria-hidden="true">${esc(beeldVan(v)[0])}</span><span class="t"><b>${esc(v.q)}</b><span>${v.t === 'stem' ? esc([v.a, ...v.w].join(' / ')) : esc(v.a)}</span><small>${store.weg[v.id] ? '✔ Al gespeeld. ' : ''}${v.t === 'stem' ? '👥 De meerderheid wint' : v.t === 'schat' ? '🎯 Schatting, dichtstbij wint' : v.w.length ? 'Fout: ' + v.w.map(esc).join(', ') : 'Open vraag'}</small></span></label><button type="button" class="ed" data-e="${v.id}">Wijzig</button></div>`).join('');
   $('v-list').querySelectorAll('input').forEach(i => i.onchange = () => { store.aan[i.dataset.id] = i.checked; save(); telVragen(); });
   $('v-list').querySelectorAll('[data-e]').forEach(b => b.onclick = () => openVraag(all.find(v => v.id === b.dataset.e)));
   $('v-all').onclick = () => { const aan = !l.every(isAan); l.forEach(v => store.aan[v.id] = aan); save(); renderVragen(); };
@@ -2676,7 +3667,7 @@ function renderVragen(){
 }
 function telVragen(){
   const all = vragen(), l = all.filter(v => !vCat || v.cat === vCat), n = all.filter(isAan).length;
-  $('v-count').innerHTML = `${n} van ${all.length} vragen aan<small>Zet een vraag uit als je hem nooit wilt krijgen. Een categorie heeft minstens 5 vragen nodig.</small><i><b style="width:${n / all.length * 100}%"></b></i>`;
+  $('v-count').innerHTML = `${n} van ${all.length} vragen aan<small>Zet een vraag uit als je hem nooit wilt krijgen. ${gespeeldTekst()}</small><i><b style="width:${n / all.length * 100}%"></b></i>`;
   $('v-info').textContent = l.filter(isAan).length + ' van ' + l.length + ' aan';
   $('v-all').textContent = l.every(isAan) ? 'Alles uit' : 'Alles aan';
   $('v-list').querySelectorAll('input').forEach(i => i.closest('.vq').classList.toggle('off', !i.checked));
@@ -3061,8 +4052,10 @@ $('dr-form').addEventListener('submit', e => {
 /* ===== Instellingen ===== */
 const AU = (a, b) => [[true, 'Aan', a], [false, 'Uit', b]];
 const SETS = [
+  ['per', 'Vragen per categorie', [[3, '3'], [5, '5'], [8, '8'], [10, '10'], [15, '15']], 'Een quiz heeft 5 categorieën. Kies je 10, dan speel je dus 50 vragen.'],
   ['stemmen', 'Spelers kiezen de categorie', AU('stemmen voor elke ronde', 'jij kiest er vooraf 5'), 'Aan: voor elke ronde verschijnen de categorieën op het grote scherm. De meeste stemmen wint; elke categorie kan één keer gekozen worden.'],
-  ['muziek', 'Meezingers uit 100% NL', [['spotify', 'Spotify', 'hele nummer, Premium'], ['app', 'Fragment', '30 seconden'], [false, 'Uit', 'geen muziek']], 'Na elke ronde komen er 3 nummers. De spelers raden de titel of de artiest.'],
+  ['muziek', 'Meezingers', [['spotify', 'Spotify', 'hele nummer, Premium'], ['app', 'Fragment', '30 seconden'], [false, 'Uit', 'geen muziek']], 'Na elke ronde komen er 3 nummers. Vooraf stemmen de spelers uit welke muzieksoort die komen. Daarna raden ze de titel of de artiest.'],
+  ['soorten', 'Muzieksoorten'],
   ['drink', 'Drankstraf', [[true, 'Aan', 'fout is drinken'], [false, 'Uit', 'alleen punten']], 'De straf hangt af van het drankje en het niveau dat de speler kiest. De app spreidt de drank over de quiz, tot hooguit 2, 3 of 4 glazen per niveau. Daarom is de straf soms water. Drie goede antwoorden op rij leveren altijd een schild op: met drankstraf kost je volgende fout dan geen drank, zonder drankstraf krijg je er toch 5 punten voor.'],
   ['rad', 'Shotjesrad', AU('elke 5 vragen', 'geen rad'), 'Alle spelers staan op het rad. Bij wie het stopt, neemt een shotje.', 1],
   ['maatje', 'Drinkmaatje', AU('elke ronde een ander', 'ieder voor zich'), 'Heeft je maatje het fout, dan drink je 1 slok mee.', 1],
@@ -3072,35 +4065,38 @@ const SETS = [
   ['jokers', 'Jokers per speler', [[0, '0'], [1, '1'], [2, '2'], [3, '3'], [5, '5']], 'Een joker verdubbelt de punten van één vraag. Is het antwoord goed, dan mag de speler ook 1 tot 3 slokken uitdelen.']
 ];
 function renderSettings(){
-  $('set-box').innerHTML = (store.game ? '<div class="notice ok">Er loopt nu een quiz. Wijzigingen gelden vanaf de volgende.</div>' : '') + SETS.filter(s => !s[4] || store.set.drink).map(([k, h, o, p]) => `<div class="panel"><div class="seth">${h}</div><div class="seg segn">${o.map(([v, l, sub], i) => `<button type="button" data-k="${k}" data-i="${i}" class="${store.set[k] === v ? 'on' : ''}" aria-pressed="${store.set[k] === v}">${l}${sub ? `<small>${sub}</small>` : ''}</button>`).join('')}</div>${p ? `<p class="setp">${p}</p>` : ''}</div>`).join('');
-  $('set-box').querySelectorAll('button').forEach(b => b.onclick = () => { store.set[b.dataset.k] = SETS.find(s => s[0] === b.dataset.k)[2][b.dataset.i][0]; save(); renderSettings(); });
+  $('set-box').innerHTML = (store.game ? '<div class="notice ok">Er loopt nu een quiz. Wijzigingen gelden vanaf de volgende.</div>' : '') + SETS.filter(s => (!s[4] || store.set.drink) && (s[0] !== 'soorten' || store.set.muziek)).map(([k, h, o, p]) => k === 'soorten' ? `<div class="panel"><div class="seth">${h}</div><div class="owners">${MUZIEK.map(m => `<button type="button" data-m="${m[0]}" class="${store.muz.includes(m[0]) ? 'on' : ''}" aria-pressed="${store.muz.includes(m[0])}">${m[2]} ${m[1]} <small>${muzNrs(m[0]).length}</small></button>`).join('')}</div><p class="setp">Uit deze soorten kunnen de spelers kiezen. Staat er maar één aan, dan is er geen stemming.</p></div>` : `<div class="panel"><div class="seth">${h}</div><div class="seg segn">${o.map(([v, l, sub], i) => `<button type="button" data-k="${k}" data-i="${i}" class="${store.set[k] === v ? 'on' : ''}" aria-pressed="${store.set[k] === v}">${l}${sub ? `<small>${sub}</small>` : ''}</button>`).join('')}</div>${p ? `<p class="setp">${p}</p>` : ''}</div>`).join('');
+  $('set-box').innerHTML += gespeeldTekst() ? `<div class="panel"><div class="seth">Gespeelde vragen</div><p class="setp" style="margin:0 0 12px">${gespeeldTekst()}</p><button type="button" class="btn btn-ghost" id="set-terug">Zet alles terug in het spel</button></div>` : '';
+  if($('set-terug')) $('set-terug').onclick = () => { zetTerug(); renderSettings(); };
+  $('set-box').querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+    const m = b.dataset.m, over = store.muz.includes(m) ? store.muz.filter(x => x !== m) : store.muz.concat(m);
+    if(!over.length){ toast('Laat minstens één muzieksoort aan staan.'); return; } store.muz = over; save(); renderSettings();
+  });
+  $('set-box').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { store.set[b.dataset.k] = SETS.find(s => s[0] === b.dataset.k)[2][b.dataset.i][0]; save(); renderSettings(); });
 }
 
 /* ===== Spel (spelleider) ===== */
 function nieuwSpel(){ store.game = { code:makeCode(), players:{}, phase:'lobby', i:0, qs:[], rondes:[], ans:{}, log:[], rads:{}, koppels:[], set:Object.assign({}, store.set) }; save(); }
 function maakVragen(g){
   g.set = Object.assign({}, store.set); g.qs = []; g.rondes = []; g.rads = {}; g.i = 0; g.max = RONDES;
-  const nrs = g.set.muziek ? verseNummers() : []; g.nrs = nrs.slice(0, RONDES * 3); g.reserve = nrs.slice(RONDES * 3, RONDES * 3 + 60);
-  g.tot = RONDES * PER_RONDE + g.nrs.length;
+  g.reserve = []; g.gehad = []; g.tot = RONDES * (per() + (g.set.muziek ? 3 : 0));
   if(!g.set.stemmen) shuffle(gekozenCats()).forEach(c => voegRonde(g, c));
 }
-// 5 willekeurige vragen uit de categorie, eerst de vragen die nog niet geweest zijn
+// willekeurige vragen uit de categorie; de muziek komt er later bij, als de soort gekozen is
 function voegRonde(g, c){
-  const l = shuffle(catVragen(c)), r = g.rondes.length, vers = l.filter(v => !store.gespeeld[v.id]);
-  if(vers.length < PER_RONDE) l.forEach(v => delete store.gespeeld[v.id]);
-  g.rondes.push({ naam:c, icon:catIcon(c), n:PER_RONDE, muz:0 });
-  shuffle(vers.concat(l.filter(v => !vers.includes(v))).slice(0, PER_RONDE)).forEach(v => {
-    const mc = v.t !== 'schat' && v.w.length > 0 && (v.t === 'stem' || g.set.form === 'mc' || (g.set.form === 'mix' && !v.o)), x = { id:v.id, r, cat:v.cat, b:beeldVan(v), q:v.q, a:v.a, alt:v.alt, form:v.t === 'schat' ? 'schat' : mc ? 'mc' : 'open' };
+  const l = shuffle(catVragen(c)), r = g.rondes.length, n = g.set.per || 5;
+  g.rondes.push({ naam:c, icon:catIcon(c), n, muz:g.set.muziek ? 3 : 0, muzOk:!g.set.muziek });
+  l.slice(0, n).forEach(v => {
+    const mc = v.t !== 'schat' && v.w.length > 0 && (v.t === 'stem' || v.k || g.set.form === 'mc' || (g.set.form === 'mix' && !v.o)), x = { id:v.id, r, cat:v.cat, b:beeldVan(v), q:v.q, a:v.a, alt:v.alt, form:v.t === 'schat' ? 'schat' : mc ? 'mc' : 'open' };
     if(v.t === 'stem') x.stem = true;
     if(mc){ x.opts = shuffle([v.a, ...v.w]); x.goed = x.opts.indexOf(v.a); }
     g.qs.push(x);
   });
-  for(let k = 0; k < 3 && g.nrs.length; k++){ g.qs.push(maakMuz(g.nrs.shift(), r, g.set.form === 'open' || (g.set.form === 'mix' && k === 2) ? 'open' : 'mc')); g.rondes[r].muz++; }
 }
 // de spelers stemmen op een categorie die nog niet is geweest
 function naarKies(){
   const g = G(), geweest = g.rondes.map(r => r.naam);
-  g.phase = 'kies'; g.stem = {}; g.keus = catsVan(vragen()).filter(c => catKan(c) && !geweest.includes(c));
+  g.phase = 'kies'; g.kiesMuz = false; g.stem = {}; g.keus = catsVan(vragen()).filter(c => catKan(c) && !geweest.includes(c));
   if(!g.keus.length){ einde(); return; }
   save(); renderGame(); mpBroadcast();
 }
@@ -3108,12 +4104,26 @@ function stemmenPer(){ const g = G(), o = {}; g.keus.forEach(c => o[c] = Object.
 function sluitKies(vast){
   const g = G(); if(!g || g.phase !== 'kies') return;
   const o = stemmenPer(), max = Math.max(...g.keus.map(c => o[c].length)), c = vast || shuffle(g.keus.filter(x => o[x].length === max))[0];
+  if(g.kiesMuz){ kiesMuz(c); return; }
   g.i = g.qs.length; voegRonde(g, c); g.rondes[g.rondes.length - 1].stemmen = o[c].length; naarRonde();
 }
 function kiesCheck(){
-  const g = G(), r = g && g.rondes.length, vol = () => { const l = verbonden(); return l.length && l.every(p => g.stem[p]); };
-  if(g && g.phase === 'kies' && vol()) setTimeout(() => { if(G() === g && g.phase === 'kies' && g.rondes.length === r && vol()) sluitKies(); }, 1800);
+  const g = G(), r = g && g.keus, vol = () => { const l = verbonden(); return l.length && l.every(p => g.stem[p]); };
+  if(g && g.phase === 'kies' && vol()) setTimeout(() => { if(G() === g && g.phase === 'kies' && g.keus === r && vol()) sluitKies(); }, 1800);
 }
+// voor elk muziekblok kiezen de spelers een muzieksoort
+function naarMuz(){
+  const g = G(), l = store.muz.filter(m => MUZIEK.some(x => x[0] === m) && muzNrs(m, g).length >= 3);
+  if(!l.length){ const rd = g.rondes[vraag().r]; g.tot -= rd.muz; rd.muz = 0; rd.muzOk = true; toast('De nummers zijn op, dus deze ronde is zonder muziek.'); verder(); return; }
+  if(l.length === 1){ kiesMuz(l[0]); return; }
+  g.phase = 'kies'; g.kiesMuz = true; g.stem = {}; g.keus = MUZIEK.map(m => m[0]).filter(m => l.includes(m)); save(); renderGame(); mpBroadcast();
+}
+function kiesMuz(m){
+  const g = G(), r = vraag().r, rd = g.rondes[r], nrs = shuffle(muzNrs(m, g)), vorm = k => g.set.form === 'open' || (g.set.form === 'mix' && k === 2) ? 'open' : 'mc';
+  rd.muzOk = true; g.kiesMuz = false; g.reserve = nrs.slice(3, 23);
+  g.qs.splice(g.i + 1, 0, ...nrs.slice(0, 3).map((n, k) => maakMuz(n, r, vorm(k)))); g.i++; laadRonde(); startVraag();
+}
+const kiesNaam = (g, c) => g.kiesMuz ? MUZIEK.find(m => m[0] === c)[1] : c, kiesIcoon = (g, c) => g.kiesMuz ? MUZIEK.find(m => m[0] === c)[2] : catIcon(c), kiesKleur = (g, c) => g.kiesMuz ? MUZIEK.find(m => m[0] === c)[3] : KLEUR[c] || '#8c2f22';
 const meerRondes = g => g.rondes.length < (g.max || 0);
 const beeldVan = v => { const b = String(v.b || '').trim().split(/\s+/).filter(Boolean).slice(0, 3); return b.length ? b : [catIcon(v.cat), '🍺', '❔']; };
 function beeldHtml(b, cat, i){
@@ -3139,7 +4149,7 @@ function startVraag(){
     laadMuz(q).then(ok => { if(G() !== g || g.phase !== 'laden' || vraag() !== q) return; if(ok) startVraag(); else slaOver(); });
     return;
   }
-  if(q.muz){ store.gehoord[q.muz.t] = 1; speel(q); } else store.gespeeld[q.id] = 1;
+  g.gehad.push(q.muz ? { m:muzId(q.muz) } : { v:q.id }); if(q.muz) speel(q);
   g.phase = 'vraag'; g.ans = {}; g.pauze = null; g.begin = Date.now(); g.eind = g.begin + g.set.tijd * 1000;
   save(); renderGame(); mpBroadcast();
 }
@@ -3194,7 +4204,9 @@ function volgende(){
   }else if(g.phase === 'rad'){ if(g.rads[g.i].klaar) verder(); else draai(); }
 }
 function verder(){
-  const g = G(); if(g.i + 1 >= g.qs.length){ if(meerRondes(g)) naarKies(); else einde(); return; }
+  const g = G(), rd = g.rondes[vraag().r];
+  if(!rd.muzOk && (g.i + 1 >= g.qs.length || g.qs[g.i + 1].r !== vraag().r)){ naarMuz(); return; }
+  if(g.i + 1 >= g.qs.length){ if(meerRondes(g)) naarKies(); else einde(); return; }
   g.i++; if(vraag().r !== g.qs[g.i - 1].r) naarRonde(); else startVraag();
 }
 
@@ -3246,17 +4258,18 @@ function stopMuz(){ spStil(); try{ audio.pause(); }catch(e){} }
 function muzKnop(){ const b = $('g-muz'); if(b) b.textContent = !speeltMuz() ? '▶ Speel af' : '⏸ Stop muziek'; document.querySelectorAll('.vinyl').forEach(v => v.classList.toggle('stil', !speeltMuz())); }
 ['playing', 'pause'].forEach(e => audio.addEventListener(e, muzKnop));
 audio.addEventListener('error', () => { const g = G(), q = g && g.qs[g.i]; if(!q || !q.muz || audio.src === STIL || audio.src !== q.url) return; q.url = null; if(g.phase === 'vraag') startVraag(); else toast('Dit fragment is niet meer beschikbaar.'); });
-function verseNummers(){
-  const alle = NUMMERS.map(([t, a, j]) => ({ t, a, j })); let l = alle.filter(n => !store.gehoord[n.t]);
-  if(l.length < 60){ store.gehoord = {}; l = alle; }
-  return shuffle(l);
-}
+const LETTERS = MUZIEK.map(m => m[0]);
+const muzId = n => norm(n.t) + '|' + norm(n.a);
+const ALLE_NRS = NUMMERS.map(([t, a, j, l]) => ({ t, a, j, l:l.split(',') }));
+if(!Array.isArray(store.muz)) store.muz = LETTERS.filter(m => m !== 'kerst');
+// nummers van een soort die nog niet gespeeld zijn, ook niet in deze quiz
+function muzNrs(m, g){ const nu = new Set(g ? g.gehad.filter(x => x.m).map(x => x.m) : []); return ALLE_NRS.filter(n => n.l.includes(m) && !store.wegMuz[muzId(n)] && !nu.has(muzId(n))).map(n => ({ t:n.t, a:n.a, j:n.j, l:m })); }
 const delen = a => a.split(/\s*(?:,|&)\s*/).filter(Boolean);
 function maakMuz(n, r, form){
   const titel = Math.random() < .5, x = { r, cat:'Meezingen', b:'muz', muz:n, q:titel ? 'Hoe heet dit nummer?' : 'Wie zingt dit nummer?', a:titel ? n.t : n.a, form, url:null };
   x.alt = titel ? [n.t.replace(/\(.*?\)/g, '').trim()] : delen(n.a);
   if(form === 'mc'){
-    const eigen = delen(n.a), k = NUMMERS.map(([t, a, j]) => ({ t, a, d:Math.abs(j - n.j) })).filter(m => m.t !== n.t && !delen(m.a).some(p => eigen.includes(p))).sort((p, q) => p.d - q.d).slice(0, 24);
+    const eigen = delen(n.a), k = ALLE_NRS.filter(m => m.l.includes(n.l)).map(m => ({ t:m.t, a:m.a, d:Math.abs(m.j - n.j) })).filter(m => m.t !== n.t && !delen(m.a).some(p => eigen.includes(p))).sort((p, q) => p.d - q.d).slice(0, 24);
     const fout = [...new Set(shuffle(k).map(m => titel ? m.t : m.a))].slice(0, 3);
     x.opts = shuffle([x.a, ...fout]); x.goed = x.opts.indexOf(x.a);
   }
@@ -3321,8 +4334,8 @@ function renderGame(){
   setChars(charMap()); $('g-code').innerHTML = `Meedoen: code <b>${g.code}</b>`;
   if(g.phase === 'kies'){
     const o = stemmenPer(), n = verbonden().length, st = Object.keys(g.stem).length;
-    $('g-round').textContent = `Ronde ${g.rondes.length + 1} van ${g.max}`; $('g-count').innerHTML = n ? `<b>${st}</b> van ${n} gestemd` : '';
-    $('g-main').innerHTML = `<div class="gq" style="text-align:center;margin-bottom:22px">${n ? 'Welke categorie wordt het?' : 'Klik op een categorie'}</div><div class="cats">${g.keus.map(c => `<${n ? 'div' : 'button type="button"'} class="cat kies ${o[c].length ? 'on' : ''}" style="--k:${KLEUR[c] || '#8c2f22'}" data-c="${esc(c)}"><span class="ci">${catIcon(c)}</span><b>${esc(c)}</b><span class="wie">${o[c].map(p => avHtml(p, g.players[p].name)).join('')}</span></${n ? 'div' : 'button'}>`).join('')}</div>`;
+    $('g-round').textContent = g.kiesMuz ? '🎤 Meezingen' : `Ronde ${g.rondes.length + 1} van ${g.max}`; $('g-count').innerHTML = n ? `<b>${st}</b> van ${n} gestemd` : '';
+    $('g-main').innerHTML = `<div class="gq" style="text-align:center;margin-bottom:22px">${n ? (g.kiesMuz ? 'Welke muziek wordt het?' : 'Welke categorie wordt het?') : (g.kiesMuz ? 'Klik op een muzieksoort' : 'Klik op een categorie')}</div><div class="cats">${g.keus.map(c => `<${n ? 'div' : 'button type="button"'} class="cat kies ${o[c].length ? 'on' : ''}" style="--k:${kiesKleur(g, c)}" data-c="${esc(c)}"><span class="ci">${kiesIcoon(g, c)}</span><b>${esc(kiesNaam(g, c))}</b><span class="wie">${o[c].map(p => avHtml(p, g.players[p].name)).join('')}</span></${n ? 'div' : 'button'}>`).join('')}</div>`;
     $('g-main').querySelectorAll('button').forEach(b => b.onclick = () => sluitKies(b.dataset.c));
     $('g-act').innerHTML = n ? `<button class="btn btn-main" id="g-next">Sluit de stemming</button>` : ''; if($('g-next')) $('g-next').onclick = volgende;
     renderTeams(); return;
@@ -3352,8 +4365,8 @@ function renderGame(){
     else h += open ? `<div class="openans"><small>Het goede antwoord</small>${esc(q.a)}</div>` : `<div class="openbox">✍️ Open vraag: typ het antwoord op je telefoon</div>`;
     if(q.stem) h += `<div class="nr">👥 ${open ? (q.win && q.win.length ? 'De meeste stemmen: ' + esc(q.a) : esc(q.a)) : 'Hier is geen goed antwoord: de meerderheid wint'}</div>`;
     if(open && q.muz) h += `<div class="nr">🎵 ${esc(q.muz.t)}, ${esc(q.muz.a)} (${q.muz.j}). Zing mee!</div>`;
-    const op = g.i + 1 >= g.qs.length, laatste = op && !meerRondes(g);
-    act = `<button class="btn btn-main" id="g-next">${!open ? 'Laat antwoord zien' : laatste ? 'Naar het podium' : op ? 'Kies de volgende categorie' : g.qs[g.i + 1].r !== q.r ? 'Naar de tussenstand' : 'Volgende vraag'}</button>` + (!open && g.set.tijd ? `<button class="btn btn-ghost" id="g-pauze">${g.pauze != null ? '▶ Verder' : '⏸ Pauze'}</button>` : '') + (q.muz && (open || !g.set.tijd) ? '<button class="btn btn-ghost" id="g-muz"></button>' : '');
+    const op = g.i + 1 >= g.qs.length, eindeBlok = op || g.qs[g.i + 1].r !== q.r, muz = eindeBlok && !g.rondes[q.r].muzOk, laatste = op && !meerRondes(g);
+    act = `<button class="btn btn-main" id="g-next">${!open ? 'Laat antwoord zien' : muz ? 'Naar de muziek' : laatste ? 'Naar het podium' : op ? 'Kies de volgende categorie' : g.qs[g.i + 1].r !== q.r ? 'Naar de tussenstand' : 'Volgende vraag'}</button>` + (!open && g.set.tijd ? `<button class="btn btn-ghost" id="g-pauze">${g.pauze != null ? '▶ Verder' : '⏸ Pauze'}</button>` : '') + (q.muz && (open || !g.set.tijd) ? '<button class="btn btn-ghost" id="g-muz"></button>' : '');
   }
   $('g-main').innerHTML = h; $('g-act').innerHTML = act;
   if($('g-next')) $('g-next').onclick = volgende;
@@ -3392,7 +4405,7 @@ function renderLobby(){
   const g = G(); if(!g || !$('s-lobby').classList.contains('active')) return;
   setChars(charMap());
   const on = onlinePage(), url = joinUrl(g.code);
-  $('lobby-n').textContent = RONDES * PER_RONDE + ' vragen';
+  $('lobby-n').textContent = RONDES * per() + ' vragen';
   $('lobby-join').style.display = on ? '' : 'none';
   const w = !on ? 'Je hebt de app als los bestand geopend. Telefoons kunnen pas meedoen als de app online staat, bijvoorbeeld op GitHub Pages.' : mpStatus === 'offline' ? 'Geen verbinding met internet. De app probeert het vanzelf opnieuw.' : '';
   $('lobby-warn').style.display = w ? '' : 'none'; $('lobby-warn').textContent = w;
@@ -3427,7 +4440,18 @@ function renderPodium(){
   $('podium-sub').textContent = meervoud(n, 'vraag', 'vragen') + ' gespeeld';
   $('podium-box').innerHTML = ps ? podiumHtml(podiumData()) + awardsHtml(awardsData()) : '<div class="panel"><div class="mp-note">Er deden geen telefoons mee, dus er is geen stand.</div></div>';
 }
-$('podium-close').onclick = () => ask('Quiz afsluiten?', 'De eindstand verdwijnt van dit scherm. Je vragen blijven bewaard.', 'Terug', 'Afsluiten', () => { mpStop(); store.game = null; save(); show('start'); });
+$('podium-close').onclick = () => {
+  const g = G(), v = g.gehad.filter(x => x.v).length, m = g.gehad.filter(x => x.m).length;
+  if(!v && !m){ sluitQuiz(false); return; }
+  $('weg-p').textContent = `Jullie speelden ${meervoud(v, 'vraag', 'vragen')}${m ? ' en ' + meervoud(m, 'nummer', 'nummers') : ''}. Laat je ze eruit, dan komen ze bij een volgende quiz niet terug.`;
+  $('m-weg').classList.add('show');
+};
+function sluitQuiz(terug){
+  const g = G(); $('m-weg').classList.remove('show');
+  if(terug){ store.weg = {}; store.wegMuz = {}; } else g.gehad.forEach(x => { if(x.v) store.weg[x.v] = 1; else store.wegMuz[x.m] = 1; });
+  mpStop(); store.game = null; save(); show('start'); if(g.gehad.length) toast(terug ? 'Alle vragen doen weer mee' : 'Gespeelde vragen blijven eruit');
+}
+$('weg-uit').onclick = () => sluitQuiz(false); $('weg-terug').onclick = () => sluitQuiz(true); $('weg-nee').onclick = () => $('m-weg').classList.remove('show');
 
 /* ===== Telefoons ===== */
 let mpNet = null, mpStatus = 'off';
@@ -3479,7 +4503,7 @@ function sendState(pid){
   const g = G(), l = mpLinks[pid], p = g.players[pid]; if(!l || !p) return;
   const d = { t:'state', ver:APP_VER, phase:g.phase, chars:charMap(), drink:g.set.drink !== false, dranken:store.dranken, drank:p.drank || null, niv:p.niv == null ? null : p.niv, glazen:glazen(pid), lobby:Object.entries(g.players).map(([k, x]) => ({ pid:k, name:x.name })) };
   if(g.phase === 'kies'){
-    const z = schildStand(pid); Object.assign(d, { i:g.i, n:g.tot, r:g.rondes.length + 1, rn:g.max, board:stand(), jokers:p.jokers, schild:z.heeft, maten:[], kies:g.keus.map(c => ({ c, icon:catIcon(c), k:KLEUR[c] || '#8c2f22' })), mijnKeus:g.stem[pid] || null });
+    const z = schildStand(pid); Object.assign(d, { i:g.i, n:g.tot, r:g.rondes.length + (g.kiesMuz ? 0 : 1), rn:g.max, board:stand(), jokers:p.jokers, schild:z.heeft, maten:[], kiesMuz:!!g.kiesMuz, kies:g.keus.map(c => ({ c, naam:kiesNaam(g, c), icon:kiesIcoon(g, c), k:kiesKleur(g, c) })), mijnKeus:g.stem[pid] || null });
   }else if(g.phase !== 'lobby'){
     const q = vraag(), st = stand(), rd = g.rondes[q.r], a = g.ans[pid];
     Object.assign(d, { i:g.i, n:g.tot, ronde:rd.naam, icon:rd.icon, r:q.r + 1, rn:g.max, board:st, jokers:p.jokers, ...(z => ({ schild:z.heeft, reeks:z.reeks }))(schildStand(pid)), maten:matenVan(pid).map(k => g.players[k].name) });
@@ -3600,7 +4624,7 @@ function playerApp(){
   }
 
   function render(){
-    const key = [st.phase, st.i, !!st.mijn, st.pauze, st.phase === 'lobby' ? st.lobby.map(x => x.name).join() + JSON.stringify(st.chars) + st.drank + st.niv + st.drink : '', st.res ? st.res.ok + ':' + st.res.pts : '', st.res && st.res.straf ? st.res.straf.t : '', st.kan, st.res && st.res.geef ? st.res.geef.naar : '', st.kreeg ? st.kreeg.length : '', st.res && st.res.schild, st.meeVan || '', st.rad ? st.rad.draait + ':' + st.rad.klaar : '', st.kies ? st.r + st.mijnKeus : ''].join('|');
+    const key = [st.phase, st.i, !!st.mijn, st.pauze, st.phase === 'lobby' ? st.lobby.map(x => x.name).join() + JSON.stringify(st.chars) + st.drank + st.niv + st.drink : '', st.res ? st.res.ok + ':' + st.res.pts : '', st.res && st.res.straf ? st.res.straf.t : '', st.kan, st.res && st.res.geef ? st.res.geef.naar : '', st.kreeg ? st.kreeg.length : '', st.res && st.res.schild, st.meeVan || '', st.rad ? st.rad.draait + ':' + st.rad.klaar : '', st.kies ? st.r + ':' + st.kiesMuz + st.mijnKeus : ''].join('|');
     if(key === view){ top(); return; } view = key;
     const pv = st.q ? `<div class="p-vr">${beeldHtml(st.b, st.cat, st.i)}<div class="p-q">${esc(st.q)}</div></div>` : '';
     const kop = st.phase === 'vraag' || st.phase === 'antwoord' ? `<div class="p-round">${st.muz ? '🎤' : st.icon} Vraag ${st.i + 1} van ${st.n}</div>` : '';
@@ -3614,7 +4638,7 @@ function playerApp(){
       if(st.drink && heeft && !st.drank && !drAuto){ drAuto = true; setTimeout(() => { if(st && !st.drank && !$('p-pick') && !$('p-drank')) openDrank(); }, 400); }
       if(!pickAuto && !heeft){ pickAuto = true; setTimeout(() => { if(st && st.phase === 'lobby' && !$('p-pick')) openPicker(true); }, 500); }
     }else if(st.phase === 'kies'){
-      pw.innerHTML = topHtml() + `<div class="p-round">Ronde ${st.r} van ${st.rn}</div><div class="p-q">Welke categorie wil je spelen?</div><div class="p-opts">${st.kies.map(x => `<button type="button" class="cat rij ${st.mijnKeus === x.c ? 'on' : ''}" style="--k:${esc(x.k)}" data-c="${esc(x.c)}" aria-pressed="${st.mijnKeus === x.c}"><span class="ci">${esc(x.icon)}</span><b>${esc(x.c)}</b></button>`).join('')}</div><p class="tip">${st.mijnKeus ? 'Je stem is binnen. Je kunt nog wisselen tot de stemming sluit.' : 'De meeste stemmen wint. Elke categorie kan maar één keer.'}</p>`;
+      pw.innerHTML = topHtml() + `<div class="p-round">Ronde ${st.r} van ${st.rn}</div><div class="p-q">${st.kiesMuz ? '🎤 Welke muziek wil je horen?' : 'Welke categorie wil je spelen?'}</div><div class="p-opts">${st.kies.map(x => `<button type="button" class="cat rij ${st.mijnKeus === x.c ? 'on' : ''}" style="--k:${esc(x.k)}" data-c="${esc(x.c)}" aria-pressed="${st.mijnKeus === x.c}"><span class="ci">${esc(x.icon)}</span><b>${esc(x.naam)}</b></button>`).join('')}</div><p class="tip">${st.mijnKeus ? 'Je stem is binnen. Je kunt nog wisselen tot de stemming sluit.' : 'De meeste stemmen wint.' + (st.kiesMuz ? '' : ' Elke categorie kan maar één keer.')}</p>`;
       pw.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if(!open){ toast('Even geen verbinding. Probeer het zo nog eens.'); return; } link.send({ t:'stem', c:b.dataset.c }); });
     }else if(st.phase === 'ronde'){
       pw.innerHTML = topHtml() + `<div class="rnd"><div class="e">${st.icon}</div><h3>${esc(st.ronde)}</h3><p>Ronde ${st.r} van ${st.rn} begint zo</p></div>` + (st.maten.length ? `<div class="banner ok">🤝 Je drinkmaatje: ${esc(enLijst(st.maten))}. Fout van je maatje? Dan drink jij 1 slok mee.</div>` : '') + (st.i ? '<label>Tussenstand</label>' + boardHtml(st.board, me.pid) : '');
@@ -3672,7 +4696,7 @@ const startHost = () => {
   // na herladen: lopende vraag op pauze, zodat de telefoons eerst weer kunnen verbinden
   if(G() && G().phase === 'vraag' && G().set.tijd && G().pauze == null) G().pauze = Math.max(5000, G().eind - Date.now());
   if(G()){
-    const g = G(); g.rads = g.rads || {}; g.koppels = g.koppels || []; g.reserve = g.reserve || []; g.nrs = g.nrs || []; if(!g.tot) g.tot = g.qs.length; if(!g.max) g.max = g.rondes.length;
+    const g = G(); g.rads = g.rads || {}; g.koppels = g.koppels || []; g.reserve = g.reserve || []; g.gehad = g.gehad || []; g.rondes.forEach(r => { if(r.muzOk == null) r.muzOk = true; }); if(!g.tot) g.tot = g.qs.length; if(!g.max) g.max = g.rondes.length;
     g.qs.forEach(q => { if(!q.b) q.b = beeldVan(q); }); if(g.phase === 'laden') g.phase = 'ronde';
     const d = g.phase === 'rad' && g.rads[g.i]; if(d && d.start && !d.klaar) radKlaar(g, d); else if(d && !d.v) g.phase = 'antwoord';
     mpStart();
